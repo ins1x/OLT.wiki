@@ -412,6 +412,7 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   4088        test_IQM                                    1
   6001        MDU_HUAWEI                                  1
   ------------------------------------------------------------------------------
+```
 
 `display current-configuration ont 0/0/0 0` - Проверить профиль абонента
 ```
@@ -424,6 +425,7 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
  ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 #
 ```
+
 Проверка скорости профиля (down)
 `display traffic table ip index 201` - (201 заменить на нужный индекс)
 ```
