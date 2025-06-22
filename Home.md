@@ -7,7 +7,7 @@
 
 **Полезные ссылки**
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
-- [Huawei CLI overview](https://support.huawei.com/enterprise/en/doc/EDOC1000178166/5fdfc46d/cli-overview)
+- [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
 
 **Disclaimer**
 Все ключевые данные такие как IP адреса, серийные номера, маки и имена заменены на произвольные, и носят только информативный характер.
