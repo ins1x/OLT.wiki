@@ -1,7 +1,8 @@
 # OLT CLI tips
 
-- HUAWEI OLT  
-- ZTE OLT  
+Оглавление:
+- [HUAWEI OLT](https://github.com/ins1x/OLT/wiki#huawei)
+- [ZTE OLT](https://github.com/ins1x/OLT/wiki#zte)
 
 ## HUAWEI
 > Для huawei если указано в скобках (config-if-gpon-X/X) то необходимо   
@@ -11,7 +12,9 @@
  и включить просмотр конфига через `config`
 
 ### Параметры линии и статистика отключений
-`display ont info summary 0/1/7` - проверка по сплиттеру  
+
+#### Проверка рабочих по сплиттеру
+`display ont info summary 0/1/7`  
 ```
 A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   Command is being executed. Please wait
@@ -71,8 +74,8 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
   0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
 ```
-
-**(config-if-gpon-0/9)**`ont register info-info 6 8` - проверить разрывы 
+### Разрывы соединения
+**(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
 ```
  ------------------------------------------------------------------------------
   Index               : 10
@@ -92,7 +95,8 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   DownCause           : ONT dying-gasp
 ```
 
-**(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры  
+#### Оптические параметры
+**(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры ONT 
 ```
   -----------------------------------------------------------------------------
   ONU NNI port ID                        : 0
@@ -151,8 +155,9 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   --- END
 ```
 
-### Инфо по ONT
-**(config-if-gpon-0/4)#**`display ont info 10 23` - полная информация по ONT  
+### Информация по ONT
+#### Полная информация по ONT
+**(config-if-gpon-0/4)#**`display ont info 10 23`  
 ```
  -----------------------------------------------------------------------------
   F/S/P                   : 0/1/7
@@ -199,7 +204,9 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   TR069 management    :Disable
   TR069 IP index      :0
 ```
-**(config)#**`display mac-address port 0/5/4 ont 9` - список MAC  
+
+#### Список MAC
+**(config)#**`display mac-address port 0/5/4 ont 9`  
 ```
   -----------------------------------------------------------------------
    SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
@@ -217,7 +224,8 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
         ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
 ```
 
-**(config-if-gpon-0/2)#**`display ont traffic 9 12` - Траффик 
+#### Траффик 
+**(config-if-gpon-0/2)#**`display ont traffic 9 12`
 ```
  ----------------------------------------------------------------
   Traffic Information
@@ -226,6 +234,8 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
  Down traffic (kbps)        :  0
  ----------------------------------------------------------------   
 ``` 
+
+#### Маршрутизация 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настр-ки WAN на ONT (Маршрутизация)  
 ```
   Index                      : 2
@@ -260,6 +270,8 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   DS-Lite peer address       : -
   ----------------------------------------------------------------
 ```
+
+#### Статус Ethernet портов
 **(config-if-gpon-0/9)#**`display ont port state 1 13 eth-port all` - инфа по портам 
 ```
   --------------------------------------------------------------------------
@@ -279,6 +291,9 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
 
 #### Отключение ethernet-порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
+
+#### Отключить DHCP
+**(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
 
 ### Поиск и регистрация
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
@@ -383,21 +398,18 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
 `#display igmp user online all` - проверка мультикаста на рабочих стб онлайн  
 `#display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
 
-#### Удалить-добавить Multicast:  
+#### Добавить Multicast  
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642` - удалить мультикаст  
 `(config-btv)#igmp user modify service-port 642 max-program 4` - добавить мультикаст  
 
 ### Перезагрузка и сброс ONT  
 `(config-if-gpon-0/13)#ont factory-setting-restore 2 1` - Ресет (Полный сброс)  
-`(config-if-gpon-0/13)#ont reset 2 1` - Перезагрузка (не путать со сбросом)  
-
-### Прочее  
-`(config-if-gpon-0/1)#ont ipconfig 0 4 dhcp reset` - отключить DHCP  
+`(config-if-gpon-0/13)#ont reset 2 1` - Перезагрузка (не путать со сбросом)    
 
 ## ZTE
 
-### Парамтеры линии и статистика отключений
+### Параметры линии и статистика отключений
 
 `show gpon onu state gpon-olt_1/6/3`  - состояние абонентов на сплиттере  
 ```
@@ -422,7 +434,7 @@ gpon-onu_1/13/5:2   -24.686(dbm)
 ```
 ###  Информация по ONU 
 
-`show gpon onu detail-info gpon-onu_1/8/1:17` -информация по ONU (разрывы и прочее)
+`show gpon onu detail-info gpon-onu_1/8/1:17` - детальная информация по ONU (разрывы и прочее)
 ```
 ONU interface:         gpon-onu_1/6/3:1
   Name:                ONU-3:1
@@ -453,7 +465,7 @@ ONU interface:         gpon-onu_1/6/3:1
    1   2024-12-03 18:04:38    2024-12-03 18:04:48     DyingGasp
    2   2024-12-03 18:06:20    2024-12-03 21:57:06     DyingGasp
 ```
-
+#### Задействованные порты
 `show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
 ```
 Interface:     eth_0/1
@@ -499,6 +511,7 @@ Mac address      Vlan   Type      Port                         Vc
 3c46.453e.1668   1222   Dynamic   gpon-onu_1/6/3:1          vport 3
 ```  
 
+#### Посмотреть трафик
 `show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
 ```
 ONU statistic:
@@ -516,6 +529,7 @@ Total statistic:
     Bytes:2574412910108        Packets:3352992688
 ```
 
+#### PPPoE
 `show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  
 ```
 hostid:             1
@@ -529,6 +543,7 @@ hostid:             1
   Online duration:  0 (s)
 ```
 
+#### Маршрутизация
 `show gpon remote-onu ip-host gpon-onu_1/17/4:1` - IP, DNS, Gateway (Маршрутизация)  
 ```
 Host ID:            1
@@ -681,7 +696,7 @@ Mac address      Vlan   Type      Port                         Vc
 #### Cвязка wifi-lan
 `pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
 
-### Перезагрузка либо сброс ONT
+### Перезагрузка и сброс ONT
 ```
 #config t  
 (config)# pon-onu  
@@ -700,12 +715,3 @@ OLT-ZTE_C320(gpon-onu-mng)#
 `OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web`  
 **запретить**  
 `OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web`
-
-
-### Полезные ссылки
-- [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
-
-
-### Disclaimer
-Все ключевые данные такие как IP адреса, серийные номера, маки и имена заменены на произвольные, и носят только информативный характер в качестве примера.
-
