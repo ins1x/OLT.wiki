@@ -9,7 +9,6 @@
 #### Проверка рабочих по сплиттеру
 `display ont info summary 0/1/7`  
 ```
-A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   Command is being executed. Please wait
   ------------------------------------------------------------------------------
   In port 0/1/7, the total of ONTs are: 23, online: 19
