@@ -308,7 +308,8 @@
        1         4         FE -             -        down       -
   --------------------------------------------------------------------------
 ``` 
-**(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` - пинг с модема
+### Пинг с модема
+**(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` 
 
 ## Конфигурация  
 **(config)#**`display current-configuration ont 0/1/0 4` - конфигурация ONT  
@@ -507,9 +508,36 @@ display arp 10.165.107.163
 
 ## Multicast  
 `display igmp user service-port 642` - проверка мультикаста по **index**  
-`display igmp user online all` - проверка мультикаста на рабочих стб онлайн  
 `display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
 
+`display igmp user online all` - все активные мультикасты онлайн 
+```
+  Command:
+          display igmp user all
+  Command is being executed. Please wait...
+  ------------------------------------------------------------------------------
+  User port  Bind     State   Auth    Quick     IGMP    Video   Log    Available
+             profiles                 leave     flow ID flow ID switch programs
+  ------------------------------------------------------------------------------
+  0/1/0/18284    -    offline no-auth MAC-based 18284   18284   enable  3
+  0/1/1/11012    -    offline no-auth MAC-based 11012   11012   enable  3
+  0/1/2/17602    -    offline no-auth MAC-based 17602   17602   enable  3
+  0/1/2/11021    -    online  no-auth MAC-based 11021   11021   enable  3
+  0/1/2/11035    -    offline no-auth MAC-based 11035   11035   enable  3
+  0/1/2/11063    -    offline no-auth MAC-based 11063   11063   enable  3
+  0/1/2/11028    -    offline no-auth MAC-based 11028   11028   enable  3
+```
+
+`display igmp uplink-port all` - показать настройки мультикаста на OLT
+```
+  ----------------------------------------------------------------------------
+   Port  | VLAN |  IGMP   | IGMP V2 router  | IGMP IPv6 | IGMP IPv6 V1 router
+         |      | version | present timer(s)| version   | present timer(s)
+  ----------------------------------------------------------------------------
+  0/17/0    1000    V2          0                V2           0
+  ----------------------------------------------------------------------------
+```
+ 
 ### Добавить Multicast  
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642` - удалить мультикаст  
