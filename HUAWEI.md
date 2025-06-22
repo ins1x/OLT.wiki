@@ -66,7 +66,7 @@
   0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
   0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
 ```
-## Разрывы соединения
+### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
 ```
  ------------------------------------------------------------------------------
@@ -146,6 +146,38 @@
   ADVICE      : No need to deal with it
   --- END
 ```
+
+`(config-if-gpon-0/1)#display port state 7` - Проверить статус порта на сплиттере (all просмотреть все)  
+```
+ ----------------------------------------------------------------------------
+  Port Information
+  ----------------------------------------------------------------------------
+  F/S/P                        0/1/7
+  Port state                   Online
+  Last down cause              LOS
+  Last up time                 2025-05-19 19:59:09+03:00
+  Last down time               2025-05-19 18:21:22+03:00
+  Port energy-saving flag      No
+  xPON MAC chipset state       Normal
+  Signal detect                Normal
+  Available bandwidth(Kbps)    993032
+  Illegal rogue ONT            Inexistent
+  ----------------------------------------------------------------------------
+  Optical Module State
+  ----------------------------------------------------------------------------
+  Optical Module status        Online
+  Laser state                  Normal
+  TX fault                     Normal
+  Temperature(C)               47
+  TX Bias current(mA)          29
+  Supply Voltage(V)            3.20
+  TX power(dBm)                5.10
+``` 
+
+Отключить PON порт (**Отключит все ONT подключенные на этот порт!**)  
+`(config-if-gpon-0/15)# shutdown`  
+**Включить PON порт**  
+`(config-if-gpon-0/15)#undo shutdown 3`  
 
 ## Информация по ONT
 ### Полная информация по ONT
