@@ -204,16 +204,16 @@ end
 
 #### Выключить/включить порт Ethernet на ONT
 ```
-OLT-ZTE_C320# config t
+config t
 Enter configuration commands, one per line.  End with CTRL/Z.
-OLT-ZTE_C320(config)# pon-onu
-OLT-ZTE_C320(config)# pon-onu-mng gpon-onu_1/1/8:5
+pon-onu
+pon-onu-mng gpon-onu_1/1/8:5
 ```
 далее выключить интерфейс **eth2**  
-`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state lock`  
+`(gpon-onu-mng)# interface eth eth_0/2 state lock`  
 
 либо включить интерфейс **eth2**  
-`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state unlock`
+`(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
 ### Multicast
 Добавить мультикаст  
@@ -374,11 +374,11 @@ Mac address      Vlan   Type      Port                         Vc
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
 
 ```
-OLT-ZTE_C320# config t
-OLT-ZTE_C320# pon-onu-mng gpon_1/1/8:5
-OLT-ZTE_C320(gpon-onu-mng)#
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)#
 ```
 **разрешить**  
-`OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web`  
+`(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web`  
 **запретить**  
-`OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web`
+`(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web`
