@@ -355,8 +355,7 @@
    Ont autofind time   : 2025-06-06 09:37:48+03:00
    ----------------------------------------------------------------------------
 ```
-`display current-configuration | include 48575А4380F4AAAA` - посмотреть где сидит SN  
-`ping 10.165.104.151, display arp 10.165.107.163` - найти модем который поднимает телефонию  
+`display current-configuration | include 48575А4380F4AAAA` - посмотреть где сидит SN    
 
 `display location 4cf9-5dd3-1aaa` - найти модем по маку (мак в формате xxxx-xxxx-xxxx)  
 `(config)#display mac address all | include 60f1-8a49-aaaa` - поиск по определенному маку  
@@ -380,6 +379,25 @@
 (config)#interface gpon 0/0
 (config-if-gpon-0/0)#ont delete 0 0
 (config-if-gpon-0/0)#ont add 6 31 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+```
+
+## VoIP
+Найти модем который поднимает телефонию  
+```
+ping 10.165.104.151
+display arp 10.165.107.163
+```
+
+Проверить состояние POTS(FXS) портов
+**(config-if-gpon-0/9)#**`display ont port state 1 13 pots-port all`
+```
+  ------------------------------------------------------------------------------
+   Port Physical Admin  Hook    Session    Service     Call          Service
+   ID   State    State  State   Type       State       State         Codec
+  ------------------------------------------------------------------------------
+   1    Normal   Unlock OnHook  Idle       InService   Idle          G711U
+   2    Normal   Unlock OnHook  Idle       LocalBlock  Deactivated   G711U
+  ------------------------------------------------------------------------------
 ```
 
 ## VLAN  
