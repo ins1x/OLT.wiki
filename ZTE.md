@@ -190,6 +190,19 @@ end
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
 
+#### Выключить/включить порт Ethernet на ONT
+```
+OLT-ZTE_C320# config t
+Enter configuration commands, one per line.  End with CTRL/Z.
+OLT-ZTE_C320(config)# pon-onu
+OLT-ZTE_C320(config)# pon-onu-mng gpon-onu_1/1/8:5
+```
+далее выключить интерфейс **eth2**  
+`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state lock`  
+
+либо включить интерфейс **eth2**  
+`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state unlock`
+
 ### Multicast
 `(config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2` - добавить мультикаст  
 
@@ -208,26 +221,13 @@ sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.
 ```
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1ё
-```
+``` 
 
-#### Прошивка
+### Прошивка
 `show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
-`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку 
 
-#### Выключить/включить порт Ethernet на ONT
-```
-OLT-ZTE_C320# config t
-Enter configuration commands, one per line.  End with CTRL/Z.
-OLT-ZTE_C320(config)# pon-onu
-OLT-ZTE_C320(config)# pon-onu-mng gpon-onu_1/1/8:5
-```
-далее выключить интерфейс **eth2**  
-`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state lock`  
-
-либо включить интерфейс **eth2**  
-`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state unlock`
-
-###  Поиск и регистрация ONU
+### Поиск и регистрация ONU
 `show gpon onu by sn ZTEGC1B3AAAA` поиск по серийнику 
 ```
 SearchResult
@@ -295,7 +295,7 @@ Mac address      Vlan   Type      Port                         Vc
 (gpon-onu-mng)# reboot - перезагрузка, (gpon-onu-mng)# restore factory - сброс
 ```
 
-#### Разрешить на WAN интерфейсе ONT доступ к Web-GUI
+**Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
 
 ```
 OLT-ZTE_C320# config t
