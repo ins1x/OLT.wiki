@@ -1,0 +1,308 @@
+## ZTE
+
+### Параметры линии и статистика отключений
+
+`show gpon onu state gpon-olt_1/6/3`  - состояние абонентов на сплиттере  
+```
+OnuIndex               Admin State  OMCC State   O7 State     Phase State
+----------------------------------------------------------------------------
+gpon-onu_1/13/5:1      enable       enable       operation    working
+gpon-onu_1/13/5:2      enable       enable       operation    working
+```
+`show pon power onu-rx gpon-olt_1/2/4` - оптические параметры абонетов на сплиттере
+```
+Onu                 Rx power
+------------------------------------
+gpon-onu_1/13/5:1   -19.508(dbm)
+gpon-onu_1/13/5:2   -24.686(dbm)
+```
+`show pon power attenuation gpon-onu_1/15/7:2` - оптические параметры ONU (затухание)  
+```
+           OLT                  ONU              Attenuation
+--------------------------------------------------------------------------
+ up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
+ down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
+```
+###  Информация по ONU 
+
+`show gpon onu detail-info gpon-onu_1/8/1:17` - детальная информация по ONU (разрывы и прочее)
+```
+ONU interface:         gpon-onu_1/6/3:1
+  Name:                ONU-3:1
+  Type:                MA670
+  State:               ready
+  Admin state:         enable
+  Phase state:         working
+  Authentication mode: sn
+  SN Bind:             enable with SN check
+  Serial number:       DPDPBBAA668
+  Password:
+  Device ID:
+  Description:         ONU-3:1
+  Vport mode:          gemport
+  DBA Mode:            Hybrid
+  ONU Status:          enable
+  OMCI BW Profile:     enable
+  Line Profile:        N/A
+  Service Profile:     N/A
+  Alarm Profile:       N/A
+  Performance Profile: N/A
+  ONU Distance:        5555m
+  Online Duration:     232h 19m 43s
+  FEC:                 none
+  1PPS+ToD:            disable
+------------------------------------------
+       Authpass Time          OfflineTime             Cause
+   1   2024-12-03 18:04:38    2024-12-03 18:04:48     DyingGasp
+   2   2024-12-03 18:06:20    2024-12-03 21:57:06     DyingGasp
+```
+#### Задействованные порты
+`show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
+```
+Interface:     eth_0/1
+Speed status:  full-1000
+Operate status:enable
+Admin status:  unlock
+Arc:           0
+Arc-interval   0
+Expect-type:   0
+Speed config:  auto
+Eth-loop:      disable
+Max-frame:     1632
+Pause-time:    0
+Wiring :       dce
+BridgeOrIP:    either
+PPPOE-filter:  disable
+Power-control: disable
+
+Interface:     eth_0/2
+Speed status:  auto
+Operate status:disable
+Admin status:  unlock
+Arc:           0
+Arc-interval   0
+Expect-type:   0
+Speed config:  auto
+Eth-loop:      disable
+Max-frame:     1632
+Pause-time:    0
+Wiring :       dce
+BridgeOrIP:    either
+PPPOE-filter:  disable
+Power-control: disable
+```
+
+`show mac gpon onu gpon-onu_1/6/7:25` - инф по MAC с ONU
+```
+Total mac address : 2
+
+Mac address      Vlan   Type      Port                         Vc
+------------------------------------------------------------------------
+3c46.453e.1668   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
+3c46.453e.1668   1222   Dynamic   gpon-onu_1/6/3:1          vport 3
+```  
+
+#### Посмотреть трафик
+`show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
+```
+ONU statistic:
+   Input rate :                332 Bps                3 pps
+   Output rate:                859 Bps                7 pps
+   Input bandwidth throughput :0.0%
+   Output bandwidth throughput: N/A
+Interface peak rate:
+   Input peak rate :           14818459 Bps            11727 pps
+   Output peak rate:           28246961 Bps            45669 pps
+Total statistic:
+  Input:
+    Bytes:570473112402         Packets:2622924893
+  Output:
+    Bytes:2574412910108        Packets:3352992688
+```
+
+#### PPPoE
+`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  
+```
+hostid:             1
+  NAT:              enable
+  Mode:             auto
+  Connect:          always
+  Release timer:    1200 (s)
+  Username:         170XXXXXXXX0001@beltel.by
+  Password:         123456789
+  Status:           unconfigured
+  Online duration:  0 (s)
+```
+
+#### Маршрутизация
+`show gpon remote-onu ip-host gpon-onu_1/17/4:1` - IP, DNS, Gateway (Маршрутизация)  
+```
+Host ID:            1
+HostName:
+Identify:
+IP:                 0.0.0.0
+Mask:               0.0.0.0
+Gateway:            0.0.0.0
+Primary DNS:        0.0.0.0
+Second DNS:         0.0.0.0
+DHCP-enable:        true
+Ping-response:      true
+Traceroute-response:true
+MAC:                3c46.453e.AAAA
+CurIP:              10.XXX.4.102
+CurMask:            255.255.224.0
+CurGateway:         10.XXX.0.1
+CurPriDNS:          10.AAA.0.14
+CurSecDNS:          10.AAA.0.13
+DomainName:
+```
+
+### Конфигурация
+`show onu running config gpon-onu_1/8/4:30` - посмотреть текущий конфиг ONU  
+`show run interface gpon-onu_1/8/4:30` - Просмотр полной конфигурации интерфейса для ONT
+```
+Building configuration...
+!
+interface gpon-onu_1/1/8:4
+  name Customer-1
+  description Internet-Customer-1
+  tcont 1 name acsata profile UP-70M
+  gemport 1 name Internet unicast tcont 1 dir both
+  gemport 1 traffic-limit upstream DOWN-70M downstream DOWN-70M
+  switchport mode hybrid vport 1
+  service-port 1 vport 1 user-vlan 1108 vlan 1108 svlan 1400
+!
+end
+```
+#### Настройка в router 
+```
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
+(gpon-onu-mng)#pppoe 1 nat enable user 176000505590001@beltel.by password 3010505000
+(gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+(gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
+```
+#### Настройка в bridge
+```
+(gpon-onu-mng)#no switchport-bind iphost 1
+(gpon-onu-mng)#no pppoe 1
+(gpon-onu-mng)#no vlan-filter-mode iphost 1
+(gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
+```
+
+### Multicast
+`(config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2` - добавить мультикаст  
+
+### VoIP
+
+#### Настроить телефонию вручную 
+```
+conf t
+pon-onu-mng gpon-onu_1/7/4:20
+no sip-user pots_0/1
+sip-user pots_0/1 sip-agent 2 user-aor +375172421200 username +375172421200@ims.beltel.by password 12345678
+sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.beltel.by password 12345678
+```
+
+#### Снять телефонию с порта
+```
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#no sip-user pots_0/1ё
+```
+
+#### Прошивка
+`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
+`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+
+#### Выключить/включить порт Ethernet на ONT
+```
+OLT-ZTE_C320# config t
+Enter configuration commands, one per line.  End with CTRL/Z.
+OLT-ZTE_C320(config)# pon-onu
+OLT-ZTE_C320(config)# pon-onu-mng gpon-onu_1/1/8:5
+```
+далее выключить интерфейс **eth2**  
+`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state lock`  
+
+либо включить интерфейс **eth2**  
+`OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state unlock`
+
+###  Поиск и регистрация ONU
+`show gpon onu by sn ZTEGC1B3AAAA` поиск по серийнику 
+```
+SearchResult
+-----------------
+gpon-onu_1/6/3:1
+``` 
+Вариант 2: `show running-config | begin ZTEGC166AAAA` - долго ищет
+
+`show gpon onu baseinfo gpon-olt_1/15/5` - показывает зарегистрированные серийники на порту  
+```
+OnuIndex            Type        Mode    AuthInfo                State
+-------------------------------------------------------------------------------
+gpon-onu_1/6/3:1    MA670       sn      SN:DPDP453E1BBB         ready
+gpon-onu_1/6/3:2    ZTEG-F660   sn      SN:ZTEGC1FFEAAA         ready
+gpon-onu_1/6/3:4    ZTEG-F660   sn      SN:ZTEGC1BC3CCC         ready
+```
+`show gpon onu uncfg` - незарегистрированные серийники на олт
+```
+OnuIndex                 Sn                  State
+---------------------------------------------------------------------
+gpon-onu_1/4/5:1         ZTEGC0522AAA        unknown
+gpon-onu_1/16/8:1        ZTEGC1DB0BBB        unknown
+```  
+
+`show running-config interface gpon-olt_1/6/3` - список зарегистрированных в конфиге
+```
+Building configuration...
+!
+interface gpon-olt_1/6/3
+  onu 1 type MA670 sn DPDP453E1AAA
+  onu 2 type ZTEG-F660 sn ZTEGC1FFEBBB
+!
+end
+```
+
+`show mac 9813.33f8.AAAA` - поиск по MAC  
+```
+Total mac address : 3
+
+Mac address      Vlan   Type      Port                         Vc
+------------------------------------------------------------------------
+3c46.453e.AAAA   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
+```
+
+#### Разрегистрация
+```
+(config)#interface gpon-olt_1/12/7
+(config-if)#no onu 7
+```
+
+`show gpon remote-onu equip gpon-onu_1/1/8:5` - версия ONT (доступно не на всех OLT)  
+`show pon-loopback-detection` - поиск петли
+
+### Wi-fi
+`show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
+
+#### Cвязка wifi-lan
+`pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
+
+### Перезагрузка и сброс ONT
+```
+#config t  
+(config)# pon-onu  
+(config)# pon-onu-mng gpon-onu_1/1/8:5  
+(gpon-onu-mng)# reboot - перезагрузка, (gpon-onu-mng)# restore factory - сброс
+```
+
+#### Разрешить на WAN интерфейсе ONT доступ к Web-GUI
+
+```
+OLT-ZTE_C320# config t
+OLT-ZTE_C320# pon-onu-mng gpon_1/1/8:5
+OLT-ZTE_C320(gpon-onu-mng)#
+```
+**разрешить**  
+`OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web`  
+**запретить**  
+`OLT-ZTE_C320(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web`
