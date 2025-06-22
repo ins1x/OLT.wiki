@@ -229,6 +229,22 @@
   TR069 IP index      :0
 ```
 
+### Предупреждения c ONT
+
+**(config-if-gpon-0/1)#**`display ont alarm-state 7 26`
+```
+  ---------------------------------------------------------------------
+  F/S/P              : 0/1/7
+  ---------------------------------------------------------------------
+  ONT ID             : 26
+  Active Alarm List  :
+  (1)The loss of signals occurs on the ethernet port of the ONT(ETH
+      Port ID:1)
+  (2)The loss of signals occurs on the ethernet port of the ONT(ETH
+      Port ID:2)
+  ---------------------------------------------------------------------
+```
+
 ### Список MAC
 **(config)#**`display mac-address port 0/5/4 ont 9`  
 ```
