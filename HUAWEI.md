@@ -370,6 +370,19 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
   -----------------------------------------------------------------------
 ```
 
+#### Разрегистрация ONT
+```
+(config)#interface gpon 0/1
+(config-if-gpon-0/12)#ont delete 3 4
+```
+
+#### Регистрация ONT
+```
+(config)#interface gpon 0/0
+(config-if-gpon-0/0)#ont delete 0 0
+(config-if-gpon-0/0)#ont add 6 31 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+```
+
 ### VLAN  
 `display service-port port 0/5/13 ont 14` - список VLAN на ONT 
 ```
@@ -381,15 +394,70 @@ A8M2XX-A2XXUL7X(config)#display ont info summary 0/1/7
    11383  130 common   gpon 0/1 /7  26   4     vlan  40         204  204  up
   -----------------------------------------------------------------------------
 ``` 
-`#display mac-address vlan 1000` - проверка одинаковых MAC  
-`#display mac-address max-mac-count service-port 3139` - кол-во MAC по влану  
-`#undo service-port 898` - удалить услугу по индексу
+`display mac-address vlan 1000` - проверка одинаковых MAC  
+`display mac-address max-mac-count service-port 3139` - кол-во MAC по влану  
+`undo service-port 898` - удалить услугу по индексу VLAN
 > (может прервать операцию если остался мультикаст, тогда необх. сперва удалить мультикаст)   
 
+### Профили
+
+`display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
+```
+  ------------------------------------------------------------------------------
+  Profile-ID  Profile-name                                Binding times
+  ------------------------------------------------------------------------------
+  0           line-profile_default_0                      0
+  2001        line-profile_2001                           1795
+  4052        VPN-1GB                                     0
+  4088        test_IQM                                    1
+  6001        MDU_HUAWEI                                  1
+  ------------------------------------------------------------------------------
+
+`display current-configuration ont 0/0/0 0` - Проверить профиль абонента
+```
+[MA5600V800R018: 8510]
+#
+[gpon]
+  <gpon-0/4>
+ interface gpon 0/4
+ ont add 5 18 sn-auth "4857544AAAAAAAA" omci ont-lineprofile-id 2001
+ ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+#
+```
+Проверка скорости профиля (down)
+`display traffic table ip index 201` - (201 заменить на нужный индекс)
+```
+  ------------------------------------------------
+  TD Index               : 201
+  TD Name                : PPPoE-DOWN
+  Priority               : 2
+  Copy Priority          : -
+  Mapping Index          : -
+  CTAG Mapping Priority  : -
+  CTAG Mapping Index     : -
+  CTAG Default Priority  : 0
+  Priority Policy        : tag-pri
+  CIR                    : 204800 kbps
+  CBS                    : 38400000 bytes
+  PIR                    : 614400 kbps
+  PBS                    : 57600000 bytes
+  Fix                    : 0 kbps
+  CAR Threshold Profile  : -
+  Color Mode             : color-blind
+  Color Policy           : dei
+  Referenced Status      : used
+  E2E Mapping Priority   : -
+  E2E Mapping Index      : -
+  E2E Default Priority   : -
+  Yellow WRR Weight      : auto
+  Green WRR Weight       : auto
+  ------------------------------------------------
+```
+
 ### Multicast  
-`#display igmp user service-port 642` - проверка мультикаста по **index**  
-`#display igmp user online all` - проверка мультикаста на рабочих стб онлайн  
-`#display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
+`display igmp user service-port 642` - проверка мультикаста по **index**  
+`display igmp user online all` - проверка мультикаста на рабочих стб онлайн  
+`display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
 
 #### Добавить Multicast  
 Предварительно перейти в настройку командой `#btv`     
