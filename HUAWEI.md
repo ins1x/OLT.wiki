@@ -1,4 +1,3 @@
-## HUAWEI
 > Для huawei если указано в скобках (config-if-gpon-X/X) то необходимо   
 предварительно зайти в интерфейс командой `(config)#interface gpon X/X`  
 
