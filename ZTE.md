@@ -7,6 +7,9 @@ OnuIndex               Admin State  OMCC State   O7 State     Phase State
 gpon-onu_1/13/5:1      enable       enable       operation    working
 gpon-onu_1/13/5:2      enable       enable       operation    working
 ```
+ 
+> working - рабочие абоненты, LOS - горит LOS на модеме, DyingGasp - проблема в коннекторе, offline - модем выключен.
+
 `show pon power onu-rx gpon-olt_1/2/4` - оптические параметры абонетов на сплиттере
 ```
 Onu                 Rx power
@@ -21,6 +24,17 @@ gpon-onu_1/13/5:2   -24.686(dbm)
  up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
  down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
 ```
+
+`show card` - Состояние плат
+```
+Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
+-------------------------------------------------------------------------------
+1    1     0    PRWG    PRWG     0     090301                  INSERVICE
+1    1     1    GTGH    GTGHG    16    140901  V4.3P7          INSERVICE
+1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY
+```
+> inservice - все в норме, hwonline - плата зависла.
+
 ###  Информация по ONU 
 
 `show gpon onu detail-info gpon-onu_1/8/1:17` - детальная информация по ONU (разрывы и прочее)
@@ -202,7 +216,71 @@ OLT-ZTE_C320(config)# pon-onu-mng gpon-onu_1/1/8:5
 `OLT-ZTE_C320(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
 ### Multicast
-`(config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2` - добавить мультикаст  
+Добавить мультикаст  
+```
+configure terminal
+(config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2
+```
+
+Добавление 1000 VLANa на любой Ethernet-порт модема  
+```
+configure terminal
+(config)#pon-onu-mng gpon-onu_0/0/0:0
+(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+(gpon-onu-mng)#vlan port eth_0/4 vlan 1000
+(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+(gpon-onu-mng)#multicast vlan add vlanlist 1000 – если мультикаста нет вообще
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
+```
+
+### VLAN
+
+**Удаление Vlan на OLT**  
+```
+configure terminal
+(config)#interface gpon-onu_0/0/0:0
+(config-if)#no tcont 0
+```
+
+**Удаление Vlan на ONT**  
+```
+configure terminal
+(config)#pon-onu-mng gpon-onu_0/0/0:0
+(gpon-onu-mng)#no flow 0
+```
+
+### Профиль
+
+Проверка профилей созданных на OLT  
+`show traffic-profile`
+```
+-----------------------------------------------------------------
+No. 1 profile : OHRANA
+-----------------------------------------------------------------
+No. 2 profile : DOWN-VPN
+-----------------------------------------------------------------
+No. 3 profile : DOWN-MNGMNT
+-----------------------------------------------------------------
+No. 4 profile : DOWN-VOIP-6MB
+-----------------------------------------------------------------
+No. 5 profile : HOMEWIFI-DOWN
+-----------------------------------------------------------------
+No. 6 profile : DOWN-IPTV-20MB
+-----------------------------------------------------------------
+No. 7 profile : DOWN-VPN-24576
+-----------------------------------------------------------------
+No. 8 profile : DOWN-PPPOE-40MB
+-----------------------------------------------------------------
+No. 9 profile : DOWN-VOIP-320KB
+```
+
+Корректировка профиля
+```
+configure terminal
+(config)#interface gpon-onu_0/0/0:0
+(config-if)#tcont 1 name tcont1 profile UP-PPPoE-50MB
+(config-if)#traffic-profile DOWN-PPPOE-100MB vport 1 direction egress
+```
 
 ### VoIP
 
