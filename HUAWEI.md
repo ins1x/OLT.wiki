@@ -71,6 +71,8 @@
   0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
   0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
 ```
+> Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.htm
+
 ### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
 ```
@@ -465,9 +467,67 @@ display arp 10.165.107.163
    11383  130 common   gpon 0/1 /7  26   4     vlan  40         204  204  up
   -----------------------------------------------------------------------------
 ``` 
+`display service-port 11348` - статистика по конкретному индексу.
+```
+ -------------------------------------------------------------
+  Index               : 11348
+  VLAN ID             : 1237
+  VLAN attr           : common
+  Port type           : gpon
+  F/S/P               : 0/1/7
+  ONT ID              : 26
+  GEM port index      : 5
+  Flow type           : vlan
+  Flow para           : 50
+  TX                  : 205
+  Inbound table name  : VoIP-DOWN
+  RX                  : 205
+  Outbound table name : VoIP-DOWN
+  Admin status        : enable
+  State               : up
+  Label               : -
+  Priority            : -
+  PVC bundle          : no
+  Max MAC count       : 1023
+  Tag transform       : translate
+  Description         :
+  Remote description  :
+  Service-port bundle : -
+  Cos                 : -
+  Car-Group           : -
+  Static MAC          :
+  IP address          :
+  Stat. performance   : disable
+  Subscriber ID       : -
+  MAC authen          : no
+  -------------------------------------------------------------
+```
+
 `display mac-address vlan 1000` - проверка одинаковых MAC  
-`display mac-address max-mac-count service-port 3139` - кол-во MAC по влану  
-`undo service-port 898` - удалить услугу по индексу VLAN
+```
+  -----------------------------------------------------------------------
+   SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
+   INDEX INDEX
+  -----------------------------------------------------------------------
+       -     -  eth  845b-XXXX-616b dynamic  0 /17/0 A -    -        1000
+       -     -  eth  c8c4-XXXX-b258 dynamic  0 /17/0 A -    -        1000
+       -     -  eth  a49b-XXXX-f9ba dynamic  0 /17/0 A -    -        1000
+   11407     -  gpon 585f-XXXX-9848 dynamic  0 /1 /7   28   2        1000
+   17704     -  gpon 00e1-XXXX-0a9b dynamic  0 /1 /0   13   2        1000
+   11035     -  gpon d071-XXXX-147d dynamic  0 /1 /2   8    2        1000
+```
+
+`undo service-port 898` - удалить услугу по индексу 
+
+`display mac-address max-mac-count service-port 3139` - кол-во MAC по влану
+```
+  --------------------------------------------------------------------------
+   SRV-P TYPE  F /S /P  VPI  VCI   VLAN ID FLOWTYPE   FLOWPARA    LEARNABLE
+   INDEX                                                          MAC NUMBER
+  --------------------------------------------------------------------------
+   11348 gpon  0 /1 /7  26   5        7777 vlan       50                1023
+  --------------------------------------------------------------------------
+```  
 > (может прервать операцию если остался мультикаст, тогда необх. сперва удалить мультикаст)   
 
 ## Профили
