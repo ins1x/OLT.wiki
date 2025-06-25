@@ -71,7 +71,7 @@
   0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
   0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
 ```
-> Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.htm
+> Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.html
 
 ### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
@@ -530,6 +530,22 @@ display arp 10.165.107.163
 ```  
 > (может прервать операцию если остался мультикаст, тогда необх. сперва удалить мультикаст)   
 
+`display service-port all sort-by vlan` - Показать все индексы с сортировкой по Vlan (можно включит сортировку по port)  
+```
+  Switch-Oriented Flow List
+  -----------------------------------------------------------------------------
+   INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
+         ID   ATTR     TYPE                    TYPE  PARA
+  -----------------------------------------------------------------------------
+       2  130 common   gpon 0/5 /10 4    4     vlan  40         204  204  down
+       4  130 common   gpon 0/5 /10 6    4     vlan  40         204  204  up
+       8  130 common   gpon 0/5 /10 8    4     vlan  40         204  204  up
+      10  130 common   gpon 0/5 /10 9    4     vlan  40         204  204  up
+      12  130 common   gpon 0/5 /10 10   4     vlan  40         204  204  down
+      14  130 common   gpon 0/5 /10 12   4     vlan  40         204  204  down
+      20  130 common   gpon 0/5 /10 14   4     vlan  40         204  204  up
+```
+
 ## Профили
 
 `display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
@@ -643,3 +659,6 @@ display arp 10.165.107.163
 ## Перезагрузка и сброс ONT  
 `(config-if-gpon-0/13)#ont factory-setting-restore 2 1` - Ресет (Полный сброс)  
 `(config-if-gpon-0/13)#ont reset 2 1` - Перезагрузка (не путать со сбросом)  
+
+## Прочее
+`idle-timeout 10` - изменить тайм-аут сессии в минутах
