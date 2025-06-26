@@ -236,6 +236,12 @@
   TR069 management    :Disable
   TR069 IP index      :0
 ```
+При нормальной работе должны быть выставлены:  
+``` 
+ Control flag : active // ONU активна на OLT  
+ Run state : online // ONU в сети, если oofline проблема с линией или ONU
+ Config state : normal // Если failed то проблема с конфигом
+```
 
 ### Предупреждения c ONT
 
