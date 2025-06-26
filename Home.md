@@ -6,6 +6,7 @@
 - [ZTE OLT](https://github.com/ins1x/OLT/wiki/ZTE)
 
 **Полезные ссылки**
+- [GPON Fundamentals](https://sites.google.com/site/amitsciscozone/gpon/gpon-fundamentals)
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
 
