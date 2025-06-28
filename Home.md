@@ -1,5 +1,5 @@
 **OLT OLT CLI basic admin commands (RU)**  
-Список команд для обслуживания ZTEC300 и MA5600.  
+Список команд для обслуживания ZTEC3XX и MA56XX.  
 
 **Оглавление**
 - [HUAWEI OLT](https://github.com/ins1x/OLT/wiki/HUAWEI)
