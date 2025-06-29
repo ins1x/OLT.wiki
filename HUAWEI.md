@@ -358,7 +358,30 @@
 **(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` 
 
 ## Конфигурация  
-**(config)#**`display current-configuration ont 0/1/0 4` - конфигурация ONT  
+**(config)#**`display current-configuration ont 0/11/8 8` - конфигурация ONT  
+```
+#
+[gpon]
+  <gpon-0/11>
+ interface gpon 0/11
+ ont add 8 8 sn-auth "44504450XXXXXXXX" omci ont-lineprofile-id 2001
+ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+#
+[bbs-config]
+  <bbs-config>
+ service-port 9519 vlan 123 gpon 0/11/8 ont 8 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
+traffic-table index 204
+ service-port 9520 vlan 3118 gpon 0/11/8 ont 8 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+traffic-table index 201
+ service-port 9521 vlan 1231 gpon 0/11/8 ont 8 gemport 5 multi-service user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
+traffic-table index 205
+#
+return
+```
+
+`display current-configuration | include vlan 123` - Найти по конкретному VLAN  
+
+[display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)
 
 ### Отключение ethernet-порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
