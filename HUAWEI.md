@@ -382,13 +382,18 @@ traffic-table index 205
 #
 return
 ```
-Расширенные возможности:
-- `display current-configuration | include vlan 123` - Найти по конкретному VLAN  
+Расширенные возможности фильтрации вывода:
+- `display current-configuration | include vlan 123` - Найти по конкретному  
 - `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
-- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге (VLAN заменить на интересующий параметр)  
+- `display current-configuration | begin vlan 123` - Найти по первому вхождению  
+- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге 
+> (VLAN заменить на интересующий параметр в конфиге)  
 
-[displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
-[display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
+Система позволяет использовать | **count** для отображения количества строк, | **section** для отображения вывода команды по разделам после использования режима фильтрации, | **ignore-case **для сопоставления строки символов без учета регистра и | no-more для отображения отфильтрованной выходной информации только на одном экране. | **count**, | **section**, | **ignore-case** и | **no-more** могут работать вместе со следующими режимами фильтрации.
+
+Подробнее:  
+- [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
+- [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
 ### Отключение ethernet-порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
