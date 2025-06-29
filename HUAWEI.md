@@ -495,8 +495,8 @@ quit
 ```
 
 ### Активировать ONU на порту
-**(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать
-**(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать
+**(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
+**(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
 
 ## VoIP
 Найти модем который поднимает телефонию  
