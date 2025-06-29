@@ -1,4 +1,4 @@
-**OLT OLT CLI basic admin commands (RU)**  
+**OLT CLI basic admin commands (RU)**  
 Список команд для обслуживания ZTEC3XX и MA56XX.  
 
 **Оглавление**
@@ -9,6 +9,3 @@
 - [GPON Fundamentals](https://sites.google.com/site/amitsciscozone/gpon/gpon-fundamentals)
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
-
-**Disclaimer**
-Все ключевые данные такие как IP адреса, серийные номера, маки и имена заменены на произвольные, и носят только информативный характер.
