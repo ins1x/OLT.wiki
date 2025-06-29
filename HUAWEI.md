@@ -159,7 +159,7 @@
   --- END
 ```
 
-`(config-if-gpon-0/1)#display port state 7` - Проверить статус порта на сплиттере (all просмотреть все)  
+**(config-if-gpon-0/1)**`#display port state 7` - Проверить статус порта на сплиттере (all просмотреть все)  
 ```
  ----------------------------------------------------------------------------
   Port Information
@@ -187,9 +187,9 @@
 ``` 
 
 Отключить PON порт (**Отключит все ONT подключенные на этот порт!**)  
-`(config-if-gpon-0/15)# shutdown`  
+**(config-if-gpon-0/15)#**`shutdown`  
 **Включить PON порт**  
-`(config-if-gpon-0/15)#undo shutdown 3`  
+**(config-if-gpon-0/15)#**`undo shutdown 3`  
 
 ## Информация по ONT
 ### Полная информация по ONT
