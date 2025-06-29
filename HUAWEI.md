@@ -3,7 +3,10 @@
 > Для Huawei если указано в скобках (config-if-gpon-X/X) то необходимо   
 предварительно зайти в интерфейс командой `(config)#interface gpon X/X`  
 
-Для увеличения времени сессии `idle-timeout 10` - изменить тайм-аут сессии в минутах (по-умолчанию 5 минут)  
+Увеличения времени сессии:  
+`idle-timeout 10` - изменить тайм-аут сессии в минутах 
+`undo idle-timeout` - вернуть стандартное значение (по-умолчанию 5 минут)
+
 Просмотреть историю [команд](https://support.huawei.com/enterprise/en/doc/DOC1000041693/32b784cf/display-current-configuration) `display history-command` (за сеанс)  
 
 ## Сокращения и аббревиатуры
