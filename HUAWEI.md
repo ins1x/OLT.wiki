@@ -4,7 +4,7 @@
 предварительно зайти в интерфейс командой `(config)#interface gpon X/X`  
 
 Для увеличения времени сессии `idle-timeout 10` - изменить тайм-аут сессии в минутах (по-умолчанию 5 минут)  
-Просмотреть историю введенных ранее за сеанс команд `display history-command`  
+Просмотреть историю [команд](https://support.huawei.com/enterprise/en/doc/DOC1000041693/32b784cf/display-current-configuration) `display history-command` (за сеанс)  
 
 ## Сокращения и аббревиатуры
 
