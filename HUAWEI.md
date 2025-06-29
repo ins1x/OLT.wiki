@@ -494,6 +494,10 @@ quit
 (config-if-gpon-0/0)#ont add 6 31 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 ```
 
+### Активировать ONU на порту
+**(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать
+**(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать
+
 ## VoIP
 Найти модем который поднимает телефонию  
 ```
