@@ -24,7 +24,9 @@
 **TDM** — мультиплексирование с временным разделением  
 **TDMA** — множественный доступ с временным разделением
 
-[Huawei Glossary (Terms)](https://info.support.huawei.com/hedex/api/pages/EDOC1100413634/FEN1022J/03/resources/en-us_topic_0159772514.html)  
+Полезные ссылки:
+- [Glossary (Terms)](https://info.support.huawei.com/hedex/api/pages/EDOC1100413634/FEN1022J/03/resources/en-us_topic_0159772514.html)  
+- [Huawei OLT Glossary](https://telecompartsonline.com/huawei-olt-glossary/)
 
 ### Потоки
 
