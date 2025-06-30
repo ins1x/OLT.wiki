@@ -411,8 +411,8 @@ Option 82 состоит из двух suboptions:
 `dhcp option82 enable` 
  
 После включения проверить:  
+`display dhcp option82 config`  
 ```
-display dhcp option82 config
 DHCP option82 is enabled 
 ```
 
