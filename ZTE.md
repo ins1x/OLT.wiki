@@ -215,6 +215,9 @@ pon-onu-mng gpon-onu_1/1/8:5
 либо включить интерфейс **eth2**  
 `(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
+### Option 82
+`show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли optioт 82 на ONU
+
 ## Multicast
 Добавить мультикаст  
 ```
