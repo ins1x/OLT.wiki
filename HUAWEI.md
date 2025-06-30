@@ -382,8 +382,30 @@ return
 ### Отключение ethernet-порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
 
-### Отключить DHCP
+### DHCP
+
+#### Отключить DHCP
 **(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
+
+#### Option 82
+Option 82 - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
+На коммутаторах SNR DHCP Option 82 может использоваться как с функционалом DHCP Snooping (ip dhcp snooping information option), так и с DHCP Relay (ip dhcp relay information option).
+
+> Важно! Одновременно включать DHCP Snooping Information Option и DHCP Relay Information Option нельзя!
+
+Option 82 состоит из двух suboptions:  
+- Agent Circuit ID - содержит информацию о том, с какого порта пришел запрос на коммутатор;
+- Agent Remote ID - идентификатор самого коммутатора.
+
+**Проверить [option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent)**
+`display dhcp option82 config`
+```
+  DHCP option82 is enabled
+  Maximum length of DHCP packet is 900 bytes
+  DHCP Sub-Option7 is disabled
+  DHCP Sub-Option90 is disabled
+  DHCP option82 transparent user-vlan: -
+```
 
 ## Поиск и регистрация
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
