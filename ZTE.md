@@ -186,6 +186,27 @@ interface gpon-onu_1/1/8:4
 !
 end
 ```
+Режимы конфигурации:  
+1. Global configuration mode  
+```
+ZXAN#configure terminal
+Enter the configuration commands, one per line. End with CTRL/Z.
+ZXAN(config)#
+```
+
+2. PON configuration mode and configure ONU type  
+```
+ZXAN(config)#pon
+ZXAN(config-pon)#onu-type ZTEG-F820 gpon
+```
+
+3. Configure ONU port type  
+```
+ZXAN(config-pon)#onu-type-if ZTEG-F820 eth_0/1-24
+ZXAN(config-pon)#exit
+ZXAN(config)#
+```
+
 ### Настройка в router 
 ```
 (config)#pon-onu-mng gpon-onu_1/6/7:25
@@ -291,13 +312,13 @@ No. 8 profile : DOWN-PPPOE-40MB
 No. 9 profile : DOWN-VOIP-320KB
 ```
 
-Корректировка профиля
+**Корректировка профиля**  
 ```
 configure terminal
 (config)#interface gpon-onu_0/0/0:0
 (config-if)#tcont 1 name tcont1 profile UP-PPPoE-50MB
 (config-if)#traffic-profile DOWN-PPPOE-100MB vport 1 direction egress
-```
+``` 
 
 ## VoIP
 
@@ -394,8 +415,20 @@ Mac address      Vlan   Type      Port                         Vc
 config t
 pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)#
+(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
 ```
+
 **разрешить**  
-`(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web`  
+```
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)#
+(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
+```
 **запретить**  
-`(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web`
+```
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)#
+(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
+```
