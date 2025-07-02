@@ -202,6 +202,20 @@ end
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
 
+### Выключить/включить логический порт на OLT
+**Включить**  
+```
+#conf t
+(config)#interface gpon-onu_1/8/7:1
+(config-if)#shutdown   
+```
+**Выключить**  
+```
+#conf t
+(config)#interface gpon-onu_1/8/7:1
+(config-if)#no shutdown 
+```
+
 ### Выключить/включить порт Ethernet на ONT
 ```
 config t
