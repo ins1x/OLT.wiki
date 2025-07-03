@@ -493,10 +493,24 @@ Mac address      Vlan   Type      Port                         Vc
 3c46.453e.AAAA   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
 ```
 
-### Разрегистрация
+### Регистрация
+
+**Регистрация ONU**  
 ```
+configure terminal
+(config)#interface gpon-olt_1/2/2
+(config-if)onu 17 type F670L sn ZTEGC11F4854     
+exit
+``` 
+
+> После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
+
+**Разрегистрация ONU**
+```
+configure terminal
 (config)#interface gpon-olt_1/12/7
 (config-if)#no onu 7
+exit
 ```
 
 **Поиск петли**  
