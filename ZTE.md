@@ -414,8 +414,23 @@ sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.
 ``` 
 
 ## Прошивка
-`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
 `show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+```
+RuVendorName : ZTEG
+RuType       : F660V5.2
+Region 1
+Vertag        : V5.2.10P2T5
+Commited      : No
+Activated     : No
+Valid         : Yes
+Region 2
+Vertag        : V5.2.10P1T22S
+Commited      : Yes
+Activated     : Yes
+Valid         : Yes
+```
+
+`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
 
 `show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT (доступно не на всех OLT)  
 ```
