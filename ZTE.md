@@ -104,15 +104,27 @@ PPPOE-filter:  disable
 Power-control: disable
 ```
 ### MAC-адреса 
-`show mac gpon onu gpon-onu_1/6/7:25` 
+`show mac gpon onu gpon-onu_1/6/3:25` 
 ```
 Total mac address : 2
 
 Mac address      Vlan   Type      Port                         Vc
 ------------------------------------------------------------------------
-3c46.453e.1668   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
-3c46.453e.1668   1222   Dynamic   gpon-onu_1/6/3:1          vport 3
+3c46.XXXX.1668   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
+3c46.XXXX.1668   1222   Dynamic   gpon-onu_1/6/3:1          vport 3
 ```  
+
+**Показать MAC адреса в реальном времени**
+`show mac-real-time gpon onu gpon-onu_1/6/3:25`
+```
+Total mac address : 3
+
+Mac address      Vlan   Type      Port                         Vc
+------------------------------------------------------------------------
+f864.XXXX.b3c1   1222   Dynamic   gpon-onu_1/6/3:1         vport 3
+7497.XXXX.b481   1000   Dynamic   gpon-onu_1/6/3:1         vport 2
+f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
+```
 
 ### Посмотреть трафик
 `show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
@@ -167,6 +179,12 @@ CurGateway:         10.XXX.0.1
 CurPriDNS:          10.AAA.0.14
 CurSecDNS:          10.AAA.0.13
 DomainName:
+```
+
+**Firewall**
+`show gpon remote-onu firewall gpon-onu_1/9/3:18`  
+```
+State:disable
 ```
 
 ## Конфигурация
@@ -254,6 +272,11 @@ pon-onu-mng gpon-onu_1/1/8:5
 `show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли optioт 82 на ONU
 
 ## Multicast
+
+**Проверить мультикаст**  
+`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
+```multicast vlan:    1000```
+
 Добавить мультикаст  
 ```
 configure terminal
