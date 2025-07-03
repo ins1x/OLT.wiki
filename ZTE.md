@@ -301,6 +301,31 @@ configure terminal
 
 ## VLAN
 
+**Показать созданные VLAN на OLT**  
+`#show vlan summary`
+```
+All created vlan num: 44
+Details are following:
+    1,129,310,359,911,1000,1228,1230,2500-2510,2520,3962
+```
+
+**Показать все ONU на которых настроен указанный VLAN**  
+`show vlan 1000`  
+```
+vlanid          :1000
+name            :VLAN1000
+description     :N/A
+multicast-packet:drop-unknown
+tpid            :0x8100
+vlan connect    :disable
+port(untagged):
+
+port(tagged):
+  gpon-onu_1/2/1:2,32:2,2:2-3,5,9,19-20:2
+  gpon-onu_1/2/2:21,23-25,29-30:2,3:3,5:2
+  gpon-onu_1/2/3:6,8-14:2
+```
+
 **Удаление Vlan на OLT**  
 ```
 configure terminal
@@ -390,7 +415,38 @@ sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.
 
 ## Прошивка
 `show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
-`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку 
+`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+
+`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT (доступно не на всех OLT)  
+```
+Vendor ID:                 ZTEG 
+Version:                   V1.1.01 
+SN:                        ZTEGC11F4854 
+Admin status:              unlock 
+Battery monitor:           false 
+Security mode:             aes 
+Product code:              0 
+Total priority queue num:  64 
+Total traffic schedule num:8 
+Traffic management option: priority-rate-controlled 
+Operate status:            enable 
+Equipment ID:              F670LV1.1.01 
+OMCC version:              a2 
+Security capability:       aes
+Model:                     F670LV1.1.01
+Survival time:             N/A
+Total GEM port num:        256
+System uptime:             0
+Region code:               N/A
+Product SN:                N/A
+Chip info:                 0
+```
+
+`show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  
+```
+Equipment ID:              F670LV1.1.01 
+Model:                     F670LV1.1.01
+```
 
 ## Поиск и регистрация ONU
 `show gpon onu by sn ZTEGC1B3AAAA` поиск по серийнику 
@@ -443,8 +499,8 @@ Mac address      Vlan   Type      Port                         Vc
 (config-if)#no onu 7
 ```
 
-`show gpon remote-onu equip gpon-onu_1/1/8:5` - версия ONT (доступно не на всех OLT)  
-`show pon-loopback-detection` - поиск петли
+**Поиск петли**  
+`show pon-loopback-detection`  
 
 ## Wi-fi
 `show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
