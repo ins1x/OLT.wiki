@@ -181,29 +181,14 @@ CurSecDNS:          10.AAA.0.13
 DomainName:
 ```
 
-**Firewall**
+**Firewall**  
 `show gpon remote-onu firewall gpon-onu_1/9/3:18`  
 ```
 State:disable
 ```
 
 ## Конфигурация
-`show onu running config gpon-onu_1/8/4:30` - посмотреть текущий конфиг ONU  
-`show run interface gpon-onu_1/8/4:30` - Просмотр полной конфигурации интерфейса для ONT
-```
-Building configuration...
-!
-interface gpon-onu_1/1/8:4
-  name Customer-1
-  description Internet-Customer-1
-  tcont 1 name acsata profile UP-70M
-  gemport 1 name Internet unicast tcont 1 dir both
-  gemport 1 traffic-limit upstream DOWN-70M downstream DOWN-70M
-  switchport mode hybrid vport 1
-  service-port 1 vport 1 user-vlan 1108 vlan 1108 svlan 1400
-!
-end
-```
+
 Режимы конфигурации:  
 1. Global configuration mode  
 ```
@@ -223,6 +208,24 @@ ZXAN(config-pon)#onu-type ZTEG-F820 gpon
 ZXAN(config-pon)#onu-type-if ZTEG-F820 eth_0/1-24
 ZXAN(config-pon)#exit
 ZXAN(config)#
+```
+
+**Посмотреть конфиг ONU**  
+`show onu running config gpon-onu_1/8/4:30` - посмотреть текущий конфиг ONU  
+`show run interface gpon-onu_1/8/4:30` - Просмотр полной конфигурации интерфейса для ONT
+```
+Building configuration...
+!
+interface gpon-onu_1/1/8:4
+  name Customer-1
+  description Internet-Customer-1
+  tcont 1 name acsata profile UP-70M
+  gemport 1 name Internet unicast tcont 1 dir both
+  gemport 1 traffic-limit upstream DOWN-70M downstream DOWN-70M
+  switchport mode hybrid vport 1
+  service-port 1 vport 1 user-vlan 1108 vlan 1108 svlan 1400
+!
+end
 ```
 
 ### Настройка в router 
@@ -269,13 +272,15 @@ pon-onu-mng gpon-onu_1/1/8:5
 `(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
 ### Option 82
-`show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли optioт 82 на ONU
+`show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли [option 82](https://nag.wiki/pages/viewpage.action?pageId=25107767) на ONU
 
 ## Multicast
 
 **Проверить мультикаст**  
 `show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
-```multicast vlan:    1000```
+```
+multicast vlan:    1000
+```
 
 Добавить мультикаст  
 ```
