@@ -103,8 +103,8 @@ BridgeOrIP:    either
 PPPOE-filter:  disable
 Power-control: disable
 ```
-
-`show mac gpon onu gpon-onu_1/6/7:25` - инф по MAC с ONU
+### MAC-адреса 
+`show mac gpon onu gpon-onu_1/6/7:25` 
 ```
 Total mac address : 2
 
@@ -322,6 +322,29 @@ configure terminal
 
 ## VoIP
 
+### Статус линии
+`show gpon remote-onu voip-linestatus gpon-onu_1/9/3:18`
+```
+
+Interface:          pots_0/1
+Code used:          PCMU
+Service status:     registered
+Session type:       none
+Call period 1:      0
+            2:      0
+Call dest address 1:0
+                  2:0
+
+Interface:          pots_0/2
+Code used:          N/A
+Service status:     N/A
+Session type:       N/A
+Call period 1:      0
+            2:      0
+Call dest address 1:0
+                  2:0
+```
+
 ### Настроить телефонию вручную 
 ```
 conf t
@@ -410,13 +433,6 @@ Mac address      Vlan   Type      Port                         Vc
 ```
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
-
-```
-config t
-pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)#
-(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
-```
 
 **разрешить**  
 ```
