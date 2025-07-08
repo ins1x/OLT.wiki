@@ -523,19 +523,31 @@ quit
 
 ### Регистрация ONT
 
-При подключении нового абонентского устройства оно будет отображаться в неактивированном состоянии. Необходимо добавить ONT и назначить необходимые сервисы:  
+При подключении нового абонентского устройства оно будет отображаться в не активированном состоянии. Необходимо добавить ONT и назначить необходимые сервисы:  
 
 ```
 (config)#interface gpon 0/0
-(config-if-gpon-0/0)#ont delete 0 0
-(config-if-gpon-0/0)#ont add 6 31 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+(config-if-gpon-0/0)#ont delete 2 3
+(config-if-gpon-0/0)#ont add 2 3 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 ```
+
+> Может потребоваться предварительно удалить сервис-порты  
+
+`(config)#undo service-port 15478` и так каждую услугу их списка (Перед удалением список сохранить! `display servicee-port port 0/17/1 ont 2`)
 
 **Разрегистрация ONT**
 ```
 (config)#interface gpon 0/1
 (config-if-gpon-0/12)#ont delete 3 4
 ```
+
+**Смена ONT без перерегистрации (Короткая)**
+```
+(config)#interface gpon <frame>/<slot>
+ont modify <port> <ont-id> sn "new-sn"
+```
+
+> на olt huawei можно поменять зарегистрированный sn без полной перерегистрации (все настроенные услуги service-port останутся)
 
 ## Активировать ONU на порту
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
