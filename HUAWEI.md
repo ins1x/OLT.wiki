@@ -396,12 +396,12 @@
 ```
 
 **Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**
-```
-#display arp dynamic | include 0 /0 /0 
-или  
-#display arp dynamic | include 0000.0000.0000
-```
+`#display arp dynamic | include 0 /0 /0`  
+или   
+`display arp dynamic | include 0000.0000.0000`  
 
+**Ограничение маков на ADSL (Кол-во доступных МАСов)**  
+**(config)#**`mac-address max-mac-count adsl 0/0/0 vpi 0 vci 0 0`  
 
 ### Траффик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
@@ -797,6 +797,17 @@ display arp 10.165.107.163
   1000   smart     common                 1             242
 ```
 
+**Добавление VLAN на ADSL**  
+**(config)**`service-port vlan 0000 adsl 0/0/0 vpi 0 vci 0 rx-cttr 0 tx-cttr 0`  
+Удаление VLAN на ADSL  
+**(config)#**`undo service-port vlan 0000 adsl 0/0/0`  
+Если не удаляется 1000 Vlan:  
+```
+(config)#btv
+(config-btv)#igmp user delete port 0/0/0
+(config)#undo service-port vlan 0000 adsl 0/0/0
+```
+
 **Добавление VLAN на VDSL**  
 ```
 (config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6 
@@ -805,6 +816,18 @@ display arp 10.165.107.163
 ```
 (config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 rx-cttr 6 tx-cttr 6
 ```
+
+**Если не прописывается VLAN на порту DSL**
+```
+>enable
+#diagnose
+(diagnose)%%display free-vcl 0/0/0
+(diagnose)%%display free-vpl 0/0/0 
+(diagnose)%%undo free-vcl vlid 0000
+```
+
+**Настройка VLAN на всей плате**  
+`(config)#multi-service-port vlan 0000  board 0 (номер платы) vpi 0 vci 0 rx-ct tr 0 tx-cttr 0`  
 
 ## Профили
 
@@ -961,6 +984,32 @@ display arp 10.165.107.163
   0/1/2/11035    -    offline no-auth MAC-based 11035   11035   enable  3
   0/1/2/11063    -    offline no-auth MAC-based 11063   11063   enable  3
   0/1/2/11028    -    offline no-auth MAC-based 11028   11028   enable  3
+```
+
+`display igmp user port 0/0/0` - Посмотреть количество мультикастов на DSL  
+```
+  User                       : 0/14/1
+  State                      : offline
+  Authentication             : no-auth
+  Quick leave                : immediate
+  IGMP Interface             : 1/34
+  IGMP flow Type             : -
+  IGMP flow Parameter        : -
+  Video Interface            : 1/34
+  Video flow Type            : -
+  Video flow Parameter       : -
+  Log switch                 : enable
+  Bind profiles              : -
+  IGMP version               : IGMP V3
+  Available programs         : 2
+  Mode                       : snooping
+  Process After Auth Fail    : discard
+  Used bandwidth(kbps)       : -
+  Used bandwidth
+  to assigned bandwidth(%)   : -
+  quick leave time(0.1s)     : 0
+  Note : IGMP Interface--VPI/VCI or VLAN ID or EPON ID or ETH and GEMPORT ID.
+The 'auto' means VPI/VCI autosense.
 ```
 
 `display igmp uplink-port all` - показать настройки мультикаста на OLT
