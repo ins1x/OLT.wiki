@@ -395,6 +395,14 @@
         ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
 ```
 
+**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**
+```
+#display arp dynamic | include 0 /0 /0 
+или  
+#display arp dynamic | include 0000.0000.0000
+```
+
+
 ### Траффик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
 ```
