@@ -82,6 +82,30 @@
 ```
 > Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.html
 
+**Проверка онлайн абонентов на плате ADSL**  
+`display adsl port state 0/10`  
+```
+  ----------------------------------------------------------------------
+  Port         Status           Line_Profile   Alm_Profile   Ext_Profile
+  ----------------------------------------------------------------------
+     0         Activated                 408             1            --
+     1         Activated                 342             1            --
+     2         Activating                610             1            --
+     3         Activating                674             1            --
+     4         Activating               1002             1            --
+     5         Activating                610             1            --
+     6         Activating                626             1            --
+     7         Deactivated               344             1            --
+     8         Deactivated               319             1            --
+     9         Deactivated               395             1            --
+    10         Activated                 674             1            --
+    11         Activating                341             1            --
+    12         Deactivated               318             1            --
+    13         Activating                918             1            --
+    14         Activating                674             1            --
+    15         Activating                306             1            --
+```
+
 **Просмотр полной информациции о порте ADSL**  
 **(config)**`display interface adsl 0/14/1`  
 ```
@@ -928,8 +952,19 @@ display arp 10.165.107.163
 
 ### Добавить Multicast  
 Предварительно перейти в настройку командой `#btv`     
-`(config-btv)#igmp user delete service-port 642` - удалить мультикаст  
-`(config-btv)#igmp user modify service-port 642 max-program 4` - добавить мультикаст  
+`(config-btv)#igmp user delete service-port 642` - удалить мультикаст
+
+**Добавить мультикаст на PON**  
+```
+(config)#btv
+(config-btv)#igmp user modify service-port 642 max-program 4
+```
+
+**Добавить мультикаст на ADSL**  
+```
+(config)#btv
+(config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
+```
 
 ## Перезагрузка и сброс ONT  
 `(config-if-gpon-0/13)#ont factory-setting-restore 2 1` - Ресет (Полный сброс)  
