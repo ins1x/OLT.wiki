@@ -433,6 +433,9 @@ DHCP option82 is enabled
        VPI indicates ONT ID for PON, VCI indicates GEM index for GPON
 ```
 
+**Изменение величины опции 82**  
+`dhcp option82 max-length 900`  
+
 ## Поиск и регистрация
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
 ```
@@ -724,6 +727,20 @@ display arp 10.165.107.163
   ------------------------------------------------
 ```
 
+### ADSL профили
+
+В ADSL-подключениях профили «fast - быстрый» и «interleaved - чередующийся» означают различные настройки коррекции ошибок и задержки. Быстрый режим отдаёт приоритет меньшей задержке для приложений реального времени, но более подвержен ошибкам на зашумлённых линиях. Чередующийся режим добавляет задержку для повышения стабильности и уменьшения количества ошибок за счёт переупорядочивания битов данных, что делает его более удобным для общего использования в Интернете и более устойчивым к помехам на линии.  
+
+**Создание профиля fast**  
+```
+(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel fast adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
+```
+
+**Создание профиля interleaved**  
+```
+(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel interleaved 6 6 adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
+```
+
 ## Multicast  
 Найти нужный service port (ориентироваться на VLAN ID)  
 `display service-port port 0/14/13 ont 2`  
@@ -774,7 +791,7 @@ display arp 10.165.107.163
   -----------------------------------------------------------------------
 ```
 
-`display igmp user online all` - все активные мультикасты онлайн 
+`display igmp user online all` - все активные мультикасты онлайн (сколько абонентов iptv на онлайн на данный момент)
 ```
   Command:
           display igmp user all
