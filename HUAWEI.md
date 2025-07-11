@@ -725,8 +725,54 @@ display arp 10.165.107.163
 ```
 
 ## Multicast  
-`display igmp user service-port 642` - проверка мультикаста по **index**  
-`display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
+Найти нужный service port (ориентироваться на VLAN ID)  
+`display service-port port 0/14/13 ont 2`  
+```
+  Switch-Oriented Flow List
+  -----------------------------------------------------------------------------
+   INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
+         ID   ATTR     TYPE                    TYPE  PARA
+  -----------------------------------------------------------------------------
+    4914  150 common   gpon 0/14/13 2    4     vlan  40         204  204  up
+    4915 1517 common   gpon 0/14/13 2    1     vlan  10         201  201  up
+    4917 1230 common   gpon 0/14/13 2    5     vlan  50         205  205  up
+   11911 1000 common   gpon 0/14/13 2    2     vlan  20         202  202  up
+   17748  315 common   gpon 0/14/13 2    3     vlan  30         203  203  up
+  -----------------------------------------------------------------------------
+```
+
+`display igmp user service-port 11911` - проверка мультикаста по **index**  
+```
+  User                       : 0/14/13/11911
+  State                      : offline
+  Authentication             : no-auth
+  Quick leave                : MAC-based
+  IGMP flow ID               : 11911
+  Video flow ID              : 11911
+  Log switch                 : enable
+  Bind profiles              : -
+  IGMP version               : IGMP v3
+  Current version            : IGMP v3
+  IGMP IPv6 version          : IGMP IPv6 v2
+  Current IGMP IPv6 version  : IGMP IPv6 v2
+  Available programs         : 3
+  Global leave               : disable
+  User max bandwidth         : no-limit
+  Used bandwidth(kbps)       : -
+  Used bandwidth
+  to max bandwidth(%)        : -
+  Total video bandwidth      : -
+  Mcast video bandwidth      : -
+  Reserved unicast
+  bandwidth(kbps)            : 0
+  Information of latest watched video
+  -----------------------------------------------------------------------
+  Time                       : -
+  VLAN                       : -
+  Group address              : -
+  Source address             : -
+  -----------------------------------------------------------------------
+```
 
 `display igmp user online all` - все активные мультикасты онлайн 
 ```
@@ -771,7 +817,9 @@ display arp 10.165.107.163
    6       S     238.0.2.7        PROGRAM-6         1     1000  disable    7
    7       S     238.0.2.8        PROGRAM-7         1     1000  disable    7
 ```
- 
+
+`display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
+
 ### Добавить Multicast  
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642` - удалить мультикаст  
