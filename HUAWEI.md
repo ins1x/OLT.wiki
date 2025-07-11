@@ -157,9 +157,6 @@
   Down stream packets num (packet)       : 7261267
 ```
 
-**ADSL Проверка онлайн абонентов на плате**  
-`display adsl port state 0/10`  
-
 ### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
 ```
@@ -689,7 +686,7 @@ display arp 10.165.107.163
 ```
 
 ## VLAN  
-`display service-port port 0/5/13 ont 14` - список VLAN на ONT 
+`display service-port port 0/5/13 ont 14` - список VLAN на ONT (Проверка влана на порту)
 ```
   -----------------------------------------------------------------------------
    INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
@@ -778,6 +775,29 @@ display arp 10.165.107.163
       20  130 common   gpon 0/5 /10 14   4     vlan  40         204  204  up
 ```
 
+`#display vlan all` -  Проверка какие есть VLAN на DSLAM
+```
+  ---------------------------------------------------------
+  VLAN   Type      Attribute  STND-Port NUM   SERV-Port NUM
+  ---------------------------------------------------------
+     1   MUX       common                 4               0
+   120   smart     common                 1               0
+   136   smart     common                 1             646
+   308   smart     common                 1             153
+   499   smart     common                 1               1
+   911   smart     common                 1               0
+  1000   smart     common                 1             242
+```
+
+**Добавление VLAN на VDSL**  
+```
+(config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6 
+```
+ИЛИ
+```
+(config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 rx-cttr 6 tx-cttr 6
+```
+
 ## Профили
 
 Для реализации различных моделей предоставления услуг вводится понятие сервисной модели. Сервисная модель предоставления услуг определяет общие принципы построения каналов передачи через GEM-порт внутри OLT. Используются следующие типы профилей:
@@ -852,6 +872,19 @@ display arp 10.165.107.163
 **Создание профиля interleaved**  
 ```
 (config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel interleaved 6 6 adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
+```
+
+**Если на порту вытягивает не выше 3550 Мб с interleaved профилем**  
+Проверяем есть ли extline профиль:  
+```
+(config)#interface adsl 0/0
+(config-if-adsl-0/4)#display port state 0
+```
+
+Удаляем с конкретного порта:  
+```
+(config)#interface adsl 0/0
+(config-if-adsl-0/4)#undo extline-config 0
 ```
 
 ## Multicast  
