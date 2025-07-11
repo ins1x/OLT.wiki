@@ -50,6 +50,7 @@
   0/ 1/7    1  485754BBBBBBBBBB  active      online   normal   match    no
   0/ 1/7    2  4857544CCCCCCCCC  active      offline  initial  initial  no
 ```
+
 `display board 0/0` - количество рабочих на плате  
 ```
   ---------------------------------------
@@ -81,6 +82,60 @@
 ```
 > Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.html
 
+**Просмотр полной информациции о порте ADSL**  
+**(config)**`display interface adsl 0/14/1`  
+```
+ Adsl  0/14/ 1 is up
+  The ADSL link is active
+  Description : -
+  Bind line-profile No.342      2SD_i
+  Bind alarm-profile No.1       DEFVAL
+  Bind no ext-profile
+  Bind no dynamic-profile
+  Hardware is ATU-C
+  Last up time                           : 2025-07-11    13:02:54.710
+  Last down time                         : 2025-07-11    13:02:28.80
+  Current operational mode               : G992.5-Annex A
+  Current downstream Rate (kbps)         : 8161
+  Current upstream Rate (kbps)           : 257
+  Total count of line training           : 0
+  Total up stream cells num (cell)       : 40361931
+  Total up stream packets num (packet)   : 14750364
+  Total down stream cells num (cell)     : 79998980
+  Total down stream packets num (packet) : 199750044
+  Total down stream packets num discarded
+  Due to congestion (packet)             : 30236
+
+  PVC   0/33
+  PVC encapsulation                      : Bridge LLC
+  Flow type                              : -
+  Flow para                              : -
+  Rx-cttr                                : 6
+  Tx-cttr                                : 6
+  VLAN                                   : 1750
+  Max mac-address learning count         : 255
+  Up stream cells num (cell)             : 16108
+  Up stream packets num (packet)         : 6750
+  Down stream cells num (cell)           : 6462380
+  Down stream packets num (packet)       : 3144678
+
+  PVC   5/38
+  PVC encapsulation                      : Bridge LLC
+  Flow type                              : -
+  Flow para                              : -
+  Rx-cttr                                : 6
+  Tx-cttr                                : 6
+  VLAN                                   : 136
+  Max mac-address learning count         : 255
+  Up stream cells num (cell)             : 2897224
+  Up stream packets num (packet)         : 1108512
+  Down stream cells num (cell)           : 14697445
+  Down stream packets num (packet)       : 7261267
+```
+
+**ADSL Проверка онлайн абонентов на плате**  
+`display adsl port state 0/10`  
+
 ### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
 ```
@@ -101,6 +156,10 @@
   DownTime            : 2025-06-20 15:49:50+03:00
   DownCause           : ONT dying-gasp
 ```
+
+**Проверка разрывов DSL на DSLAM**  
+`(config)#display statistics performance 0/9/20 last-24hours` (либо current-24hours)  
+```Count of line initialization attempts: 0 - число указывает количество разрывов```
 
 ### Оптические параметры
 **(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры ONT 
@@ -188,6 +247,36 @@
   Supply Voltage(V)            3.20
   TX power(dBm)                5.10
 ``` 
+
+**DSL Просмотр пар-ров поступающих на модем**  
+(config)#`interface adsl 0/14`  
+(config-if-adsl-0/14)#`display line operation 1`  
+```
+  ----------------------------------------------------------
+  Channel mode                              : Interleaved
+  Power management mode                     : L0
+  Downstream channel bit swap               : Enable
+  Upstream channel bit swap                 : Enable
+  Trellis mode                              : Enable
+  Standard in port training                 : G992.5-Annex A
+  Downstream channel rate(Kbps)             : 6103
+  Downstream max. attainable rate(Kbps)     : 9300
+  Downstream channel SNR margin(dB)         : 10.8
+  Downstream interleaved channel delay(ms)  : 3
+  Downstream channel attenuation(dB)        : 44.1
+  Downstream total output power(dBm)        : 19.9
+  Upstream channel rate(Kbps)               : 257
+  Upstream max. attainable rate(Kbps)       : 1191
+  Upstream channel SNR margin(dB)           : 35.4
+  Upstream interleaved channel delay(ms)    : 6
+  Upstream channel attenuation(dB)          : 25.3
+  Upstream total output power(dBm)          : 11.4
+  ----------------------------------------------------------
+  G992.1 : G.dmt
+  G992.2 : G.lite
+  G992.3 : G.dmt.bis
+  G992.5 : G.dmt.bisplus
+```
 
 Отключить PON порт (**Отключит все ONT подключенные на этот порт!**)  
 **(config-if-gpon-0/15)#**`shutdown`  
