@@ -741,7 +741,7 @@ display arp 10.165.107.163
   -----------------------------------------------------------------------------
 ```
 
-`display igmp user service-port 11911` - проверка мультикаста по **index**  
+`display igmp user service-port 11911` - проверка мультикаста по **index** (Available programs: 3 - на 3 СТБ)  
 ```
   User                       : 0/14/13/11911
   State                      : offline
