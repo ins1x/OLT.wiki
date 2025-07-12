@@ -670,9 +670,29 @@ ont modify <port> <ont-id> sn "new-sn"
 
 > на olt huawei можно поменять зарегистрированный sn без полной перерегистрации (все настроенные услуги service-port останутся)
 
-## Активировать ONU на порту
+### Активировать ONU на порту
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
 **(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
+
+## Прошивка
+
+**(config)#**`display ont version 11 1` - проверить прошивку
+```
+  --------------------------------------------------------------------------
+  F/S/P                    : 0/16/11
+  ONT-ID                   : 1
+  Vendor-ID                : HWTC
+  ONT Version              : RTL960xh
+  Product-ID               : 0
+  Equipment-ID             : MA670V3-H
+  Main Software Version    : V06.00.05
+  Standby Software Version : V06.00.01
+  OntProductDescription    :
+  Support XML Version      :
+  Ont MAC                  : -
+  Ont Equipment SN         : -
+  --------------------------------------------------------------------------
+```
 
 ## VoIP
 Найти модем который поднимает телефонию  
