@@ -520,26 +520,96 @@
 **(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` 
 
 ## Конфигурация  
-**(config)#**`display current-configuration ont 0/11/8 8` - конфигурация ONT  
+**(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
+Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
 ```
 #
 [gpon]
-  <gpon-0/11>
- interface gpon 0/11
- ont add 8 8 sn-auth "44504450XXXXXXXX" omci ont-lineprofile-id 2001
-ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+  <gpon-0/2>
+ interface gpon 0/2
+ ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 #
+```
+
+### Сервисы
+Примеры конфигураций для различных сервисов.  
+
+**IPTV, Byfly, Voip, TR**  
+```
 [bbs-config]
   <bbs-config>
- service-port 9519 vlan 123 gpon 0/11/8 ont 8 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
+ service-port 13581 vlan 121 gpon 0/2/14 ont 0 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
 traffic-table index 204
- service-port 9520 vlan 3118 gpon 0/11/8 ont 8 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+ service-port 13584 vlan 3130 gpon 0/2/14 ont 0 gemport 1 multi-service
+user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
 traffic-table index 201
- service-port 9521 vlan 1231 gpon 0/11/8 ont 8 gemport 5 multi-service user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
+ service-port 13587 vlan 1000 gpon 0/2/14 ont 0 gemport 2 multi-service
+user-vlan 20 tag-transform translate inbound traffic-table index 202 outbound
+traffic-table index 202
+ service-port 13588 vlan 1222 gpon 0/2/14 ont 0 gemport 5 multi-service
+user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
 traffic-table index 205
 #
 return
 ```
+
+**IPTV, Byfly, Voip, TR, Home-wifi**   
+```
+[bbs-config]
+  <bbs-config>
+ service-port 948 vlan 306 gpon 0/2/14 ont 3 gemport 3 multi-service user-vlan  30 tag-transform translate inbound traffic-table index 203 outbound
+traffic-table index 203
+ service-port 2226 vlan 121 gpon 0/2/14 ont 3 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
+traffic-table index 204
+ service-port 2232 vlan 3130 gpon 0/2/14 ont 3 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+traffic-table index 201
+ service-port 2233 vlan 1000 gpon 0/2/14 ont 3 gemport 2 multi-service user-vlan 20 tag-transform translate inbound traffic-table index 202 outbound
+traffic-table index 202
+ service-port 2234 vlan 1222 gpon 0/2/14 ont 3 gemport 5 multi-service user-vlan
+ 50 tag-transform translate inbound traffic-table index 205 outbound
+traffic-table index 205
+#
+return
+```
+
+**IPTV, Byfly, Voip, TR, VPN-камеры**  
+```
+[bbs-config]
+  <bbs-config>
+ service-port 4060 vlan 121 gpon 0/2/14 ont 5 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
+traffic-table index 204
+ service-port 4061 vlan 3130 gpon 0/2/14 ont 5 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+traffic-table index 201
+ service-port 4062 vlan 1000 gpon 0/2/14 ont 5 gemport 2 multi-service user-vlan 20 tag-transform translate inbound traffic-table index 202 outbound
+traffic-table index 202
+ service-port 4063 vlan 1222 gpon 0/2/14 ont 5 gemport 5 multi-service user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
+traffic-table index 205
+ service-port 5957 vlan 306 gpon 0/2/14 ont 5 gemport 3 multi-service user-vlan
+30 tag-transform translate inbound traffic-table index 203 outbound
+traffic-table index 203
+ service-port 13334 vlan 3336 gpon 0/2/14 ont 5 gemport 10 multi-service
+user-vlan 100 tag-transform translate inbound traffic-table index 221 outbound  traffic-table index 221
+#
+return
+```
+
+**TR, Voip, Home-Wifi**  
+```
+#
+[bbs-config]
+  <bbs-config>
+ service-port 2140 vlan 306 gpon 0/2/14 ont 10 gemport 3 multi-service user-vlan 30 tag-transform translate inbound traffic-table index 203 outbound
+traffic-table index 203
+ service-port 11145 vlan 121 gpon 0/2/14 ont 10 gemport 4 multi-service
+user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
+traffic-table index 204
+ service-port 11146 vlan 1222 gpon 0/2/14 ont 10 gemport 5 multi-service
+user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
+traffic-table index 205
+#
+return
+```
+
 Расширенные возможности фильтрации вывода:
 - `display current-configuration | include vlan 123` - Найти по конкретному  
 - `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
