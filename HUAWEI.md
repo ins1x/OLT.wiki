@@ -1200,7 +1200,7 @@ The 'auto' means VPI/VCI autosense.
 ```
 
 ## WLAN
-Статус wlan практически никогда не отображается  
+> Статус wlan практически никогда не отображается  
 
 **(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
 ```
@@ -1229,7 +1229,7 @@ The 'auto' means VPI/VCI autosense.
 Maximum associate number : 32 - Максимальное кол-во устройств  
 Current associate number : 0 - текущее кол-во подключенных устройств  
   
-**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных
+**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
 
 ```
  Command is being executed. Please wait
