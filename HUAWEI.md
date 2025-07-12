@@ -414,7 +414,8 @@
  ----------------------------------------------------------------   
 ``` 
 
-### Маршрутизация 
+## Маршрутизация 
+
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настр-ки WAN на ONT (Маршрутизация)  
 ```
   Index                      : 2
@@ -463,6 +464,58 @@
        1         4         FE -             -        down       -
   --------------------------------------------------------------------------
 ``` 
+
+### Статические маршруты
+Проверить ip TR-69   
+**(config-if-gpon-0/13)#**`display ont routing-table static-route 11 2` 
+```
+ -----------------------------------------------------------------------------
+ Destination ip address  : 10.254.0.0
+ Destination subnet mask : 255.255.0.0
+ Gateway ip address      : 10.59.128.1
+ Domain name             : -
+ Wan name                : 1_TR069_R_VID_40
+ -----------------------------------------------------------------------------
+ Total: 1
+```
+
+**Политики маршрутизации**  
+**(config-if-gpon-0/13)#**`display ont routing-table policy-route 11 2`  
+```
+ -----------------------------------------------------------------------------
+ Policy route type  : SourcePhyPort
+ Physical port name : -
+ Vender class ID    : -
+ Ether type         : -
+ Wan name           : 1_TR069_R_VID_40
+ -----------------------------------------------------------------------------
+ Policy route type  : SourcePhyPort
+ Physical port name : -
+ Vender class ID    : -
+ Ether type         : -
+ Wan name           : 2_VOIP_R_VID_50
+ -----------------------------------------------------------------------------
+ Policy route type  : SourcePhyPort
+ Physical port name : LAN4
+ Vender class ID    : -
+ Ether type         : -
+ Wan name           : 3_IPTV_B_VID_20
+ -----------------------------------------------------------------------------
+ Policy route type  : SourcePhyPort
+ Physical port name : SSID2
+ Vender class ID    : -
+ Ether type         : -
+ Wan name           : 5_INTERNET_B_VID_30
+ -----------------------------------------------------------------------------
+ Policy route type  : SourcePhyPort
+ Physical port name : LAN1,LAN2,LAN3,SSID1
+ Vender class ID    : -
+ Ether type         : -
+ Wan name           : 4_INTERNET_R_VID_10
+ -----------------------------------------------------------------------------
+ Total: 5
+```
+
 ### Пинг с модема
 **(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` 
 
