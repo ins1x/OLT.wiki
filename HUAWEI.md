@@ -1076,6 +1076,112 @@ The 'auto' means VPI/VCI autosense.
 (config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
 ```
 
+## WLAN
+Статус wlan практически никогда не отображается  
+
+**(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
+```
+  ------------------------------------------------------------------------------
+  F/S/P                    : 0/13/11
+  ONT ID                   : 2
+  The total number of SSID : 2
+  ------------------------------------------------------------------------------
+  SSID Index               : 1
+  SSID                     : test123
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 32
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+  SSID Index               : 2
+  SSID                     : byfly WIFI
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 8
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+```
+Maximum associate number : 32 - Максимальное кол-во устройств  
+Current associate number : 0 - текущее кол-во подключенных устройств  
+  
+**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных
+
+```
+ Command is being executed. Please wait
+  -----------------------------------------------------------------------------
+  Channel Information:
+  -----------------------------------------------------------------------------
+  Channel Num                     : 1
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 4
+  -----------------------------------------------------------------------------
+  Channel Num                     : 2
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 7
+  -----------------------------------------------------------------------------
+  Channel Num                     : 3
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 5
+  -----------------------------------------------------------------------------
+  Channel Num                     : 4
+  AP ID                           : ONU
+  AP Number                       : 1
+  Interference degree             : 11
+  -----------------------------------------------------------------------------
+  Channel Num                     : 5
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 11
+  -----------------------------------------------------------------------------
+  Channel Num                     : 6
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 14
+  -----------------------------------------------------------------------------
+  Channel Num                     : 7
+  AP ID                           : ONU
+  AP Number                       : 1
+  Interference degree             : 13
+  -----------------------------------------------------------------------------
+  Channel Num                     : 8
+  AP ID                           : ONU
+  AP Number                       : 1
+  Interference degree             : 17
+  -----------------------------------------------------------------------------
+  Channel Num                     : 9
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 17
+  -----------------------------------------------------------------------------
+  Channel Num                     : 10
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 16
+  -----------------------------------------------------------------------------
+  Channel Num                     : 11
+  AP ID                           : ONU
+  AP Number                       : 1
+  Interference degree             : 17
+  -----------------------------------------------------------------------------
+  Channel Num                     : 12
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 9
+  -----------------------------------------------------------------------------
+  Channel Num                     : 13
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 3
+  -----------------------------------------------------------------------------
+  Statistics of SSID:
+  -----------------------------------------------------------------------------
+```
+
 ## Перезагрузка и сброс ONT  
 `(config-if-gpon-0/13)#ont factory-setting-restore 2 1` - Ресет (Полный сброс)  
 `(config-if-gpon-0/13)#ont reset 2 1` - Перезагрузка (не путать со сбросом)  
