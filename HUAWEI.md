@@ -523,15 +523,13 @@
 **(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
 Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
 ```
-#
 [gpon]
   <gpon-0/2>
  interface gpon 0/2
  ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
-#
 ```
 
-### Сервисы
+### Конфиг сервисов
 Примеры конфигураций для различных сервисов.  
 
 **IPTV, Byfly, Voip, TR**  
@@ -549,8 +547,6 @@ traffic-table index 202
  service-port 13588 vlan 1222 gpon 0/2/14 ont 0 gemport 5 multi-service
 user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
 traffic-table index 205
-#
-return
 ```
 
 **IPTV, Byfly, Voip, TR, Home-wifi**   
@@ -568,8 +564,6 @@ traffic-table index 202
  service-port 2234 vlan 1222 gpon 0/2/14 ont 3 gemport 5 multi-service user-vlan
  50 tag-transform translate inbound traffic-table index 205 outbound
 traffic-table index 205
-#
-return
 ```
 
 **IPTV, Byfly, Voip, TR, VPN-камеры**  
@@ -589,13 +583,10 @@ traffic-table index 205
 traffic-table index 203
  service-port 13334 vlan 3336 gpon 0/2/14 ont 5 gemport 10 multi-service
 user-vlan 100 tag-transform translate inbound traffic-table index 221 outbound  traffic-table index 221
-#
-return
 ```
 
 **TR, Voip, Home-Wifi**  
 ```
-#
 [bbs-config]
   <bbs-config>
  service-port 2140 vlan 306 gpon 0/2/14 ont 10 gemport 3 multi-service user-vlan 30 tag-transform translate inbound traffic-table index 203 outbound
@@ -606,6 +597,15 @@ traffic-table index 204
  service-port 11146 vlan 1222 gpon 0/2/14 ont 10 gemport 5 multi-service
 user-vlan 50 tag-transform translate inbound traffic-table index 205 outbound
 traffic-table index 205
+```
+
+> не забывать разделять секции знаком # и return в конце конфига
+
+```
+#
+[bbs-config]
+  <bbs-config>
+  >>> Your config here <<<
 #
 return
 ```
