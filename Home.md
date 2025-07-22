@@ -11,3 +11,4 @@
 - [NAG wiki GPON & GEPON](https://nag.wiki/pages/viewpage.action?pageId=38771931)
 - [Understand-gpon-technology](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html)
 - [Сети для самых маленьких](https://github.com/eucariot/SDSM)
+- [Data Communications and Network Technologies Huawei ICT](https://library.oapen.org/handle/20.500.12657/59330)
