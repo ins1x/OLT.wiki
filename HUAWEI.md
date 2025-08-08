@@ -16,7 +16,7 @@
 
 ### Проверка рабочих по сплиттеру
 `display ont info summary 0/1/7`  
-```
+```cfg
   Command is being executed. Please wait
   ------------------------------------------------------------------------------
   In port 0/1/7, the total of ONTs are: 23, online: 19
@@ -43,7 +43,7 @@
 > LOS (потеря сигнала) - Оптоволокно сломано, имеет плохой контакт или OLT не может получить сигнал с модема  
 
 `display ont info 0 16 3 all`  - проверка ЛОС по сплиттеру (Вариант 2)  
-```
+```cfg
   -----------------------------------------------------------------------------
   F/S/P   ONT         SN         Control     Run      Config   Match    Protect
           ID                     flag        state    state    state    side
@@ -54,7 +54,7 @@
 ```
 
 `display board 0/0` - количество рабочих на плате  
-```
+```cfg
   ---------------------------------------
   Board Name          : H805GPFD
   Board Status        : Normal
@@ -86,7 +86,7 @@
 
 **Проверка онлайн абонентов на плате ADSL**  
 `display adsl port state 0/10`  
-```
+```cfg
   ----------------------------------------------------------------------
   Port         Status           Line_Profile   Alm_Profile   Ext_Profile
   ----------------------------------------------------------------------
@@ -110,7 +110,7 @@
 
 **Просмотр полной информациции о порте ADSL**  
 **(config)**`display interface adsl 0/14/1`  
-```
+```cfg
  Adsl  0/14/ 1 is up
   The ADSL link is active
   Description : -
@@ -161,7 +161,7 @@
 
 ### Разрывы соединения
 **(config-if-gpon-0/9)**`ont register info-info 6 8` - когда и почему уходил в оффлайн
-```
+```cfg
  ------------------------------------------------------------------------------
   Index               : 10
   Auth-type           : SN-auth
@@ -186,7 +186,7 @@
 
 ### Оптические параметры
 **(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры ONT 
-```
+```cfg
   -----------------------------------------------------------------------------
   ONU NNI port ID                        : 0
   Module type                            : GPON
@@ -220,7 +220,7 @@
   -----------------------------------------------------------------------------
 ```
 **(config-if-gpon-0/5)#**`display ont optical-info 14 all` - параметры по блоку  
-```
+```cfg
   -----------------------------------------------------------------------------
   ONT  Rx power  Tx power  OLT Rx ONT  Temperature  Voltage  Current  Distance
   ID   (dBm)     (dBm)     power(dBm)  (C)          (V)      (mA)     (m)
@@ -230,7 +230,7 @@
     2  -16.12    1.99      -17.55      48           3.360    7        3272
 ```  
 **(config)#**`display alarm history alarmparameter 0/6/3 detail` - выявить аб-та который ложит сплиттер  
-```
+```cfg
   Now system is searching the alarm, please wait......
 
   ALARM 3390311 RECOVERY CLEARED 0x2e12a00b SERVICE QUALITY 2025-06-22 08:51:50+03:00
@@ -245,7 +245,7 @@
 ```
 
 **(config-if-gpon-0/1)**`#display port state 7` - Проверить статус порта на сплиттере (all просмотреть все)  
-```
+```cfg
  ----------------------------------------------------------------------------
   Port Information
   ----------------------------------------------------------------------------
@@ -274,7 +274,7 @@
 **DSL Просмотр пар-ров поступающих на модем**  
 (config)#`interface adsl 0/14`  
 (config-if-adsl-0/14)#`display line operation 1`  
-```
+```cfg
   ----------------------------------------------------------
   Channel mode                              : Interleaved
   Power management mode                     : L0
@@ -309,7 +309,7 @@
 ## Информация по ONT
 ### Полная информация по ONT
 **(config-if-gpon-0/4)#**`display ont info 10 23`  
-```
+```cfg
  -----------------------------------------------------------------------------
   F/S/P                   : 0/1/7
   ONT-ID                  : 26
@@ -380,7 +380,7 @@
 
 ### Список MAC
 **(config)#**`display mac-address port 0/5/4 ont 9`  
-```
+```cfg
   -----------------------------------------------------------------------
    SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
    INDEX INDEX
@@ -407,7 +407,7 @@
 
 ### Траффик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
-```
+```cfg
  ----------------------------------------------------------------
   Traffic Information
  ----------------------------------------------------------------
@@ -419,7 +419,7 @@
 ## Маршрутизация 
 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настр-ки WAN на ONT (Маршрутизация)  
-```
+```cfg
   Index                      : 2
   Name                       :
   Service type               : Voip
@@ -455,7 +455,7 @@
 
 ### Статус Ethernet портов
 **(config-if-gpon-0/9)#**`display ont port state 1 13 eth-port all` - инфа по портам 
-```
+```cfg
   --------------------------------------------------------------------------
   ONT-ID   ONT      ONT       Speed(Mbps)   Duplex   LinkState  RingStatus
            port-ID  Port-type
@@ -470,7 +470,7 @@
 ### Статические маршруты
 Проверить ip TR-69   
 **(config-if-gpon-0/13)#**`display ont routing-table static-route 11 2` 
-```
+```cfg
  -----------------------------------------------------------------------------
  Destination ip address  : 10.254.0.0
  Destination subnet mask : 255.255.0.0
@@ -483,7 +483,7 @@
 
 **Политики маршрутизации**  
 **(config-if-gpon-0/13)#**`display ont routing-table policy-route 11 2`  
-```
+```cfg
  -----------------------------------------------------------------------------
  Policy route type  : SourcePhyPort
  Physical port name : -
@@ -524,7 +524,7 @@
 ## Конфигурация  
 **(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
 Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
-```
+```cfg
 [gpon]
   <gpon-0/2>
  interface gpon 0/2
@@ -535,7 +535,7 @@
 Примеры конфигураций для различных сервисов.  
 
 **IPTV, Byfly, Voip, TR**  
-```
+```cfg
 [bbs-config]
   <bbs-config>
  service-port 13581 vlan 121 gpon 0/2/14 ont 0 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
@@ -552,7 +552,7 @@ traffic-table index 205
 ```
 
 **IPTV, Byfly, Voip, TR, Home-wifi**   
-```
+```cfg
 [bbs-config]
   <bbs-config>
  service-port 948 vlan 306 gpon 0/2/14 ont 3 gemport 3 multi-service user-vlan  30 tag-transform translate inbound traffic-table index 203 outbound
@@ -569,7 +569,7 @@ traffic-table index 205
 ```
 
 **IPTV, Byfly, Voip, TR, VPN-камеры**  
-```
+```cfg
 [bbs-config]
   <bbs-config>
  service-port 4060 vlan 121 gpon 0/2/14 ont 5 gemport 4 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 204 outbound
@@ -588,7 +588,7 @@ user-vlan 100 tag-transform translate inbound traffic-table index 221 outbound  
 ```
 
 **TR, Voip, Home-Wifi**  
-```
+```cfg
 [bbs-config]
   <bbs-config>
  service-port 2140 vlan 306 gpon 0/2/14 ont 10 gemport 3 multi-service user-vlan 30 tag-transform translate inbound traffic-table index 203 outbound
@@ -645,7 +645,7 @@ Option 82 состоит из двух suboptions:
 
 **Проверить option 82**
 `display dhcp option82 config`
-```
+```cfg
   DHCP option82 is disabled 
   Maximum length of DHCP packet is 900 bytes
   DHCP Sub-Option7 is disabled
@@ -665,7 +665,7 @@ DHCP option82 is enabled
 **Включить DHCP на сервисном порту**  
 `dhcp option82 service-port 0 enable`  
 `display dhcp option82 service-port all`  
-```
+```cfg
        -------------------------------------------------------------------------
        Service-  F /S /P   VPI   VCI   Flow        Flow           Option82 
        portID                          Type        Para 
@@ -681,7 +681,7 @@ DHCP option82 is enabled
 
 ## Поиск и регистрация
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
-```
+```cfg
 -----------------------------------------------------------------------------
   F/S/P                   : 0/1/7
   ONT-ID                  : 26
@@ -718,7 +718,7 @@ DHCP option82 is enabled
 ```
 
 `display ont autofind all` - поиск незарегистрированных ONT на блоке
-```
+```cfg
    ----------------------------------------------------------------------------
    Number              : 1
    F/S/P               : 0/1/3
@@ -764,7 +764,7 @@ DHCP option82 is enabled
 
 `display location 4cf9-5dd3-1aaa` - найти модем по маку (мак в формате xxxx-xxxx-xxxx)  
 `(config)#display mac address all | include 60f1-8a49-aaaa` - поиск по определенному маку  
-```
+```cfg
   -----------------------------------------------------------------------
    SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
    INDEX INDEX
@@ -784,7 +784,7 @@ quit
 
 При подключении нового абонентского устройства оно будет отображаться в не активированном состоянии. Необходимо добавить ONT и назначить необходимые сервисы:  
 
-```
+```cfg
 (config)#interface gpon 0/0
 (config-if-gpon-0/0)#ont delete 2 3
 (config-if-gpon-0/0)#ont add 2 3 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
@@ -795,13 +795,13 @@ quit
 `(config)#undo service-port 15478` и так каждую услугу их списка (Перед удалением список сохранить! `display service-port port 0/17/1 ont 2`  
 
 **Разрегистрация ONT**
-```
+```cfg
 (config)#interface gpon 0/1
 (config-if-gpon-0/12)#ont delete 3 4
 ```
 
 **Смена ONT без перерегистрации (Короткая)**
-```
+```cfg
 (config)#interface gpon <frame>/<slot>
 ont modify <port> <ont-id> sn "new-sn"
 ```
@@ -815,7 +815,7 @@ ont modify <port> <ont-id> sn "new-sn"
 ## Прошивка
 
 **(config)#**`display ont version 11 1` - проверить прошивку
-```
+```cfg
   --------------------------------------------------------------------------
   F/S/P                    : 0/16/11
   ONT-ID                   : 1
@@ -833,7 +833,7 @@ ont modify <port> <ont-id> sn "new-sn"
 ```
 
 Для TS-4224:  
-```
+```cfg
   Vendor-ID                : HWTC
   ONT Version              : TS-4224
   Product-ID               : 0
@@ -850,7 +850,7 @@ display arp 10.165.107.163
 
 Проверить состояние POTS(FXS) портов
 **(config-if-gpon-0/9)#**`display ont port state 1 13 pots-port all`
-```
+```cfg
   ------------------------------------------------------------------------------
    Port Physical Admin  Hook    Session    Service     Call          Service
    ID   State    State  State   Type       State       State         Codec
@@ -862,7 +862,7 @@ display arp 10.165.107.163
 
 ## VLAN  
 `display service-port port 0/5/13 ont 14` - список VLAN на ONT (Проверка влана на порту)
-```
+```cfg
   -----------------------------------------------------------------------------
    INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
          ID   ATTR     TYPE                    TYPE  PARA
@@ -872,7 +872,7 @@ display arp 10.165.107.163
   -----------------------------------------------------------------------------
 ``` 
 `display service-port 11348` - статистика по конкретному индексу.
-```
+```cfg
  -------------------------------------------------------------
   Index               : 11348
   VLAN ID             : 1237
@@ -908,7 +908,7 @@ display arp 10.165.107.163
 ```
 
 `display mac-address vlan 1000` - проверка одинаковых MAC  
-```
+```cfg
   -----------------------------------------------------------------------
    SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
    INDEX INDEX
@@ -924,7 +924,7 @@ display arp 10.165.107.163
 `undo service-port 898` - удалить услугу по индексу 
 
 `display mac-address max-mac-count service-port 3139` - кол-во MAC по влану
-```
+```cfg
   --------------------------------------------------------------------------
    SRV-P TYPE  F /S /P  VPI  VCI   VLAN ID FLOWTYPE   FLOWPARA    LEARNABLE
    INDEX                                                          MAC NUMBER
@@ -935,7 +935,7 @@ display arp 10.165.107.163
 > (может прервать операцию если остался мультикаст, тогда необх. сперва удалить мультикаст)   
 
 `display service-port all sort-by vlan` - Показать все индексы с сортировкой по Vlan (можно включит сортировку по port)  
-```
+```cfg
   Switch-Oriented Flow List
   -----------------------------------------------------------------------------
    INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
@@ -951,7 +951,7 @@ display arp 10.165.107.163
 ```
 
 `#display vlan all` -  Проверка какие есть VLAN на DSLAM
-```
+```cfg
   ---------------------------------------------------------
   VLAN   Type      Attribute  STND-Port NUM   SERV-Port NUM
   ---------------------------------------------------------
@@ -969,14 +969,14 @@ display arp 10.165.107.163
 Удаление VLAN на ADSL  
 **(config)#**`undo service-port vlan 0000 adsl 0/0/0`  
 Если не удаляется 1000 Vlan:  
-```
+```cfg
 (config)#btv
 (config-btv)#igmp user delete port 0/0/0
 (config)#undo service-port vlan 0000 adsl 0/0/0
 ```
 
 **Добавление VLAN на VDSL**  
-```
+```cfg
 (config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6 
 ```
 ИЛИ
@@ -1004,7 +1004,7 @@ display arp 10.165.107.163
 - **ONU Service Profile**  Предназначен для определения параметров ONT (количество и тип портов, привязка VLAN к портам ONT(Назначить **VLAN** в порты ONT можно отдельно из раздела interface GPON)
 
 `display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
-```
+```cfg
   ------------------------------------------------------------------------------
   Profile-ID  Profile-name                                Binding times
   ------------------------------------------------------------------------------
@@ -1017,7 +1017,7 @@ display arp 10.165.107.163
 ```
 
 `display current-configuration ont 0/0/0 0` - Проверить профиль абонента
-```
+```cfg
 [MA5600V800R018: 8510]
 #
 [gpon]
@@ -1030,7 +1030,7 @@ display arp 10.165.107.163
 
 Проверка скорости профиля (down)
 `display traffic table ip index 201` - (201 заменить на нужный индекс)
-```
+```cfg
   ------------------------------------------------
   TD Index               : 201
   TD Name                : PPPoE-DOWN
@@ -1063,24 +1063,24 @@ display arp 10.165.107.163
 В ADSL-подключениях профили «fast - быстрый» и «interleaved - чередующийся» означают различные настройки коррекции ошибок и задержки. Быстрый режим отдаёт приоритет меньшей задержке для приложений реального времени, но более подвержен ошибкам на зашумлённых линиях. Чередующийся режим добавляет задержку для повышения стабильности и уменьшения количества ошибок за счёт переупорядочивания битов данных, что делает его более удобным для общего использования в Интернете и более устойчивым к помехам на линии.  
 
 **Создание профиля fast**  
-```
+```cfg
 (config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel fast adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
 ```
 
 **Создание профиля interleaved**  
-```
+```cfg
 (config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel interleaved 6 6 adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
 ```
 
 **Если на порту вытягивает не выше 3550 Мб с interleaved профилем**  
 Проверяем есть ли extline профиль:  
-```
+```cfg
 (config)#interface adsl 0/0
 (config-if-adsl-0/4)#display port state 0
 ```
 
 Удаляем с конкретного порта:  
-```
+```cfg
 (config)#interface adsl 0/0
 (config-if-adsl-0/4)#undo extline-config 0
 ```
@@ -1088,7 +1088,7 @@ display arp 10.165.107.163
 ## Multicast  
 Найти нужный service port (ориентироваться на VLAN ID)  
 `display service-port port 0/14/13 ont 2`  
-```
+```cfg
   Switch-Oriented Flow List
   -----------------------------------------------------------------------------
    INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
@@ -1103,7 +1103,7 @@ display arp 10.165.107.163
 ```
 
 `display igmp user service-port 11911` - проверка мультикаста по **index** (Available programs: 3 - на 3 СТБ)  
-```
+```cfg
   User                       : 0/14/13/11911
   State                      : offline
   Authentication             : no-auth
@@ -1136,7 +1136,7 @@ display arp 10.165.107.163
 ```
 
 `display igmp user online all` - все активные мультикасты онлайн (сколько абонентов iptv на онлайн на данный момент)
-```
+```cfg
   Command:
           display igmp user all
   Command is being executed. Please wait...
@@ -1154,7 +1154,7 @@ display arp 10.165.107.163
 ```
 
 `display igmp user port 0/0/0` - Посмотреть количество мультикастов на DSL  
-```
+```cfg
   User                       : 0/14/1
   State                      : offline
   Authentication             : no-auth
@@ -1180,7 +1180,7 @@ The 'auto' means VPI/VCI autosense.
 ```
 
 `display igmp uplink-port all` - показать настройки мультикаста на OLT
-```
+```cfg
   ----------------------------------------------------------------------------
    Port  | VLAN |  IGMP   | IGMP V2 router  | IGMP IPv6 | IGMP IPv6 V1 router
          |      | version | present timer(s)| version   | present timer(s)
@@ -1190,7 +1190,7 @@ The 'auto' means VPI/VCI autosense.
 ```
 
 `display igmp program vlan 1000` - Быстрый просмотр мультикаста для опред. ТВ-программы
-```
+```cfg
   ------------------------------------------------------------------------------
   Index| Create |      IP       |     Program      |User |VLAN |Prejoin|Priority
        | flag   |    address    |       name       |num  | ID  |       |
@@ -1212,13 +1212,13 @@ The 'auto' means VPI/VCI autosense.
 `(config-btv)#igmp user delete service-port 642` - удалить мультикаст
 
 **Добавить мультикаст на PON**  
-```
+```cfg
 (config)#btv
 (config-btv)#igmp user modify service-port 642 max-program 4
 ```
 
 **Добавить мультикаст на ADSL**  
-```
+```cfg
 (config)#btv
 (config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
 ```
@@ -1227,7 +1227,7 @@ The 'auto' means VPI/VCI autosense.
 > Статус wlan практически никогда не отображается  
 
 **(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
-```
+```cfg
   ------------------------------------------------------------------------------
   F/S/P                    : 0/13/11
   ONT ID                   : 2
@@ -1255,7 +1255,7 @@ Current associate number : 0 - текущее кол-во подключенны
   
 **(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
 
-```
+```cfg
  Command is being executed. Please wait
   -----------------------------------------------------------------------------
   Channel Information:
