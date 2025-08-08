@@ -33,7 +33,9 @@
   ------------------------------------------------------------------------------
   0   4857544AAAAAAAAA HG8245Hv5        3273  -17.42/1.88  ONT_NO_DESCRIPTION
   1   4857544BBBBBBBBB HG8245Hv5        3216  -18.01/2.20  ONT_NO_DESCRIPTION
-  3   4857544CCCCCCCCC HG8245Hv5        -     -/-          ONT_NO_DESCRIPTION
+  3   4857544CCCCCCCCC HG8245H-256M     -     -/-          ONT_NO_DESCRIPTION
+  2   54525352AAAAAAAA TS-4224          2938  -14.25/1.54  ONT_NO_DESCRIPTION
+  4   44504450AAAAAAAA MA670V3-H        2908  -/-          ONT_NO_DESCRIPTION
 ```
 > Dying-gasp (DGI) Питание ONT ненормальное или ONT выключен  
 > LOFi (потеря кадра ONUi) - канал данных не может передавать данные, нет связи с ONT
