@@ -830,6 +830,15 @@ ont modify <port> <ont-id> sn "new-sn"
   --------------------------------------------------------------------------
 ```
 
+Для TS-4224:  
+```
+  Vendor-ID                : HWTC
+  ONT Version              : TS-4224
+  Product-ID               : 0
+  Equipment-ID             : TS-4224
+  Main Software Version    : V4.0.0-241126
+```
+
 ## VoIP
 Найти модем который поднимает телефонию  
 ```
