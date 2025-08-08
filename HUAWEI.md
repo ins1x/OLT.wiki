@@ -729,20 +729,33 @@ DHCP option82 is enabled
    Ont SoftwareVersion : V5R019C00S100
    Ont EquipmentID     : HG8245Hv5
    Ont Customized Info : PROVIDERNAME
-   Ont autofind time   : 2025-03-26 15:35:08+03:00
+   Ont autofind time   : 2024-03-26 15:35:08+03:00
    ----------------------------------------------------------------------------
-   Number              : 2
-   F/S/P               : 0/2/6
-   Ont SN              : 485754438DF6AAAA (HWTC-8DF6B29D)
+   Number              : 3
+   F/S/P               : 0/1/11
+   Ont SN              : 48575443FF92BBBB (HWTC-FF927822)
    Password            : 0x00000000000000000000
    Loid                :
    Checkcode           :
    VendorID            : HWTC
-   Ont Version         : 167C.A
-   Ont SoftwareVersion : V5R019C00S100
-   Ont EquipmentID     : HG8245Hv5
-   Ont Customized Info : PROVIDERNAME
-   Ont autofind time   : 2025-06-06 09:37:48+03:00
+   Ont Version         : 323.A
+   Ont SoftwareVersion : V3R013C10S118
+   Ont EquipmentID     : 245A
+   Ont Customized Info : -
+   Ont autofind time   : 2024-07-07 15:01:30+03:00
+   ----------------------------------------------------------------------------
+   Number              : 11
+   F/S/P               : 0/12/0
+   Ont SN              : 48575443CC4GGGG (HWTC-CC471783)
+   Password            : 0x00000000000000000000
+   Loid                :
+   Checkcode           :
+   VendorID            : HWTC
+   Ont Version         : 6B4.E
+   Ont SoftwareVersion : V3R016C10S150
+   Ont EquipmentID     : HG8245H-256M
+   Ont Customized Info : BELTELECOM
+   Ont autofind time   : 2024-12-24 12:54:49+03:00
    ----------------------------------------------------------------------------
 ```
 `display current-configuration | include 48575А4380F4AAAA` - посмотреть где сидит SN    
