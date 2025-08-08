@@ -1,7 +1,7 @@
 ## Параметры линии и статистика отключений
 
 `show gpon onu state gpon-olt_1/6/3`  - состояние абонентов на сплиттере  
-```
+```cfg
 OnuIndex               Admin State  OMCC State   O7 State     Phase State
 ----------------------------------------------------------------------------
 gpon-onu_1/13/5:1      enable       enable       operation    working
@@ -11,14 +11,14 @@ gpon-onu_1/13/5:2      enable       enable       operation    working
 > working - рабочие абоненты, LOS - горит LOS на модеме, DyingGasp - проблема в коннекторе, offline - модем выключен.
 
 `show pon power onu-rx gpon-olt_1/2/4` - оптические параметры абонетов на сплиттере
-```
+```cfg
 Onu                 Rx power
 ------------------------------------
 gpon-onu_1/13/5:1   -19.508(dbm)
 gpon-onu_1/13/5:2   -24.686(dbm)
 ```
 `show pon power attenuation gpon-onu_1/15/7:2` - оптические параметры ONU (затухание)  
-```
+```cfg
            OLT                  ONU              Attenuation
 --------------------------------------------------------------------------
  up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
@@ -26,7 +26,7 @@ gpon-onu_1/13/5:2   -24.686(dbm)
 ```
 
 `show card` - Состояние плат
-```
+```cfg
 Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 -------------------------------------------------------------------------------
 1    1     0    PRWG    PRWG     0     090301                  INSERVICE
@@ -38,7 +38,7 @@ Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 ##  Информация по ONU 
 
 `show gpon onu detail-info gpon-onu_1/8/1:17` - детальная информация по ONU (разрывы и прочее)
-```
+```cfg
 ONU interface:         gpon-onu_1/6/3:1
   Name:                ONU-3:1
   Type:                MA670
@@ -70,7 +70,7 @@ ONU interface:         gpon-onu_1/6/3:1
 ```
 ### Задействованные порты
 `show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
-```
+```cfg
 Interface:     eth_0/1
 Speed status:  full-1000
 Operate status:enable
@@ -105,7 +105,7 @@ Power-control: disable
 ```
 ### MAC-адреса 
 `show mac gpon onu gpon-onu_1/6/3:25` 
-```
+```cfg
 Total mac address : 2
 
 Mac address      Vlan   Type      Port                         Vc
@@ -116,7 +116,7 @@ Mac address      Vlan   Type      Port                         Vc
 
 **Показать MAC адреса в реальном времени**
 `show mac-real-time gpon onu gpon-onu_1/6/3:25`
-```
+```cfg
 Total mac address : 3
 
 Mac address      Vlan   Type      Port                         Vc
@@ -128,7 +128,7 @@ f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 
 ### Посмотреть трафик
 `show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
-```
+```cfg
 ONU statistic:
    Input rate :                332 Bps                3 pps
    Output rate:                859 Bps                7 pps
@@ -146,7 +146,7 @@ Total statistic:
 
 ### PPPoE
 `show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  
-```
+```cfg
 hostid:             1
   NAT:              enable
   Mode:             auto
@@ -160,7 +160,7 @@ hostid:             1
 
 ### Маршрутизация
 `show gpon remote-onu ip-host gpon-onu_1/17/4:1` - IP, DNS, Gateway (Маршрутизация)  
-```
+```cfg
 Host ID:            1
 HostName:
 Identify:
@@ -213,7 +213,7 @@ ZXAN(config)#
 **Посмотреть конфиг ONU**  
 `show onu running config gpon-onu_1/8/4:30` - посмотреть текущий конфиг ONU  
 `show run interface gpon-onu_1/8/4:30` - Просмотр полной конфигурации интерфейса для ONT
-```
+```cfg
 Building configuration...
 !
 interface gpon-onu_1/1/8:4
@@ -229,7 +229,7 @@ end
 ```
 
 ### Настройка в router 
-```
+```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
 (gpon-onu-mng)#pppoe 1 nat enable user 176000505590001@beltel.by password 3010505000
@@ -237,7 +237,7 @@ end
 (gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
 ```
 ### Настройка в bridge
-```
+```cfg
 (gpon-onu-mng)#no switchport-bind iphost 1
 (gpon-onu-mng)#no pppoe 1
 (gpon-onu-mng)#no vlan-filter-mode iphost 1
@@ -246,20 +246,20 @@ end
 
 ### Выключить/включить логический порт на OLT
 **Включить**  
-```
+```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
 (config-if)#shutdown   
 ```
 **Выключить**  
-```
+```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
 (config-if)#no shutdown 
 ```
 
 ### Выключить/включить порт Ethernet на ONT
-```
+```cfg
 config t
 Enter configuration commands, one per line.  End with CTRL/Z.
 pon-onu
@@ -283,13 +283,13 @@ multicast vlan:    1000
 ```
 
 Добавить мультикаст  
-```
+```cfg
 configure terminal
 (config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2
 ```
 
 Добавление 1000 VLANa на любой Ethernet-порт модема  
-```
+```cfg
 configure terminal
 (config)#pon-onu-mng gpon-onu_0/0/0:0
 (gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
@@ -311,7 +311,7 @@ Details are following:
 
 **Показать все ONU на которых настроен указанный VLAN**  
 `show vlan 1000`  
-```
+```cfg
 vlanid          :1000
 name            :VLAN1000
 description     :N/A
@@ -327,14 +327,14 @@ port(tagged):
 ```
 
 **Удаление Vlan на OLT**  
-```
+```cfg
 configure terminal
 (config)#interface gpon-onu_0/0/0:0
 (config-if)#no tcont 0
 ```
 
 **Удаление Vlan на ONT**  
-```
+```cfg
 configure terminal
 (config)#pon-onu-mng gpon-onu_0/0/0:0
 (gpon-onu-mng)#no flow 0
@@ -366,7 +366,7 @@ No. 9 profile : DOWN-VOIP-320KB
 ```
 
 **Корректировка профиля**  
-```
+```cfg
 configure terminal
 (config)#interface gpon-onu_0/0/0:0
 (config-if)#tcont 1 name tcont1 profile UP-PPPoE-50MB
@@ -377,7 +377,7 @@ configure terminal
 
 ### Статус линии
 `show gpon remote-onu voip-linestatus gpon-onu_1/9/3:18`
-```
+```cfg
 
 Interface:          pots_0/1
 Code used:          PCMU
@@ -399,7 +399,7 @@ Call dest address 1:0
 ```
 
 ### Настроить телефонию вручную 
-```
+```cfg
 conf t
 pon-onu-mng gpon-onu_1/7/4:20
 no sip-user pots_0/1
@@ -408,14 +408,14 @@ sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.
 ```
 
 ### Снять телефонию с порта
-```
+```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1ё
 ``` 
 
 ## Прошивка
 `show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
-```
+```cfg
 RuVendorName : ZTEG
 RuType       : F660V5.2
 Region 1
@@ -433,7 +433,7 @@ Valid         : Yes
 `show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
 
 `show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT (доступно не на всех OLT)  
-```
+```cfg
 Vendor ID:                 ZTEG 
 Version:                   V1.1.01 
 SN:                        ZTEGC11F4854 
@@ -458,14 +458,14 @@ Chip info:                 0
 ```
 
 `show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  
-```
+```cfg
 Equipment ID:              F670LV1.1.01 
 Model:                     F670LV1.1.01
 ```
 
 ## Поиск и регистрация ONU
 `show gpon onu by sn ZTEGC1B3AAAA` поиск по серийнику 
-```
+```cfg
 SearchResult
 -----------------
 gpon-onu_1/6/3:1
@@ -473,7 +473,7 @@ gpon-onu_1/6/3:1
 Вариант 2: `show running-config | begin ZTEGC166AAAA` - долго ищет
 
 `show gpon onu baseinfo gpon-olt_1/15/5` - показывает зарегистрированные серийники на порту  
-```
+```cfg
 OnuIndex            Type        Mode    AuthInfo                State
 -------------------------------------------------------------------------------
 gpon-onu_1/6/3:1    MA670       sn      SN:DPDP453E1BBB         ready
@@ -481,7 +481,7 @@ gpon-onu_1/6/3:2    ZTEG-F660   sn      SN:ZTEGC1FFEAAA         ready
 gpon-onu_1/6/3:4    ZTEG-F660   sn      SN:ZTEGC1BC3CCC         ready
 ```
 `show gpon onu uncfg` - незарегистрированные серийники на олт
-```
+```cfg
 OnuIndex                 Sn                  State
 ---------------------------------------------------------------------
 gpon-onu_1/4/5:1         ZTEGC0522AAA        unknown
@@ -489,7 +489,7 @@ gpon-onu_1/16/8:1        ZTEGC1DB0BBB        unknown
 ```  
 
 `show running-config interface gpon-olt_1/6/3` - список зарегистрированных в конфиге
-```
+```cfg
 Building configuration...
 !
 interface gpon-olt_1/6/3
@@ -500,7 +500,7 @@ end
 ```
 
 `show mac 9813.33f8.AAAA` - поиск по MAC  
-```
+```cfg
 Total mac address : 3
 
 Mac address      Vlan   Type      Port                         Vc
@@ -511,7 +511,7 @@ Mac address      Vlan   Type      Port                         Vc
 ### Регистрация
 
 **Регистрация ONU**  
-```
+```cfg
 configure terminal
 (config)#interface gpon-olt_1/2/2
 (config-if)onu 17 type F670L sn ZTEGC11F4854     
@@ -521,7 +521,7 @@ exit
 > После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
 
 **Разрегистрация ONU**
-```
+```cfg
 configure terminal
 (config)#interface gpon-olt_1/12/7
 (config-if)#no onu 7
@@ -538,7 +538,7 @@ exit
 `pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
 
 ## Перезагрузка и сброс ONT
-```
+```cfg
 #config t  
 (config)# pon-onu  
 (config)# pon-onu-mng gpon-onu_1/1/8:5  
@@ -548,14 +548,14 @@ exit
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
 
 **разрешить**  
-```
+```cfg
 config t
 pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)#
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
 ```
 **запретить**  
-```
+```cfg
 config t
 pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)#
