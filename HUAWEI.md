@@ -855,6 +855,15 @@ ont modify <port> <ont-id> sn "new-sn"
   --------------------------------------------------------------------------
 ```
 
+Для MA670V3-U:  
+```cfg
+  Vendor-ID                : HWTC
+  ONT Version              : RTL960xu
+  Product-ID               : 0
+  Equipment-ID             : MA670V3-U
+  Main Software Version    : V06.00.05
+```
+
 Для TS-4224:  
 ```cfg
   Vendor-ID                : HWTC
