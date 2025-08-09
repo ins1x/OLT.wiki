@@ -211,19 +211,48 @@ ZXAN(config)#
 ```
 
 **Посмотреть конфиг ONU**  
-`show onu running config gpon-onu_1/8/4:30` - посмотреть текущий конфиг ONU  
-`show run interface gpon-onu_1/8/4:30` - Просмотр полной конфигурации интерфейса для ONT
+`show onu running config gpon-onu_1/8/6:17` - посмотреть текущий конфиг ONU (сверить пароль услуги) 
+```cfg
+pon-onu-mng gpon-onu_1/8/6:17
+  flow 6 switch switch_0/1
+  flow mode 1 tag-filter vid-filter untag-filter discard
+  flow mode 6 tag-filter vid-filter untag-filter discard
+  flow 1 priority 0 vid 3318
+  flow 6 priority 0 vid 182
+  gemport 1 flow 1
+  gemport 6 flow 6
+  switchport-bind switch_0/1 iphost 1
+  switchport-bind switch_0/1 iphost 3
+  ip-host 3 dhcp-enable true ping-response true traceroute-response true
+  pppoe 1 nat enable user 1705010001113@beltel.by password 112233306
+  vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter iphost 1 priority 0 vid 3318
+  vlan-filter iphost 3 priority 0 vid 182
+  vlan port eth_0/1 mode tag vlan 3318
+  veip 1 port udp 1000 host 3
+  security-mng 2 state enable ingress-type lan protocol telnet
+!
+```
+`show run interface gpon-onu_1/8/6:17` - Просмотр полной конфигурации интерфейса для ONT
 ```cfg
 Building configuration...
 !
-interface gpon-onu_1/1/8:4
-  name Customer-1
-  description Internet-Customer-1
-  tcont 1 name acsata profile UP-70M
-  gemport 1 name Internet unicast tcont 1 dir both
-  gemport 1 traffic-limit upstream DOWN-70M downstream DOWN-70M
+interface gpon-onu_1/8/6:17
+  tcont 1 profile UP-PPPoE-20MB
+  tcont 6 profile TR069-UP
+  gemport 1 name gemport-1 unicast tcont 1 dir both
+  gemport 6 name gem6 unicast tcont 6 dir both
+  switchport mode hybrid vport 6
   switchport mode hybrid vport 1
-  service-port 1 vport 1 user-vlan 1108 vlan 1108 svlan 1400
+  service-port 1 vport 1 user-vlan 3318 vlan 3318
+  service-port 6 vport 6 user-vlan 182 vlan 182
+  port-location format dsl-forum sport 1,6
+  dhcp-option82 enable sport 6
+  dhcp-option82 trust true replace sport 6
+  pppoe-plus enable sport 1
+  pppoe-plus trust true replace sport 1
+  traffic-profile DOWN-PPPOE-40MB vport 1 direction egress
 !
 end
 ```
