@@ -524,25 +524,7 @@ sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.
 ``` 
 
 ## Прошивка
-`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
-```cfg
-RuVendorName : ZTEG
-RuType       : F660V5.2
-Region 1
-Vertag        : V5.2.10P2T5
-Commited      : No
-Activated     : No
-Valid         : Yes
-Region 2
-Vertag        : V5.2.10P1T22S
-Commited      : Yes
-Activated     : Yes
-Valid         : Yes
-```
-
-`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых)  
-
-`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT (доступно не на всех OLT)  
+`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT 
 ```cfg
 Vendor ID:                 ZTEG 
 Version:                   V1.1.01 
@@ -566,8 +548,71 @@ Region code:               N/A
 Product SN:                N/A
 Chip info:                 0
 ```
+**MA670V3-U**  
+```cfg
+Vendor ID:           HWTC
+Version:             RTL960xu
+SN:                  DPDPc56d59e4
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3-U
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           216.00 s
+Region code:         N/A
+```
+**MA670V3**  
+```
+Vendor ID:           DPTC
+Version:             RTL960x
+SN:                  DPDPc55c1b48
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           25.00 s
+Region code:         N/A
+```
 
-`show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  
+Проверить прошивку Вариант 2:
+`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+```cfg
+RuVendorName : ZTEG
+RuType       : F660V5.2
+Region 1
+Vertag        : V5.2.10P2T5
+Commited      : No
+Activated     : No
+Valid         : Yes
+Region 2
+Vertag        : V5.2.10P1T22S
+Commited      : Yes
+Activated     : Yes
+Valid         : Yes
+```
+
+`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых) 
+
+`show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  (не работает на новых)
 ```cfg
 Equipment ID:              F670LV1.1.01 
 Model:                     F670LV1.1.01
