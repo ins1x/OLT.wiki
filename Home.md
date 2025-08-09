@@ -12,3 +12,4 @@
 - [Understand-gpon-technology](https://www.cisco.com/c/en/us/support/docs/switches/catalyst-pon-series/216230-understand-gpon-technology.html)
 - [Сети для самых маленьких](https://github.com/eucariot/SDSM)
 - [Data Communications and Network Technologies Huawei ICT](https://library.oapen.org/handle/20.500.12657/59330)
+- [GPON G.984 Series](https://hack-gpon.org/g_984_series/)
