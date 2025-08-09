@@ -480,6 +480,23 @@
  -----------------------------------------------------------------------------
  Total: 1
 ```
+Более подробно:  
+**(config-if-gpon-0/4)#**`display ont ipconfig 9 13`
+```
+  --------------------------------------------------------------------
+  ONT IP host index        : 0
+  ONT config type          : Configuration file
+  ONT IP                   : 10.141.69.207
+  ONT subnet mask          : 255.255.224.0
+  ONT gateway              : 10.141.64.1
+  ONT primary DNS          : 10.254.0.14
+  ONT slave DNS            : 10.254.0.13
+  ONT MAC                  : 4857-0291-F2A2
+  ONT manage VLAN          : -
+  ONT manage priority      : -
+  Dscp mapping table index : -
+  --------------------------------------------------------------------
+```
 
 **Политики маршрутизации**  
 **(config-if-gpon-0/13)#**`display ont routing-table policy-route 11 2`  
