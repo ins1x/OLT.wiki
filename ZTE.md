@@ -210,7 +210,8 @@ ZXAN(config-pon)#exit
 ZXAN(config)#
 ```
 
-**Посмотреть конфиг ONU**  
+**Посмотреть конфиг ONU**
+  
 `show onu running config gpon-onu_1/8/6:17` - посмотреть текущий конфиг ONU (сверить пароль услуги) 
 ```cfg
 pon-onu-mng gpon-onu_1/8/6:17
@@ -253,6 +254,86 @@ interface gpon-onu_1/8/6:17
   pppoe-plus enable sport 1
   pppoe-plus trust true replace sport 1
   traffic-profile DOWN-PPPOE-40MB vport 1 direction egress
+!
+end
+```
+### Примеры конфигураций
+**Пример конфигурации с IPTV, IMS, Inet(PPPoE)**  
+```cfg
+pon-onu-mng gpon-onu_1/8/6:16
+  voip protocol sip
+  flow 2 switch switch_0/1
+  flow 3 switch switch_0/1
+  flow 6 switch switch_0/1
+  flow mode 1 tag-filter vid-filter untag-filter discard
+  flow mode 2 tag-filter vid-filter untag-filter discard
+  flow mode 3 tag-filter vid-filter untag-filter discard
+  flow mode 6 tag-filter vid-filter untag-filter discard
+  flow 1 priority 0 vid 3318
+  flow 2 priority 4 vid 1000
+  flow 3 priority 5 vid 1222
+  flow 6 priority 0 vid 182
+  gemport 1 flow 1
+  gemport 2 flow 2
+  gemport 3 flow 3
+  gemport 6 flow 6
+  switchport-bind switch_0/1 iphost 1
+  switchport-bind switch_0/1 iphost 2
+  switchport-bind switch_0/1 iphost 3
+  ip-host 2 dhcp-enable true ping-response true traceroute-response true
+  ip-host 3 dhcp-enable true ping-response true traceroute-response true
+  pppoe 1 nat enable user 170500000000001@beltel.by password 123456789
+  vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 2 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter iphost 1 priority 0 vid 3318
+  vlan-filter iphost 2 priority 5 vid 1222
+  vlan-filter iphost 3 priority 0 vid 182
+  sip-agent 2 proxy-server ims.beltel.by::ims.beltel.by outbound-proxy 10.24.0.9::10.24.0.41 primary-dns 0.0.0.0 tcpudp-port 5060 host 2
+  sip-user pots_0/1 sip-agent 2 user-aor +375172010000 username +3752010000@ims.beltel.by password 12345678
+  vlan port eth_0/1 mode tag vlan 3318
+  vlan port eth_0/2 mode tag vlan 3318
+  vlan port eth_0/3 mode tag vlan 3318
+  vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+  vlan port eth_0/4 vlan 1000
+  dhcp-ip ethuni eth_0/4 from-internet
+  multicast vlan add vlanlist 1000
+  multicast vlan tag-strip port eth_0/4 enable
+  veip 1 port udp 1000 host 3
+  security-mng 2 state enable ingress-type lan protocol telnet
+!
+```
+на интерфейсе  
+```cfg
+Building configuration...
+!
+interface gpon-onu_1/8/6:16
+  tcont 1 profile UP-PPPoE-20MB
+  tcont 2 profile UP-IPTV-1MB
+  tcont 3 profile UP-VoIP-512KB
+  tcont 6 profile TR069-UP
+  gemport 1 name gemport-1 unicast tcont 1 dir both
+  gemport 2 name gemport-2 unicast tcont 2 dir both
+  gemport 3 name gemport-3 unicast tcont 3 dir both
+  gemport 6 name gem6 unicast tcont 6 dir both
+  switchport mode hybrid vport 1
+  switchport mode hybrid vport 2
+  switchport mode hybrid vport 3
+  switchport mode hybrid vport 6
+  service-port 1 vport 1 user-vlan 3318 vlan 3318
+  service-port 2 vport 2 user-vlan 1000 vlan 1000
+  service-port 3 vport 3 user-vlan 1222 vlan 1222
+  service-port 6 vport 6 user-vlan 182 vlan 182
+  port-location format dsl-forum sport 1-3,6
+  dhcp-option82 enable sport 2-3,6
+  dhcp-option82 trust true replace sport 2-3,6
+  pppoe-plus enable sport 1
+  pppoe-plus trust true replace sport 1
+  igmp  fast-leave enable vport 2
+  igmp  max-groups 1024 vport 2
+  traffic-profile DOWN-PPPOE-40MB vport 1 direction egress
+  traffic-profile DOWN-IPTV-20MB vport 2 direction egress
+  traffic-profile DOWN-VOIP-320KB vport 3 direction egress
 !
 end
 ```
