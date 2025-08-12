@@ -353,6 +353,34 @@ end
 (gpon-onu-mng)#no vlan-filter-mode iphost 1
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
+### Настроить порт на услугу
+
+Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
+```
+  ==Configured by profile: ZTEG-F660==
+  service PPPoE gemport 1 iphost 1 vlan 10
+  service IPTV gemport 2 vlan 20
+  service HomeWifi gemport 3 vlan 30
+  service TR069 gemport 4 iphost 3 vlan 40
+  service VOIP gemport 5 iphost 2 vlan 50
+  service Ohrana gemport 6 vlan 60
+```
+
+**Настроить 4-й порт на интернет**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 10
+end
+```
+
+**Удалить услугу с 4-го порта**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+no vlan port eth_0/4 mode
+end
+```
 
 ### Выключить/включить логический порт на OLT
 **Включить**  
