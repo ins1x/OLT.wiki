@@ -738,7 +738,10 @@ return
 - [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
 - [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
-### Отключение ethernet-порта
+### Атрибуты ethernet порта
+**(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
+
+### Отключение ethernet порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
 
 ### DHCP
