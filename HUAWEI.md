@@ -957,7 +957,7 @@ ont modify <port> <ont-id> sn "new-sn"
   --------------------------------------------------------------------------
 ```
 
-Для MA670V3-U:  
+Для MA670V3-U: (Для блока Huawei отображается как Photonspeak при опросе прошивке по TR)   
 ```cfg
   Vendor-ID                : HWTC
   ONT Version              : RTL960xu
