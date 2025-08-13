@@ -107,6 +107,10 @@
     14         Activating                674             1            --
     15         Activating                306             1            --
 ```
+Расшифровка статуса:  
+- [Activated](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/14_IP_address_fails_to_be_obtained_through_DHCP_dialup/trouble_511156.html) - Порт находится в активированном состоянии (DSL горит)
+- Activating - Порт находится в активированном состоянии (DSL не горит)
+- Deactivated - Порт находится в деактивированном состоянии
 
 **Просмотр полной информации о порте ADSL**  
 **(config)**`display interface adsl 0/14/1`  
@@ -157,6 +161,91 @@
   Up stream packets num (packet)         : 1108512
   Down stream cells num (cell)           : 14697445
   Down stream packets num (packet)       : 7261267
+```
+
+**Просмотреть статус всех интерфейсов DSL на DLSAM**  
+**(config)**`display dsl all interface`
+```cfg
+ --------------------------------------------------------------
+ DSL driver and PHY status
+      Line0:
+      Training status                      : Showtime
+      Transmission mode                    : VDSL2
+      VDSL2 profile                        : Profile 17a
+      Line status                          : No Defect
+      Downstream max. attainable rate(Kbps): 142372
+      Upstream max. attainable rate(Kbps)  : 63853
+      Downstream actual net data rate(Kbps): 60016
+      Upstream actual net data rate(Kbps)  : 20013
+      Downstream SNR margin(dB)            : 28.8
+      Upstream SNR margin(dB)              : 31.9
+      Downstream attenuation(dB)           : 0.0
+      Upstream attenuation(dB)             : 0.0
+      Downstream output power(dBm)         : 14.5
+      Upstream output power(dBm)           : -6.4
+      Downstream total cells               : 1348781845
+      Upstream total cells                 : 0
+      Downstream data cells                : 0
+      Upstream data cells                  : 0
+      Downstream bit errors                : 0
+      Upstream bit errors                  : 0
+      Total drop cells                     : 0
+      Downstream total ES count            : 60
+      Upstream total ES count              : 0
+      Downstream total SES count           : 59
+      Upstream total SES count             : 0
+      Downstream total UAS count           : 849
+      Upstream total UAS count             : 849
+      Total AS count                       : 86128
+
+      Line1:
+      Training status                      : Showtime
+      Transmission mode                    : VDSL2
+      VDSL2 profile                        : Profile 17a
+      Line status                          : No Defect
+      Downstream max. attainable rate(Kbps): 145984
+      Upstream max. attainable rate(Kbps)  : 64009
+      Downstream actual net data rate(Kbps): 60016
+      Upstream actual net data rate(Kbps)  : 20013
+      Downstream SNR margin(dB)            : 28.0
+      Upstream SNR margin(dB)              : 32.4
+      Downstream attenuation(dB)           : 0.0
+      Upstream attenuation(dB)             : 0.0
+      Downstream output power(dBm)         : 13.1
+      Upstream output power(dBm)           : -6.5
+      Downstream total cells               : 1360438742
+      Upstream total cells                 : 0
+      Downstream data cells                : 0
+      Upstream data cells                  : 0
+      Downstream bit errors                : 0
+      Upstream bit errors                  : 0
+      Total drop cells                     : 0
+      Downstream total ES count            : 59
+      Upstream total ES count              : 0
+      Downstream total SES count           : 56
+      Upstream total SES count             : 0
+      Downstream total UAS count           : 683
+      Upstream total UAS count             : 683
+      Total AS count                       : 86230
+
+ Line capability
+      Bitswap                              : On
+      SRA                                  : Off
+      Trellis coding                       : On
+
+ Board version
+      vendor ID                            : 0xB5 0 "BDCM" 0 0
+      vendor serial                        : 10000000000000000000000000000000
+      Board ID                             : 963168MBV_17A
+      Software version                     : 4.12L.08
+      Bootloader (CFE) version             : 1.0.38-112.118
+      DSL PHY and driver version           : A2pvbF038j.d24h
+      Build timestamp                      : 20170706_1814
+
+ ATU-C version                                                                                                               
+      vendor ID                            : BDCM:0x938f                                                                     
+      vendor number                        : 0x938f  
+ -------------------------------------------------------------- 
 ```
 
 ### Разрывы соединения
@@ -396,6 +485,9 @@
         v/e--vlan/encap, pritag--priority-tagged,
         ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
 ```
+
+**Для ADSL**  
+**(config)#**`display mac-address adsl 0/5/4`    
 
 **Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**
 `#display arp dynamic | include 0 /0 /0`  
