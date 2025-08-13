@@ -5,10 +5,13 @@
 OnuIndex               Admin State  OMCC State   O7 State     Phase State
 ----------------------------------------------------------------------------
 gpon-onu_1/13/5:1      enable       enable       operation    working
-gpon-onu_1/13/5:2      enable       enable       operation    working
+gpon-onu_1/13/5:2      enable       disable      unknown      LOS
+gpon-onu_1/13/5:3      enable       disable      unknown      OffLine
 ```
- 
-> working - рабочие абоненты, LOS - горит LOS на модеме, DyingGasp - проблема в коннекторе, offline - модем выключен.
+* working - рабочие абоненты
+* LOS - горит LOS на модеме
+* DyingGasp - ушел по питанию
+* Offline - модем выключен
 
 `show pon power onu-rx gpon-olt_1/2/4` - оптические параметры абонетов на сплиттере
 ```cfg
