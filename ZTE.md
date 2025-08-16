@@ -360,6 +360,7 @@ end
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
 
+
 ### Настроить порт на услугу
 
 Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
