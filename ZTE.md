@@ -343,19 +343,23 @@ end
 
 ### Настройка в router 
 ```cfg
+#conf t
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
-(gpon-onu-mng)#pppoe 1 nat enable user 176000505590001@beltel.by password 3010505000
+(gpon-onu-mng)#pppoe 1 nat enable user 176000999990001@beltel.by password 123123123
 (gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
 (gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
 ```
 ### Настройка в bridge
 ```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no switchport-bind iphost 1
 (gpon-onu-mng)#no pppoe 1
 (gpon-onu-mng)#no vlan-filter-mode iphost 1
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
+
 ### Настроить порт на услугу
 
 Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
