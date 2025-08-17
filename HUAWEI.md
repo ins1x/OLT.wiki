@@ -96,16 +96,6 @@
      3         Activating                674             1            --
      4         Activating               1002             1            --
      5         Activating                610             1            --
-     6         Activating                626             1            --
-     7         Deactivated               344             1            --
-     8         Deactivated               319             1            --
-     9         Deactivated               395             1            --
-    10         Activated                 674             1            --
-    11         Activating                341             1            --
-    12         Deactivated               318             1            --
-    13         Activating                918             1            --
-    14         Activating                674             1            --
-    15         Activating                306             1            --
 ```
 Расшифровка статуса:  
 - [Activated](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/14_IP_address_fails_to_be_obtained_through_DHCP_dialup/trouble_511156.html) - Порт находится в активированном состоянии (DSL горит)
@@ -162,7 +152,7 @@
   Down stream cells num (cell)           : 14697445
   Down stream packets num (packet)       : 7261267
 ```
-
+> Больше информации на примере команды [display dsl interface](https://info.support.huawei.com/hedex/api/pages/EDOC1100331435/AEM10132/04/resources/dc/display_dsl_interface_shdsl_view.html)
 **Просмотреть статус всех интерфейсов DSL на DLSAM**  
 **(config)**`display dsl all interface`
 ```cfg
