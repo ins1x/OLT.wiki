@@ -152,7 +152,8 @@
   Down stream cells num (cell)           : 14697445
   Down stream packets num (packet)       : 7261267
 ```
-> Больше информации на примере команды [display dsl interface](https://info.support.huawei.com/hedex/api/pages/EDOC1100331435/AEM10132/04/resources/dc/display_dsl_interface_shdsl_view.html)
+> Больше информации на примере команды [display dsl interface](https://info.support.huawei.com/hedex/api/pages/EDOC1100331435/AEM10132/04/resources/dc/display_dsl_interface_shdsl_view.html)  
+
 **Просмотреть статус всех интерфейсов DSL на DLSAM**  
 **(config)**`display dsl all interface`
 ```cfg
@@ -261,7 +262,7 @@
 
 **Проверка разрывов DSL на DSLAM**  
 `(config)#display statistics performance 0/9/20 last-24hours` (либо current-24hours)  
-```Count of line initialization attempts: 0 - число указывает количество разрывов```
+Count of line initialization attempts: 0 - число указывает количество разрывов  
 
 ### Оптические параметры
 **(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры ONT 
@@ -351,8 +352,11 @@
 ``` 
 
 **DSL Просмотр пар-ров поступающих на модем**  
-(config)#`interface adsl 0/14`  
-(config-if-adsl-0/14)#`display line operation 1`  
+```
+(config)#interface adsl 0/14
+(config-if-adsl-0/14)#display line operation 1  
+```
+
 ```cfg
   ----------------------------------------------------------
   Channel mode                              : Interleaved
@@ -380,8 +384,10 @@
   G992.5 : G.dmt.bisplus
 ```
 
-Отключить PON порт (**Отключит все ONT подключенные на этот порт!**)  
+**Отключить PON порт**  
 **(config-if-gpon-0/15)#**`shutdown`  
+Отключит все ONT подключенные на этот порт!  
+
 **Включить PON порт**  
 **(config-if-gpon-0/15)#**`undo shutdown 3`  
 
@@ -479,7 +485,7 @@
 **Для ADSL**  
 **(config)#**`display mac-address adsl 0/5/4`    
 
-**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**
+**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**  
 `#display arp dynamic | include 0 /0 /0`  
 или   
 `display arp dynamic | include 0000.0000.0000`  
@@ -500,7 +506,7 @@
 
 ## Маршрутизация 
 
-**(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настр-ки WAN на ONT (Маршрутизация)  
+**(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настройки WAN на ONT (Маршрутизация)  
 ```cfg
   Index                      : 2
   Name                       :
@@ -550,7 +556,7 @@
 ``` 
 
 ### Статические маршруты
-Проверить ip TR-69   
+Проверить ip *TR-69*   
 **(config-if-gpon-0/13)#**`display ont routing-table static-route 11 2` 
 ```cfg
  -----------------------------------------------------------------------------
@@ -564,7 +570,7 @@
 ```
 Более подробно:  
 **(config-if-gpon-0/4)#**`display ont ipconfig 9 13`
-```
+```cfg
   --------------------------------------------------------------------
   ONT IP host index        : 0
   ONT config type          : Configuration file
@@ -1459,3 +1465,5 @@ Current associate number : 0 - текущее кол-во подключенны
 ## Перезагрузка и сброс ONT  
 `(config-if-gpon-0/13)#ont factory-setting-restore 2 1` - Ресет (Полный сброс)  
 `(config-if-gpon-0/13)#ont reset 2 1` - Перезагрузка (не путать со сбросом)  
+
+Если нету маков TR-069 то удаленный сброс и перезагрузка работать не будут.  
