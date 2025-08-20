@@ -560,11 +560,36 @@ sip-user pots_0/1 sip-agent 2 user-aor +375172421200 username +375172421200@ims.
 sip-user pots_0/2 sip-agent 2 user-aor +375172421202 username +375172421202@ims.beltel.by password 12345678
 ```
 
+Пример отличия конфигурации для разных OLT
+```cfg
+sip-user pots_0/1 sip-agent 2 user-aor +375172421202 username +375172421202@ims.beltel.by password 12345678
+sip-service pots_0/1 profile VOIP-SIP1 userid +375172421202 username +375172421202@ims.beltel.by password 12345678
+```
+> Конфиг вводить вручную, копипаста не сработает
+
+Если выдает **Voip-ip not exist, please create first** - Необходимо прописать VoIP сервис.  
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/7/4:20
+service VOIP gemport 5 iphost 2 vlan 50
+```
+
 ### Снять телефонию с порта
 ```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1ё
 ``` 
+
+### Двойная регистрация, проверить по ARP таблице
+`show arp` либо 'show arp 10.65.0.1' можно указывать без IP  
+```cfg
+show arp 
+     IP                    Hardware               External Internal
+  Address      Age(min)    Address      Interface  VlanID   VlanID
+--------------------------------------------------------------------------------
+10.65.0.1        0     e8bd.d102.8a60  vlan133      133     N/A
+10.65.0.2        -     4cac.0add.e3eb  vlan133      133     N/A
+```
 
 ## Прошивка
 `show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT 
