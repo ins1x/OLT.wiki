@@ -760,12 +760,22 @@ exit
 ### Cвязка wifi-lan
 `pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
 
-## Перезагрузка и сброс ONT
+## Сброс и перезагрузка ONT
+
+### Cброс ONT на заводские
 ```cfg
 #config t  
 (config)# pon-onu  
 (config)# pon-onu-mng gpon-onu_1/1/8:5  
-(gpon-onu-mng)# reboot - перезагрузка, (gpon-onu-mng)# restore factory - сброс
+(gpon-onu-mng)# restore factory
+```
+
+### Перезагрузка ONT
+```cfg
+#config t  
+(config)# pon-onu  
+(config)# pon-onu-mng gpon-onu_1/1/8:5  
+(gpon-onu-mng)# reboot
 ```
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
