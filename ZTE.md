@@ -814,6 +814,14 @@ exit
 ```
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**
+Проверить опцию InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable по TR чтобы стояло 1 (1 - Разрешен)  
+
+Пример для AT4:  
+```cfg
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)# security-mng 2 state enable ingress-type lan protocol telnet
+```
 
 **разрешить**  
 ```cfg
@@ -822,6 +830,7 @@ pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)#
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
 ```
+
 **запретить**  
 ```cfg
 config t
