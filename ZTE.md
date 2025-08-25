@@ -71,6 +71,41 @@ ONU interface:         gpon-onu_1/6/3:1
    1   2024-12-03 18:04:38    2024-12-03 18:04:48     DyingGasp
    2   2024-12-03 18:06:20    2024-12-03 21:57:06     DyingGasp
 ```
+Для многопортовика F821:  
+```cfg
+ONU interface:         gpon-onu_1/12/7:2
+  Name:                ********
+  Type:                F821-P32E8
+  State:               ready
+  Configured channel:  auto
+  Current channel:     1(GPON)
+  Admin state:         enable
+  Phase state:         DyingGasp
+  Config state:        success
+  Authentication mode: sn
+  SN Bind:             enable with SN check
+  Serial number:       ZTEG900XXXXA
+  Password:
+  Description:         ********
+  Vport mode:          gemport
+  DBA Mode:            Hybrid
+  ONU Status:          enable
+  OMCI BW Profile:
+  Line Profile:        MDU_ZTE
+  Service Profile:     MDU_ZTE
+  ONU Distance:        460m
+  Online Duration:     0h 0m 0s
+  FEC:                 none
+  FEC actual mode:     none
+  1PPS+ToD:            disable
+  Auto replace:        disable
+  Multicast encryption:disable
+  Multicast encryption current state:N/A
+------------------------------------------
+       Authpass Time          OfflineTime             Cause
+   1   2023-03-27 01:26:17    2023-08-02 07:14:44     DyingGasp
+   2   2023-08-02 07:18:11    2024-02-01 11:28:51     LOS
+```
 ### Задействованные порты
 `show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
 ```cfg
@@ -687,7 +722,7 @@ Model:                     F670LV1.1.01
 ```
 
 ## Поиск и регистрация ONU
-`show gpon onu by sn ZTEGC1B3AAAA` поиск по серийнику 
+`show gpon onu by sn ZTEGC1B3AAAA` поиск по серийному номеру (найти на блоке)
 ```cfg
 SearchResult
 -----------------
