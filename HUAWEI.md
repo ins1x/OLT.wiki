@@ -509,6 +509,39 @@ Count of line initialization attempts: 0 - число указывает кол�
 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настройки WAN на ONT (Маршрутизация)  
 ```cfg
+  Index                      : 1
+  Name                       : 1_TR069_R_VID_40
+  Service type               : Tr069
+  Connection type            : IP routed
+  IPv4 Connection status     : Connected
+  IPv4 access type           : DHCP
+  IPv4 address               : 10.150.231.201
+  Subnet mask                : 255.255.224.0
+  Default gateway            : 10.150.224.1
+  Manage VLAN                : 40
+  Manage priority            : 0
+  Multicast VLAN             : -
+  NAT switch                 : Disable
+  Option60                   : No
+  Switch                     : Enable
+  MAC address                : A008-6FF0-A399
+  Priority policy            : Specified
+  L2 encap-type              : IPoE
+  IPv4 switch                : Enable
+  IPv6 switch                : Disable
+  Prefix                     : -
+  Prefix access mode         : Invalid
+  Prefix preferred time      : -
+  Prefix valid time          : -
+  IPv6 Connection status     : Invalid
+  IPv6 address               : -
+  IPv6 address status        : Invalid
+  IPv6 address access mode   : Invalid
+  IPv6 address preferred time: -
+  IPv6 address valid time    : -
+  DS-Lite Mode               : Invalid
+  DS-Lite peer address       : -
+ ---------------------------------------------------------------------
   Index                      : 2
   Name                       :
   Service type               : Voip
@@ -540,6 +573,105 @@ Count of line initialization attempts: 0 - число указывает кол�
   DS-Lite Mode               : Invalid
   DS-Lite peer address       : -
   ----------------------------------------------------------------
+  Index                      : 3
+  Name                       : 3_IPTV_B_VID_20
+  Service type               : IPTV
+  Connection type            : IP bridged
+  IPv4 Connection status     : Connected
+  IPv4 access type           : Invalid
+  IPv4 address               : -
+  Subnet mask                : -
+  Default gateway            : -
+  Manage VLAN                : 20
+  Manage priority            : 4
+  Multicast VLAN             : 20
+  NAT switch                 : Disable
+  Option60                   : No
+  Switch                     : Enable
+  MAC address                : --------------
+  Priority policy            : Specified
+  L2 encap-type              : IPoE
+  IPv4 switch                : Enable
+  IPv6 switch                : Disable
+  Prefix                     : -
+  Prefix access mode         : Invalid
+  Prefix preferred time      : -
+  Prefix valid time          : -
+  IPv6 Connection status     : Invalid
+  IPv6 address               : -
+  IPv6 address status        : Invalid
+  IPv6 address access mode   : Invalid
+  IPv6 address preferred time: -
+  IPv6 address valid time    : -
+  DS-Lite Mode               : Invalid
+  DS-Lite peer address       : -
+  ---------------------------------------------------------------------
+  Index                      : 4
+  Name                       : 4_INTERNET_R_VID_10
+  Service type               : Internet
+  Connection type            : IP routed
+  IPv4 Connection status     : Connected
+  IPv4 access type           : PPPoE
+  IPv4 address               : 100.126.195.149
+  Subnet mask                : 255.255.255.255
+  Default gateway            : 100.126.128.1
+  Manage VLAN                : 10
+  Manage priority            : 2
+  Multicast VLAN             : -
+  NAT switch                 : Enable
+  Option60                   : No
+  Switch                     : Enable
+  MAC address                : A008-6FF0-A39C
+  Priority policy            : Specified
+  L2 encap-type              : PPPoE
+  IPv4 switch                : Enable
+  IPv6 switch                : Enable
+  Prefix                     : -
+  Prefix access mode         : PrefixDelegation
+  Prefix preferred time      : -
+  Prefix valid time          : -
+  IPv6 Connection status     : Disconnected
+  IPv6 address               : -
+  IPv6 address status        : Invalid
+  IPv6 address access mode   : None
+  IPv6 address preferred time: -
+  IPv6 address valid time    : -
+  DS-Lite Mode               : Off
+  DS-Lite peer address       : -
+  ---------------------------------------------------------------------
+  Index                      : 5
+  Name                       : 5_INTERNET_B_VID_30
+  Service type               : Internet
+  Connection type            : IP bridged
+  IPv4 Connection status     : Connected
+  IPv4 access type           : Invalid
+  IPv4 address               : -
+  Subnet mask                : -
+  Default gateway            : -
+  Manage VLAN                : 30
+  Manage priority            : 1
+  Multicast VLAN             : -
+  NAT switch                 : Disable
+  Option60                   : No
+  Switch                     : Enable
+  MAC address                : --------------
+  Priority policy            : Specified
+  L2 encap-type              : IPoE
+  IPv4 switch                : Enable
+  IPv6 switch                : Disable
+  Prefix                     : -
+  Prefix access mode         : Invalid
+  Prefix preferred time      : -
+  Prefix valid time          : -
+  IPv6 Connection status     : Invalid
+  IPv6 address               : -
+  IPv6 address status        : Invalid
+  IPv6 address access mode   : Invalid
+  IPv6 address preferred time: -
+  IPv6 address valid time    : -
+  DS-Lite Mode               : Invalid
+  DS-Lite peer address       : -
+  ---------------------------------------------------------------------
 ```
 
 ### Статус Ethernet портов
