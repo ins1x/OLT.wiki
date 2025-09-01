@@ -6,6 +6,7 @@
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
 - [zte-c320 config examples](https://github.com/randifilan/zte-c320)
+- [EchoLife ONT Configuration Guide](https://files.wifihw.cz/attachstore/StoItem/_4/4858/EchoLife%20ONT%20Configuration%20Guide.pdf)  
 ### Fundamentals
 - [GPON Fundamentals](https://sites.google.com/site/amitsciscozone/gpon/gpon-fundamentals)
 - [NAG wiki GPON & GEPON](https://nag.wiki/pages/viewpage.action?pageId=38771931)
