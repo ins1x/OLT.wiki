@@ -383,6 +383,47 @@ interface gpon-onu_1/8/6:16
 end
 ```
 
+**Пример конфигурации с Видеоконтроль, IMS, Inet(PPPoE)**  
+```cfg
+pon-onu-mng gpon-onu_1/7/2:12
+  voip protocol sip
+  flow 3 switch switch_0/1
+  flow 6 switch switch_0/1
+  flow 10 switch switch_0/1
+  flow mode 1 tag-filter vid-filter untag-filter discard
+  flow mode 3 tag-filter vid-filter untag-filter discard
+  flow mode 6 tag-filter vid-filter untag-filter discard
+  flow mode 10 tag-filter vid-filter untag-filter discard
+  flow 1 priority 0 vid 1908
+  flow 3 priority 5 vid 1221
+  flow 6 priority 0 vid 132
+  flow 10 priority 4 vid 3336
+  gemport 1 flow 1
+  gemport 3 flow 3
+  gemport 6 flow 6
+  gemport 10 flow 10
+  switchport-bind switch_0/1 iphost 1
+  switchport-bind switch_0/1 iphost 2
+  switchport-bind switch_0/1 iphost 3
+  ip-host 2 dhcp-enable true ping-response true traceroute-response true
+  ip-host 3 dhcp-enable true ping-response true traceroute-response true
+  pppoe 1 nat enable user 175000000000001@beltel.by password 12345678
+  vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 2 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter iphost 1 priority 0 vid 1908
+  vlan-filter iphost 2 priority 5 vid 1221
+  vlan-filter iphost 3 priority 0 vid 132
+  sip-agent 2 proxy-server ims.beltel.by::ims.beltel.by outbound-proxy 10.24.0.9::10.24.0.41 primary-dns 0.0.0.0 tcpudp-port 5060 host 2
+  sip-user pots_0/1 sip-agent 2 user-aor +375172010000 username +375172010000@ims.beltel.by password 1234567
+  vlan port eth_0/1 mode tag vlan 1908
+  vlan port eth_0/2 mode tag vlan 3336 priority 4
+  dhcp-ip ethuni eth_0/2 from-internet
+  veip 1 port udp 1000 host 3
+  security-mng 2 state enable ingress-type lan protocol telnet
+!
+```
+
 ### Настройка в router 
 ```cfg
 #conf t
