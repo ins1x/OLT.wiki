@@ -441,6 +441,9 @@ Count of line initialization attempts: 0 - число указывает кол�
   TR069 management    :Disable
   TR069 IP index      :0
 ```
+
+> Log Last Uptime - последний запуск ONT (uptime)
+
 При нормальной работе должны быть выставлены:  
 ``` 
  Control flag : active // ONU активна на OLT  
