@@ -861,7 +861,6 @@ exit
 ### Cброс ONT на заводские
 ```cfg
 #config t  
-(config)# pon-onu  
 (config)# pon-onu-mng gpon-onu_1/1/8:5  
 (gpon-onu-mng)# restore factory
 ```
@@ -869,7 +868,6 @@ exit
 ### Перезагрузка ONT
 ```cfg
 #config t  
-(config)# pon-onu  
 (config)# pon-onu-mng gpon-onu_1/1/8:5  
 (gpon-onu-mng)# reboot
 ```
@@ -888,7 +886,6 @@ pon-onu-mng gpon_1/1/8:5
 ```cfg
 config t
 pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)#
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
 ```
 
@@ -896,6 +893,5 @@ pon-onu-mng gpon_1/1/8:5
 ```cfg
 config t
 pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)#
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
 ```
