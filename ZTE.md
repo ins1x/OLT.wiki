@@ -762,6 +762,26 @@ Equipment ID:              F670LV1.1.01
 Model:                     F670LV1.1.01
 ```
 
+`show cpe update-status gpon-olt_1/3/7 31` - проверить статус обновления прошивки   
+> onu обновляется автоматически при подключении примерно в течении 5-минут  
+
+`show cpe task` - смотрим есть ли автоматическая прошивка.  
+```cfg
+Taskname   : ZTEG-F620_type
+Status     : Working                              - РАБОТАЕТ
+ImageSize  : 5582160
+Action     : Update-and-reboot
+UpdateMode : Both
+ImgLocation: Local
+ObjType    : Ne
+
+Taskname   : F660_type
+Status     : Aborted                             - ОТКЛЮЧЕНА
+ImageSize  : 9050384
+Action     : Update-and-reboot
+UpdateMode : Bot
+```
+
 ## Поиск и регистрация ONU
 `show gpon onu by sn ZTEGC1B3AAAA` поиск по серийному номеру (найти на блоке)
 ```cfg
