@@ -42,8 +42,7 @@
 - LOSi/LOBi (потеря сигнала ONUi) - OLT не получить оптический сигнал от ONT  
 - LOS (потеря сигнала) - Оптоволокно сломано, имеет плохой контакт или OLT не может получить сигнал с модема  
 - [SFi](https://info.support.huawei.com/hedex/api/pages/EDOC1100331202/FEM1012J/08/resources/en-us_alarmref_0000001147697400.html) - Проблема с ONT, или каналом передачи
-- [LCDGi](https://info.support.huawei.com/hedex/api/pages/EDOC1100413634/FEN1022J/02/resources/en-us_alarmref_0000001147537590.html) -  
-Неверное разграничение заголовка GEM-кадра.  
+- [LCDGi](https://info.support.huawei.com/hedex/api/pages/EDOC1100413634/FEN1022J/02/resources/en-us_alarmref_0000001147537590.html) - Неверное разграничение заголовка GEM-кадра.  
 
 `display ont info 0 16 3 all`  - проверка ЛОС по сплиттеру (Вариант 2)  
 ```cfg
