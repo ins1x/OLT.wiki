@@ -1133,6 +1133,44 @@ display arp 10.165.107.163
   ------------------------------------------------------------------------------
 ```
 
+Подробная статистика по статусу POTS для всего сплиттера  
+`display ont pots state 0/14/2`
+```cfg
+  ------------------------------------------------------------------------------
+  Port  ONT  Pots  Physical  Hook     Admin       Service
+  ID    ID   ID    State     State    State       State
+  ------------------------------------------------------------------------------
+  2     0    1     Normal    OnHook   Unlock      Registered
+  2     0    2     Normal    OnHook   Unlock      Registered
+  2     1    1     Normal    OnHook   Unlock      Registered
+  2     1    2     Normal    OnHook   Unlock      Initial
+  2     2    1     Normal    OnHook   Unlock      Initial
+  2     2    2     Normal    OnHook   Unlock      Initial
+  2     3    1     Normal    OnHook   Unlock      Initial
+  2     3    2     Normal    OnHook   Unlock      Initial
+  2     4    1     Normal    OnHook   Unlock      Initial
+  2     4    2     Normal    OnHook   Unlock      Initial
+  2     5    1     Normal    OnHook   Unlock      Registered
+  2     5    2     Normal    OnHook   Unlock      Registered
+  2     6    1     Normal    OnHook   Unlock      RegFail-Timeout
+  2     6    2     Normal    OnHook   Unlock      RegFail-Timeout
+  ------------------------------------------------------------------------------
+  Physical State: Normal          (14),   Fail           (0),    Invalid (0)
+  Hook State    : OnHook          (14),   OffHook        (0),    Invalid (0)
+  Admin State   : Unlock          (14),   Lock           (0),
+                  Shutdown        (0),    Invalid        (0)
+  Service State : Registered      (5),    InSession      (0),
+                  RegFail-ICMP    (0),    InvFail-ICMP   (0),
+                  RegFail-TCP     (0),    InvFail-TCP    (0),
+                  RegFail-Auth    (0),    InvFail-Auth   (0),
+                  RegFail-Timeout (2),    InvFail-Timeout(0),
+                  RegFail-Server  (0),    InvFail-Server (0),
+                  DisabledBySwitch(0),    Initial        (7),
+                  PortNotconfigure(0),    ConfigDone     (0),
+                  Invalid         (0)
+  ------------------------------------------------------------------------------
+```
+
 ## VLAN  
 
 Кадры данных Ethernet могут быть тегированными или нетегированными в зависимости от типа интерфейса и VLAN по умолчанию. Ниже описано, как интерфейсы доступа, магистральные и гибридные интерфейсы обрабатывают кадры данных.
