@@ -457,11 +457,41 @@ pon-onu-mng gpon-onu_1/7/2:12
   service Ohrana gemport 6 vlan 60
 ```
 
-**Настроить 4-й порт на интернет**  
+### Настроить 4-й порт
+**4-й порт на Internet (vlan может отличаться в зависимости от OLT)**   
 ```cfg
 #conf t
 (config)#pon-onu-mng gpon-onu_1/7/4:18
 (gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 10
+end
+```
+
+**4-й порт на IPTV + multicast**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 
+(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+end
+```
+
+**4-й порт на IPTV + multicast(Вариант 2)**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 либо (gpon-onu-mng)#vlan port eth_0/4 vlan 1000
+(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+end
+```
+
+> Не забыть добавить Multicast если его нету
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#multicast vlan add vlanlist 1000 – если мультикаста нет вообще
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
 end
 ```
 
@@ -470,6 +500,22 @@ end
 #conf t
 (config)#pon-onu-mng gpon-onu_1/7/4:18
 no vlan port eth_0/4 mode
+end
+```
+
+**Снять DHCP с 4-го порта**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+dhcp-ip ethuni eth_0/4 from-internet
+end
+```
+
+**Вернуть DHCP на 4-й порт**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+dhcp-ip ethuni eth_0/4 from-onu
 end
 ```
 
