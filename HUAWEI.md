@@ -1170,6 +1170,10 @@ display arp 10.165.107.163
   ------------------------------------------------------------------------------
 ```
 
+Не подымается телефония на ADSL:  
+`service-port vlan 1277 adsl 0/9/26 vpi 2 vci 35 rx-cttr 100 tx-cttr 100` - прописать VLAN  
+`(config)#dhcp option82 service-port 0/14/38 vpi 2 vci 35 enable` - прописать опцию 82  
+
 ## VLAN  
 
 Кадры данных Ethernet могут быть тегированными или нетегированными в зависимости от типа интерфейса и VLAN по умолчанию. Ниже описано, как интерфейсы доступа, магистральные и гибридные интерфейсы обрабатывают кадры данных.
@@ -1332,6 +1336,9 @@ display arp 10.165.107.163
 **Настройка VLAN на всей плате**  
 `(config)#multi-service-port vlan 0000  board 0 (номер платы) vpi 0 vci 0 rx-ct tr 0 tx-cttr 0`  
 
+**Прописать VLAN на плате мультисервисом ADSL**  
+`multi-service-port vlan 125 adsl 0/11 0-63 vpi 5 vci 38 rx-cttr 6 tx-cttr 6`
+
 ## Профили
 
 Для реализации различных моделей предоставления услуг вводится понятие сервисной модели. Сервисная модель предоставления услуг определяет общие принципы построения каналов передачи через GEM-порт внутри OLT. Используются следующие типы профилей:
@@ -1419,6 +1426,17 @@ display arp 10.165.107.163
 ```cfg
 (config)#interface adsl 0/0
 (config-if-adsl-0/4)#undo extline-config 0
+```
+
+Пример конфигурации профиля:  
+```cfg
+#display board 0/28 - смотрим номер профиля абонента, например 686
+#display adsl line-profile 686  - смотрим, какой профиль у абона, например Unlim4096+VOIP_i
+#display current-configuration | begin line-profile - все профили на дсламе, надо найти нужный тебе
+#config
+(config)#interface adsl 0/28
+(config-if-adsl-0/28)#deactivate 17 - номер порта
+(config-if-adsl-0/28)#activate 17 profile-index 319 прописать индекс нужного профиля
 ```
 
 ## Multicast  
