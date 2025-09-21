@@ -360,31 +360,30 @@ Count of line initialization attempts: 0 - число указывает кол�
 ```
 
 ```cfg
-  ----------------------------------------------------------
-  Channel mode                              : Interleaved
-  Power management mode                     : L0
-  Downstream channel bit swap               : Enable
-  Upstream channel bit swap                 : Enable
-  Trellis mode                              : Enable
-  Standard in port training                 : G992.5-Annex A
-  Downstream channel rate(Kbps)             : 6103
-  Downstream max. attainable rate(Kbps)     : 9300
-  Downstream channel SNR margin(dB)         : 10.8
-  Downstream interleaved channel delay(ms)  : 3
-  Downstream channel attenuation(dB)        : 44.1
-  Downstream total output power(dBm)        : 19.9
-  Upstream channel rate(Kbps)               : 257
-  Upstream max. attainable rate(Kbps)       : 1191
-  Upstream channel SNR margin(dB)           : 35.4
-  Upstream interleaved channel delay(ms)    : 6
-  Upstream channel attenuation(dB)          : 25.3
-  Upstream total output power(dBm)          : 11.4
-  ----------------------------------------------------------
-  G992.1 : G.dmt
-  G992.2 : G.lite
-  G992.3 : G.dmt.bis
-  G992.5 : G.dmt.bisplus
+ ----------------------------------------------------------
+ Channel mode                              : Interleaved
+ Downstream channel bit swap               : Enable
+ Upstream channel bit swap                 : Enable
+ Trellis mode                              : Enable
+ Standard in port training                 : G992.3-Annex L
+ Downstream channel rate(Kbps)             : 380              - скорость порта down
+ Downstream max. attainable rate(Kbps)     : 543              - max скорость down   
+ Downstream channel SNR margin(dB)         : 6.5              - сигнал/шум down
+ Downstream interleaved channel delay(ms)  : 6
+ Downstream channel attenuation(dB)        : 39.7             - затухание down
+ Downstream total output power(dBm)        : 16.8             - сигнал down
+ Upstream channel rate(Kbps)               : 418              - скорость порта up
+ Upstream max. attainable rate(Kbps)       : 469              - max скорость up
+ Upstream channel SNR margin(dB)           : 8.5              - сигнал/шум up
+ Upstream interleaved channel delay(ms)    : 6
+ Upstream channel attenuation(dB)          : 37.2             - затухание up
+ Upstream total output power(dBm)          : 10.7             - сигнал up
+ ----------------------------------------------------------
 ```
+> модуляция должна стоять G992.5 : G.dmt.bisplus
+
+Проверить плата annex-B или annex-А:  
+`display current-configuration section dev` - ADE - анекс-А, ADB - анекс-Б  
 
 **Отключить PON порт**  
 **(config-if-gpon-0/15)#**`shutdown`  
@@ -1298,6 +1297,9 @@ display arp 10.165.107.163
   1000   smart     common                 1             242
 ```
 
+Вариант 2  
+`display current-configuration section vlan` - просмотр списка созданных vlan на dslam (ADSL/VDSL)  
+
 **Добавление VLAN на ADSL**  
 **(config)**`service-port vlan 0000 adsl 0/0/0 vpi 0 vci 0 rx-cttr 0 tx-cttr 0`  
 Удаление VLAN на ADSL  
@@ -1468,6 +1470,8 @@ display arp 10.165.107.163
   Source address             : -
   -----------------------------------------------------------------------
 ```
+для ADSL просмотр активных мультикастов:  
+`#display igmp user port 0/9/15`  
 
 `display igmp user online all` - все активные мультикасты онлайн (сколько абонентов iptv на онлайн на данный момент)
 ```cfg
