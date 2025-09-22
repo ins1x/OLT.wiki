@@ -263,7 +263,7 @@ pon-onu-mng gpon-onu_1/8/6:17
   switchport-bind switch_0/1 iphost 1
   switchport-bind switch_0/1 iphost 3
   ip-host 3 dhcp-enable true ping-response true traceroute-response true
-  pppoe 1 nat enable user 1705010001113@beltel.by password 112233306
+  pppoe 1 nat enable user 1705010000003@beltel.by password 112233
   vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
   vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
   vlan-filter iphost 1 priority 0 vid 3318
