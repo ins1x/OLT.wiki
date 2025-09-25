@@ -875,6 +875,14 @@ return
 
 ### Атрибуты ethernet порта
 **(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
+```cfg
+  ----------------------------------------------------------------------------
+  ONT ONT     ONT       Auto-neg Speed  Duplex Port   Flow    Native Priority
+      port    port-type          (Mbps)        switch control VLAN
+  ----------------------------------------------------------------------------
+  17  3       ETH       enable   auto   auto   on     off     1      0
+  ----------------------------------------------------------------------------
+```
 
 ### Отключение ethernet порта
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
