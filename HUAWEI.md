@@ -1063,8 +1063,20 @@ quit
 
 > Может потребоваться предварительно удалить сервис-порты  
 
-`(config)#undo service-port 15478` и так каждую услугу их списка (Перед удалением список сохранить! `display service-port port 0/17/1 ont 2`  
+`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить! `display service-port port 0/17/1 ont 2`  
 
+Если выдает ошибку, и сервис не отключается   
+```cfg
+Failure: The service virtual port can not be deleted, because it is used by
+```
+```
+btv
+igmp user delete service-port 578
+quit
+undo service-port 578
+```
+
+```
 **Разрегистрация ONT**
 ```cfg
 (config)#interface gpon 0/1
@@ -1347,6 +1359,7 @@ display arp 10.165.107.163
 **Прописать VLAN на плате мультисервисом ADSL**  
 `multi-service-port vlan 125 adsl 0/11 0-63 vpi 5 vci 38 rx-cttr 6 tx-cttr 6`
 
+
 ## Профили
 
 Для реализации различных моделей предоставления услуг вводится понятие сервисной модели. Сервисная модель предоставления услуг определяет общие принципы построения каналов передачи через GEM-порт внутри OLT. Используются следующие типы профилей:
@@ -1572,8 +1585,9 @@ The 'auto' means VPI/VCI autosense.
 `display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
 
 ### Добавить Multicast  
+**Удалить мультикаст**
 Предварительно перейти в настройку командой `#btv`     
-`(config-btv)#igmp user delete service-port 642` - удалить мультикаст
+`(config-btv)#igmp user delete service-port 642`
 
 **Добавить мультикаст на PON**  
 ```cfg
