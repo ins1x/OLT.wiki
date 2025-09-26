@@ -1076,7 +1076,6 @@ quit
 undo service-port 578
 ```
 
-```
 **Разрегистрация ONT**
 ```cfg
 (config)#interface gpon 0/1
