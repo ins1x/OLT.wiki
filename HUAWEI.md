@@ -873,6 +873,26 @@ return
 - [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
 - [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
+
+#### Отключить сервис
+`display service-port port 0/1/2 ont 3` - список сервисов
+
+> Может потребоваться предварительно удалить сервис-порты  
+
+`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
+
+Если выдает ошибку, и сервис не отключается   
+```cfg
+Failure: The service virtual port can not be deleted, because it is used by
+```
+На примере индекса 578 удалить сервис порт:  
+```
+btv
+igmp user delete service-port 578
+quit
+undo service-port 578
+```
+
 ### Атрибуты ethernet порта
 **(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
 ```cfg
@@ -951,6 +971,7 @@ DHCP option82 is enabled
 - Физическая перезагрузка ONU, если первый пункт не сработал.
 - Удаление ONU с OLT и принудительная перерегистрация ONU.
 
+#### Поиск ONT по SN либо MAC
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
 ```cfg
 -----------------------------------------------------------------------------
@@ -1061,22 +1082,7 @@ quit
 (config-if-gpon-0/0)#ont add 2 3 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 ```
 
-> Может потребоваться предварительно удалить сервис-порты  
-
-`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить! `display service-port port 0/17/1 ont 2`  
-
-Если выдает ошибку, и сервис не отключается   
-```cfg
-Failure: The service virtual port can not be deleted, because it is used by
-```
-```
-btv
-igmp user delete service-port 578
-quit
-undo service-port 578
-```
-
-**Разрегистрация ONT**
+**Разрегистрация ONT**  
 ```cfg
 (config)#interface gpon 0/1
 (config-if-gpon-0/12)#ont delete 3 4
@@ -1094,7 +1100,7 @@ ont modify <port> <ont-id> sn "new-sn"
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
 **(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
 
-## Прошивка
+### Прошивка
 
 **(config)#**`display ont version 11 1` - проверить прошивку
 ```cfg
@@ -1227,6 +1233,7 @@ display arp 10.165.107.163
    11383  130 common   gpon 0/1 /7  26   4     vlan  40         204  204  up
   -----------------------------------------------------------------------------
 ``` 
+
 `display service-port 11348` - статистика по конкретному индексу.
 ```cfg
  -------------------------------------------------------------
@@ -1584,9 +1591,6 @@ The 'auto' means VPI/VCI autosense.
 `display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
 
 ### Добавить Multicast  
-**Удалить мультикаст**
-Предварительно перейти в настройку командой `#btv`     
-`(config-btv)#igmp user delete service-port 642`
 
 **Добавить мультикаст на PON**  
 ```cfg
@@ -1599,6 +1603,10 @@ The 'auto' means VPI/VCI autosense.
 (config)#btv
 (config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
 ```
+
+#### Удалить Multicast
+Предварительно перейти в настройку командой `#btv`     
+`(config-btv)#igmp user delete service-port 642`  
 
 ## WLAN
 > Статус wlan практически никогда не отображается  
