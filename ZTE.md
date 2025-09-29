@@ -549,6 +549,11 @@ pon-onu-mng gpon-onu_1/1/8:5
 ### Option 82
 `show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли [option 82](https://nag.wiki/pages/viewpage.action?pageId=25107767) на ONU
 
+### TR-69
+Если мак ТР на OLT есть, а в управлении не опрашивается, проверить есть ли строчка ниже в конфиге.   
+Если ее нет попробовать прописать, и должен ONU опрашиваться после этого.  
+`veip 1 port udp 1000 host 3`  
+
 ## Multicast
 
 **Проверить мультикаст**  
