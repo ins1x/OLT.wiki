@@ -971,7 +971,7 @@ DHCP option82 is enabled
 - Физическая перезагрузка ONU, если первый пункт не сработал.
 - Удаление ONU с OLT и принудительная перерегистрация ONU.
 
-#### Поиск ONT по SN либо MAC
+### Поиск ONT по SN либо MAC
 `display ont info by-sn 48575А4AAAAAAAAA` - поиск по SN
 ```cfg
 -----------------------------------------------------------------------------
@@ -1604,7 +1604,7 @@ The 'auto' means VPI/VCI autosense.
 (config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
 ```
 
-#### Удалить Multicast
+### Удалить Multicast
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642`  
 
