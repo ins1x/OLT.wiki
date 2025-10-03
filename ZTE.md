@@ -547,6 +547,8 @@ pon-onu-mng gpon-onu_1/1/8:5
 `(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
 ### Option 82
+Ошибка Операция не выполнена: не найдена option82 в TR-069! - сделать ресет модема  
+
 `show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли [option 82](https://nag.wiki/pages/viewpage.action?pageId=25107767) на ONU
 
 ### TR-69
