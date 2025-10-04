@@ -554,7 +554,13 @@ pon-onu-mng gpon-onu_1/1/8:5
 ### TR-69
 Если мак ТР на OLT есть, а в управлении не опрашивается, проверить есть ли строчка ниже в конфиге.   
 Если ее нет попробовать прописать, и должен ONU опрашиваться после этого.  
-`veip 1 port udp 1000 host 3`  
+```
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+veip 1 port udp 1000 host 3
+reboot
+end
+```  
 
 ## Multicast
 
