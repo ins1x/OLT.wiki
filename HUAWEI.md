@@ -922,7 +922,7 @@ Option 82 состоит из двух suboptions:
 - Agent Circuit ID - содержит информацию о том, с какого порта пришел запрос на коммутатор;
 - Agent Remote ID - идентификатор самого коммутатора.
 
-**Проверить option 82**
+**Проверить option 82 на OLT**
 `display dhcp option82 config`
 ```cfg
   DHCP option82 is disabled 
@@ -932,16 +932,7 @@ Option 82 состоит из двух suboptions:
   DHCP option82 transparent user-vlan: -
 ```
 
-**Включить option82**  
-`dhcp option82 enable` 
- 
-После включения проверить:  
-`display dhcp option82 config`  
-```
-DHCP option82 is enabled 
-```
-
-**Включить DHCP на сервисном порту**  
+**Включить DHCP на сервисном порту для ONT**  
 `dhcp option82 service-port 0 enable`  
 `display dhcp option82 service-port all`  
 ```cfg
@@ -954,9 +945,6 @@ DHCP option82 is enabled
        Note: F--Frame, S--Slot, P--Port,
        VPI indicates ONT ID for PON, VCI indicates GEM index for GPON
 ```
-
-**Изменение величины опции 82**  
-`dhcp option82 max-length 900`  
 
 ## Поиск и регистрация
 
