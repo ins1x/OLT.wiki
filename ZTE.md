@@ -557,8 +557,8 @@ pon-onu-mng gpon-onu_1/1/8:5
 ```
 #conf t
 (config)#pon-onu-mng gpon-onu_1/7/4:18
-veip 1 port udp 1000 host 3
-reboot
+(gpon-onu-mng)veip 1 port udp 1000 host 3
+(gpon-onu-mng)reboot
 end
 ```  
 
