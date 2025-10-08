@@ -28,6 +28,16 @@ gpon-onu_1/13/5:2   -24.686(dbm)
  down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
 ```
 
+`show gpon onu baseinfo gpon-olt_1/14/11` - список оборудования по блоку  
+```cfg
+OnuIndex            Type        Mode    AuthInfo                State
+-------------------------------------------------------------------------------
+gpon-onu_1/14/11:1  ZTEG-F620   sn      SN:ZTEGCXXXXXXX         ready
+gpon-onu_1/14/11:2  ZTEG-F660   sn      SN:ZTEGCXXXXXXX         ready
+gpon-onu_1/14/11:3  MA670       sn      SN:DPDP4XXXXXXX         ready
+gpon-onu_1/14/11:4  MA670V3-U   sn      SN:DPDPCXXXXXXX         ready
+```
+
 `show card` - Состояние плат
 ```cfg
 Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
@@ -200,6 +210,25 @@ hostid:             1
 `show gpon remote-onu ip-host gpon-onu_1/17/4:1` - IP, DNS, Gateway (Маршрутизация)  
 ```cfg
 Host ID:            1
+Host name:          omci_ipv4_pppoe_1
+Identify:
+IP addres:          0.0.0.0
+Mask:               0.0.0.0
+Gateway:            0.0.0.0
+Primary DNS:        0.0.0.0
+Second DNS:         0.0.0.0
+DHCP enable:        disable
+Ping response:      disable
+Traceroute response:disable
+MAC address:        28ff.3e53.8c0a
+Current IP address: 100.123.16.XX
+Current mask:       255.255.255.255
+Current gateway:    100.123.0.XX
+Current primary DNS:194.158.196.245
+Current second DNS: 86.57.255.149
+Domain name:
+
+Host ID:            2
 HostName:
 Identify:
 IP:                 0.0.0.0
@@ -218,6 +247,8 @@ CurPriDNS:          10.AAA.0.14
 CurSecDNS:          10.AAA.0.13
 DomainName:
 ```
+
+> Для MA670 не будет отображать корректно данные для интернета, будут стоять 0.0.0.0 при верно настроенном оборудовании!
 
 **Firewall**  
 `show gpon remote-onu firewall gpon-onu_1/9/3:18`  
