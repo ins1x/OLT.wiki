@@ -1643,56 +1643,6 @@ Current associate number : 0 - текущее кол-во подключенны
   AP Number                       : 3
   Interference degree             : 7
   -----------------------------------------------------------------------------
-  Channel Num                     : 3
-  AP ID                           : ONU
-  AP Number                       : 0
-  Interference degree             : 5
-  -----------------------------------------------------------------------------
-  Channel Num                     : 4
-  AP ID                           : ONU
-  AP Number                       : 1
-  Interference degree             : 11
-  -----------------------------------------------------------------------------
-  Channel Num                     : 5
-  AP ID                           : ONU
-  AP Number                       : 0
-  Interference degree             : 11
-  -----------------------------------------------------------------------------
-  Channel Num                     : 6
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 14
-  -----------------------------------------------------------------------------
-  Channel Num                     : 7
-  AP ID                           : ONU
-  AP Number                       : 1
-  Interference degree             : 13
-  -----------------------------------------------------------------------------
-  Channel Num                     : 8
-  AP ID                           : ONU
-  AP Number                       : 1
-  Interference degree             : 17
-  -----------------------------------------------------------------------------
-  Channel Num                     : 9
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 17
-  -----------------------------------------------------------------------------
-  Channel Num                     : 10
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 16
-  -----------------------------------------------------------------------------
-  Channel Num                     : 11
-  AP ID                           : ONU
-  AP Number                       : 1
-  Interference degree             : 17
-  -----------------------------------------------------------------------------
-  Channel Num                     : 12
-  AP ID                           : ONU
-  AP Number                       : 0
-  Interference degree             : 9
-  -----------------------------------------------------------------------------
   Channel Num                     : 13
   AP ID                           : ONU
   AP Number                       : 3
