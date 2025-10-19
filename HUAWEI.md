@@ -6,7 +6,7 @@
 предварительно зайти в интерфейс командой `(config)#interface gpon X/X`  
 
 Увеличение времени сессии:  
-`idle-timeout 10` - изменить тайм-аут сессии в минутах 
+`idle-timeout 10` - изменить тайм-аут сессии в минутах  
 `undo idle-timeout` - вернуть стандартное значение (по-умолчанию 5 минут)
 
 Просмотреть историю использованных за сеанс команд `display history-command`   
@@ -385,12 +385,16 @@ Count of line initialization attempts: 0 - число указывает кол�
 Проверить плата annex-B или annex-А:  
 `display current-configuration section dev` - ADE - анекс-А, ADB - анекс-Б  
 
-**Отключить PON порт**  
+**Отключить интерфейс на OLT**  
 **(config-if-gpon-0/15)#**`shutdown`  
 Отключит все ONT подключенные на этот порт!  
 
-**Включить PON порт**  
+**Включить интерфейс на OLT**  
 **(config-if-gpon-0/15)#**`undo shutdown 3`  
+
+Если нужно включить только порт для ONT то:  
+**(config-interface-gpon-0/0)#**`ont activate 1 2` - Активировать  
+**(config-interface-gpon-0/0)#**`ont deactivate 1 2` - Деактивировать  
 
 ## Информация по ONT
 ### Полная информация по ONT
