@@ -327,6 +327,45 @@ interface gpon-onu_1/8/6:17
 end
 ```
 
+Для MA670V3-U конфиг смотреть через `show run interface gpon-onu_1/15/2:14`  
+``cfg
+interface gpon-onu_1/15/2:14
+
+  ==Configured by profile: MA670V3-U==
+  tcont 1 profile UP-PPPoE-20MB
+  tcont 2 profile UP-IPTV-1MB
+  tcont 3 profile HomeWiFi-UP
+  tcont 4 profile TR069-UP
+  tcont 5 profile VoIP-UP
+  tcont 6 profile Ohrana-UP
+  tcont 7 profile UNIVERSAL
+  gemport 1 name gemport-1 tcont 1
+  gemport 2 name gemport-2 tcont 2
+  gemport 3 name gemport-3 tcont 3
+  gemport 4 name gemport-4 tcont 4
+  gemport 5 name gemport-5 tcont 5
+  gemport 6 name gemport-6 tcont 6
+  gemport 7 name gemport-7 tcont 7
+  gemport 10 name gemport-10 tcont 7
+  ==End==
+
+  service-port 1 vport 1 user-vlan 10 vlan 1785 new-cos 2 egress DOWN-PPPOE-40MB
+  service-port 2 vport 2 user-vlan 20 vlan 1000 new-cos 4 egress DOWN-IPTV-20MB
+  service-port 4 vport 4 user-vlan 40 vlan 121 new-cos 0
+  service-port 5 vport 5 user-vlan 50 vlan 1231 new-cos 5 egress DOWN-VOIP-320KB
+  port-identification operator-profile IPTV sport 2
+  port-identification operator-profile TR069 sport 4
+  dhcpv4-l2-relay-agent enable sport 2
+  dhcpv4-l2-relay-agent trust true replace sport 2
+  dhcpv4-l2-relay-agent enable sport 4
+  dhcpv4-l2-relay-agent trust true replace sport 4
+  dhcpv4-l2-relay-agent enable sport 5
+  dhcpv4-l2-relay-agent trust true replace sport 5
+  igmp fast-leave enable vport 2
+!
+end
+``
+
 Режимы конфигурации портов:  
 - Режим "Transparent"  Прозрачный VLAN (Transparent VLAN) в контексте сетей относится к технологии, при которой устройства в сети могут передавать VLAN-теги (например, 802.1Q) без их обработки или изменения коммутатором.
 - Режим "Trunk" относится к нескольким VLAN и может принимать и отправлять кадры одновременно в нескольких VLAN. Обычно используется для соединения коммутаторов.
