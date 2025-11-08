@@ -1362,8 +1362,17 @@ ont modify <port> <ont-id> sn "new-sn"
 ```
 
 ## VoIP
-Найти модем который поднимает телефонию  
+
+На Huawei телефония вручную с OLT не настраивается в отличие от ZTE.  
+При поиске двойной регистрации обращать внимание на Original IP address, User agent, и Register time = 3600.  
+
+```cfg
+Для Huawei в поле User agent будет отображаться модель и прошивка модема например: User agent = HUAWEI-EchoLife HG8245H-256M/V3
+Однако для TS-4224 и MA670: User agent = eXosip/3.6.0
 ```
+
+Найти модем который поднимает телефонию через ARP  
+```shell
 ping 10.165.104.151
 display arp 10.165.107.163
 ```
