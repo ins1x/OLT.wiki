@@ -1872,6 +1872,12 @@ The 'auto' means VPI/VCI autosense.
 **Добавить мультикаст на PON**  
 ```cfg
 (config)#btv
+(config-btv)#igmp user add service-port 642 no-auth
+```
+
+**Прописать мультикаст на 4 STB**  
+```cfg
+(config)#btv
 (config-btv)#igmp user modify service-port 642 max-program 4
 ```
 
