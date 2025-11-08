@@ -1281,6 +1281,17 @@ display ont failed-configuration 0/1/7 all
 quit
 ```
 
+Проверить профиль с которым зарегистрировали ONT. (Строчка Service profile name)  
+```cfg
+(config)interface gpon 0/1
+(config-if-gpon-0/11)#display ont info 7 7
+```
+Например:  
+```
+Service profile ID   : 1025
+Service profile name : TS-4224
+```
+
 ### Регистрация ONT
 
 При подключении нового абонентского устройства оно будет отображаться в не активированном состоянии. Необходимо добавить ONT и назначить необходимые сервисы:  
