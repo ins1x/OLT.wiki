@@ -1361,7 +1361,7 @@ ont modify <port> <ont-id> sn "new-sn"
  -----------------------------------------------------------------------------
 ```
 
-## VoIP
+## VoIP (POTS)
 
 На Huawei телефония вручную с OLT не настраивается в отличие от ZTE.  
 При поиске двойной регистрации обращать внимание на Original IP address, User agent, и Register time = 3600.  
@@ -1371,13 +1371,13 @@ ont modify <port> <ont-id> sn "new-sn"
 Однако для TS-4224 и MA670: User agent = eXosip/3.6.0
 ```
 
-Найти модем который поднимает телефонию через ARP  
+**Найти модем который поднимает телефонию через ARP**  
 ```shell
 ping 10.165.104.151
 display arp 10.165.107.163
 ```
 
-Проверить состояние POTS(FXS) портов
+**Проверить состояние POTS(FXS) портов**
 **(config-if-gpon-0/9)#**`display ont port state 1 13 pots-port all`
 ```cfg
   ------------------------------------------------------------------------------
@@ -1389,7 +1389,52 @@ display arp 10.165.107.163
   ------------------------------------------------------------------------------
 ```
 
-Подробная статистика по статусу POTS для всего сплиттера  
+**Проверить конфигурацию service-port под POTS:**  
+Найти в таблице сервисов нужный индекс командой (config)#`display service-port port 0/13/9 ont 1`  
+по VLAN ID и вывести по конкретному INDEX `display service-port 13673`  
+```cfg
+  -------------------------------------------------------------
+  Index               : 13673
+  VLAN ID             : 1225
+  VLAN attr           : common
+  Port type           : gpon
+  F/S/P               : 0/13/9
+  ONT ID              : 1
+  GEM port index      : 5
+  Flow type           : vlan
+  Flow para           : 50
+  TX                  : 205
+  Inbound table name  : VoIP-DOWN
+  RX                  : 205
+  Outbound table name : VoIP-DOWN
+  Admin status        : enable
+  State               : up
+  Label               : -
+  Priority            : -
+  PVC bundle          : no
+  Max MAC count       : 1023
+  Tag transform       : translate
+  Description         :
+  Remote description  :
+  Service-port bundle : -
+  Cos                 : -
+  Car-Group           : -
+  Static MAC          :
+  IP address          :
+  Stat. performance   : disable
+  Subscriber ID       : -
+  MAC authen          : no
+  -------------------------------------------------------------
+  Note: F--Frame, S--Slot, P--Port
+        v/e--vlan/encap
+        Dvlan--double vlan
+        pritag--priority-tagged,
+        ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
+        docs--docsis, CM--cable modem
+```
+> Обращать внимание на поле State должно быть в статусе Up, и Tag transform режим translate.  
+
+**Подробная статистика по статусу POTS для всего сплиттера:**  
 `display ont pots state 0/14/2`
 ```cfg
   ------------------------------------------------------------------------------
