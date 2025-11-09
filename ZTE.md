@@ -731,7 +731,7 @@ configure terminal
 (config-if)#traffic-profile DOWN-PPPOE-100MB vport 1 direction egress
 ``` 
 
-## VoIP
+## VoIP (POTS)
 
 ### Статус линии
 `show gpon remote-onu voip-linestatus gpon-onu_1/9/3:18`
@@ -782,7 +782,7 @@ service VOIP gemport 5 iphost 2 vlan 50
 ### Снять телефонию с порта
 ```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#no sip-user pots_0/1ё
+(gpon-onu-mng)#no sip-user pots_0/1
 ``` 
 
 ### Двойная регистрация, проверить по ARP таблице
