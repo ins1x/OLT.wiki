@@ -983,8 +983,24 @@ Count of line initialization attempts: 0 - число указывает кол�
  Total: 5
 ```
 
-### Пинг с модема
-**(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8` 
+### Пинг, трассировка, ARP
+
+**Пинг с OLT**  
+`ping 10.165.107.163`  
+
+> ping [ ip ] [ -a source-ip-address | -c count | -d | { -f | ignore-mtu } | -h ttl-value | -nexthop nexthop-ip-address | -i interface-type interface-number | -m time | -n | -name | -p pattern | -q | -r | { -s packetsize | -range [ min min-size | max max-size | step step-size ] * } | -system-time | -t timeout | -tos tos-value | -v | -vpn-instance vpn-instance-name ] * host [ ip-forwarding ]
+
+**ARP с OLT**  
+`display arp 10.165.107.163` или `display arp all`   
+
+**Трассировка с OLT**  
+`tracert -q 5 10.10.0.10`  
+`tracert ipv6 -q 5 2001:db8:100::3` - для ipv6  
+
+> [tracert](https://support.huawei.com/enterprise/en/doc/EDOC1100117312) [ -a source-ip-address | -f first-TTL | -m max-TTL | -p port | -q nqueries | -w timeout ] * host  
+
+**Пинг с модема**  
+**(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8`  
 
 ## Конфигурация  
 
