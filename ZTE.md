@@ -328,7 +328,7 @@ end
 ```
 
 Для MA670V3-U конфиг смотреть через `show run interface gpon-onu_1/15/2:14`  
-``cfg
+```cfg
 interface gpon-onu_1/15/2:14
 
   ==Configured by profile: MA670V3-U==
@@ -364,7 +364,7 @@ interface gpon-onu_1/15/2:14
   igmp fast-leave enable vport 2
 !
 end
-``
+```
 
 Режимы конфигурации портов:  
 - Режим "Transparent"  Прозрачный VLAN (Transparent VLAN) в контексте сетей относится к технологии, при которой устройства в сети могут передавать VLAN-теги (например, 802.1Q) без их обработки или изменения коммутатором.
