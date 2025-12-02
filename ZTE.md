@@ -987,7 +987,7 @@ exit
 
 ## Сброс и перезагрузка ONT
 
-### Cброс ONT на заводские
+### Cброс ONT на заводские (Ресет)
 ```cfg
 #config t  
 (config)# pon-onu-mng gpon-onu_1/1/8:5  
