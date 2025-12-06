@@ -865,7 +865,10 @@ TotalGemPortNum:     127
 SysUpTime:           25.00 s
 Region code:         N/A
 ```
-
+  
+Прошивка: V01.00.40 - MA670V3  
+Прошивка: V06.00.05 - MA670-U  
+  
 Проверить прошивку Вариант 2:
 `show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
 ```cfg
