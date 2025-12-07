@@ -81,6 +81,16 @@ ONU interface:         gpon-onu_1/6/3:1
    1   2024-12-03 18:04:38    2024-12-03 18:04:48     DyingGasp
    2   2024-12-03 18:06:20    2024-12-03 21:57:06     DyingGasp
 ```
+
+Обращать внимание на  Phase state должно быть working.  
+> Для ZTE причина по которой модем уходит в оффлайн не всегда соответствует. Может быть DyingGasp при LOS. 
+
+Статусы оффлайна:  
+- ONT is reset by ONT command - Ресет с OLT
+- ONT is reset by ONT reset button - Ресет с кнопки модема
+- LOS - горит LOS на модеме
+- DyingGasp - Ушел по питанию
+
 Для многопортовика MDU ZXA10 F820 / F821:  
 ```cfg
 ONU interface:         gpon-onu_1/12/7:2
