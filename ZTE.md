@@ -202,7 +202,33 @@ hostid:             1
 ```
 
 ### Маршрутизация
-`show gpon remote-onu ip-host gpon-onu_1/17/4:1` - IP, DNS, Gateway (Маршрутизация)  
+
+#### Пинг, трассировка, ARP
+**ping с OLT**  
+```cfg
+PING 10.23.11.101 (10.23.11.101): 56 data bytes
+64 bytes from 10.23.11.101: seq=0 ttl=64 time=0.449 ms
+```
+
+**Трассировка с OLT**  
+traceroute 192.168.5.50
+```cfg
+traceroute to 192.168.5.50(192.168.5.50),30 hops max,38 byte packets
+1 192.168.5.50 0.954 ms 0.473 ms 0.189 ms
+```
+
+`show arp` либо 'show arp 10.65.0.1' можно указывать без IP  
+```cfg
+show arp 
+     IP                    Hardware               External Internal
+  Address      Age(min)    Address      Interface  VlanID   VlanID
+--------------------------------------------------------------------------------
+10.65.0.1        0     e8bd.d102.8a60  vlan133      133     N/A
+10.65.0.2        -     4cac.0add.e3eb  vlan133      133     N/A
+```
+
+#### IP, DNS, Gateway (Маршрутизация) 
+`show gpon remote-onu ip-host gpon-onu_1/17/4:1` 
 ```cfg
 Host ID:            1
 Host name:          omci_ipv4_pppoe_1
