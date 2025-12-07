@@ -73,7 +73,7 @@ ONU interface:         gpon-onu_1/6/3:1
   Alarm Profile:       N/A
   Performance Profile: N/A
   ONU Distance:        5555m
-  Online Duration:     232h 19m 43s
+  Online Duration:     232h 19m 43s //Uptime
   FEC:                 none
   1PPS+ToD:            disable
 ------------------------------------------
