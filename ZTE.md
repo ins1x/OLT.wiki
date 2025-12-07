@@ -131,24 +131,8 @@ ONU interface:         gpon-onu_1/12/7:2
 ```cfg
 Interface:     eth_0/1
 Speed status:  full-1000
-Operate status:enable
-Admin status:  unlock
-Arc:           0
-Arc-interval   0
-Expect-type:   0
-Speed config:  auto
-Eth-loop:      disable
-Max-frame:     1632
-Pause-time:    0
-Wiring :       dce
-BridgeOrIP:    either
-PPPOE-filter:  disable
-Power-control: disable
-
-Interface:     eth_0/2
-Speed status:  auto
-Operate status:disable
-Admin status:  unlock
+Operate status:enable  –> должен быть enable
+Admin status:  unlock  –> должно быть unlock
 Arc:           0
 Arc-interval   0
 Expect-type:   0
@@ -161,6 +145,7 @@ BridgeOrIP:    either
 PPPOE-filter:  disable
 Power-control: disable
 ```
+
 ### MAC-адреса 
 `show mac gpon onu gpon-onu_1/6/3:25` 
 ```cfg
@@ -569,6 +554,20 @@ end
 (gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
 (gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
 end
+```
+
+**Заблокировать порт 3**  
+```cfg
+#config t
+(config)#pon-onu-mng gpon-onu_1/4/1:2
+(gpon-onu-mng)#interface eth eth_0/3 state lock
+```
+
+**Разблокировать порт 3**  
+```cfg
+#config t
+(config)#pon-onu-mng gpon-onu_1/4/1:2
+(gpon-onu-mng)#interface eth eth_0/3 state unlock
 ```
 
 > Не забыть добавить Multicast если его нету
