@@ -1,5 +1,4 @@
-# OLT CLI basic admin commands (RU)
-Список команд для обслуживания [ZTEC3XX](https://github.com/ins1x/OLT/wiki/ZTE) и [MA56XX](https://github.com/ins1x/OLT/wiki/HUAWEI).  
+**Some useful resources**
 
 ## Huawei OLT configuration
 - [EchoLife ONT Configuration Guide](https://files.wifihw.cz/attachstore/StoItem/_4/4858/EchoLife%20ONT%20Configuration%20Guide.pdf)  
