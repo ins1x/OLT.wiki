@@ -3,6 +3,7 @@
 ## Huawei OLT configuration
 - [EchoLife ONT Configuration Guide](https://files.wifihw.cz/attachstore/StoItem/_4/4858/EchoLife%20ONT%20Configuration%20Guide.pdf)  
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
+- [HUAWEI Equipment](https://wikidevi.wi-cat.ru/Huawei)
 ## ZTE OLT configuration
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
 - [zte-c320 config examples](https://github.com/randifilan/zte-c320)
