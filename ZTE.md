@@ -27,7 +27,7 @@ gpon-onu_1/13/5:2   -24.686(dbm)
  up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
  down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
 ```
-`show gpon onu distance gpon_onu_1/5/2:9` - расстояние до аб-та  
+`show gpon onu distance gpon_onu_1/5/2:9` - расстояние до клиента 
 
 `show gpon onu baseinfo gpon-olt_1/14/11` - список оборудования по блоку  
 ```cfg
@@ -189,7 +189,7 @@ Total statistic:
 ```
 
 ### PPPoE
-`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  
+`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
 ```cfg
 hostid:             1
   NAT:              enable
@@ -521,7 +521,7 @@ interface gpon-onu_1/15/2:14
 end
 ```
 
-### Настройка в router 
+### Настройка в router
 ```cfg
 #conf t
 (config)#pon-onu-mng gpon-onu_1/6/7:25
@@ -530,6 +530,15 @@ end
 (gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
 (gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
 ```
+
+Снять PPPoE  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#pon-on-mng
+(gpon-onu-mng)#no pppoe 1
+```
+
 ### Настройка в bridge
 ```cfg
 #conf t
@@ -539,7 +548,7 @@ end
 (gpon-onu-mng)#no vlan-filter-mode iphost 1
 (gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
 ```
-
+> vid 2023 - влан рррое
 
 ### Настроить порт на услугу
 
@@ -611,6 +620,7 @@ end
 #conf t
 (config)#pon-onu-mng gpon-onu_1/7/4:18
 no vlan port eth_0/4 mode
+no vlan port eth_0/4 vlan 1000
 end
 ```
 
@@ -820,7 +830,7 @@ pon-onu-mng gpon-onu_1/7/4:20
 service VOIP gemport 5 iphost 2 vlan 50
 ```
 
-### Снять телефонию с порта
+### Снять телефонию с порта 
 ```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1
