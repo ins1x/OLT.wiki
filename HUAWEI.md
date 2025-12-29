@@ -1012,7 +1012,24 @@ Count of line initialization attempts: 0 - число указывает кол�
 
 **Пинг с модема**  
 **(config-if-gpon-0/1)#**`ont remote-ping 0 4 ip-address 10.10.8.8`  
-
+```cfg
+  -----------------------------------------
+  ONT remote-ping information
+  -----------------------------------------
+  F/S/P                : 0/ 4/5
+  ONT-ID               : 16
+  ONT IP Index         : 0
+  IP address of ping   : 192.168.100.200
+  Transmit packets     : 4
+  Receive packets      : 4
+  Lost packets         : 0
+  Lost packets ratio(%): 0
+  Min delay(ms)        : 72
+  Max delay(ms)        : 280
+  Average delay(ms)    : 157
+  Error Code           : -
+  -----------------------------------------
+```
 ## Конфигурация  
 
 При ручном добавлении ONU к OLT необходимо привязать профиль ONU. Профиль ONU определяет тип и количество портов ONU, а также некоторые атрибуты GPON.
