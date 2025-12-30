@@ -1032,6 +1032,14 @@ configure terminal
 exit
 ```
 
+**Короткая регистрация (смена SN)**  
+```
+config t
+(config)#interface gpon-onu_x/y/z:a
+(config-if)#registration-method sn ZTEGBxxxxx
+exit
+```
+
 **Поиск петли**  
 `show pon-loopback-detection`  
 
