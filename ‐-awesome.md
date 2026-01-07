@@ -35,6 +35,9 @@
 - [reg.ru](https://www.reg.ru/whois/check_site)
 - [2ip.ru](https://2ip.ru/site-availability/)
 
+### ipv6
+- [test-ipv6](https://test-ipv6.com/)
+
 ## Wi-fi
 ### Стандарты и технологии
 - [Часто задаваемые вопросы по Mesh Wi-Fi-системе Keenetic](https://help.keenetic.com/hc/ru/articles/360016127780-%D0%A7%D0%B0%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B-%D0%BF%D0%BE-Mesh-Wi-Fi-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5-Keenetic)
