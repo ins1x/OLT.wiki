@@ -35,8 +35,9 @@
 - [reg.ru](https://www.reg.ru/whois/check_site)
 - [2ip.ru](https://2ip.ru/site-availability/)
 
-### ipv6
+### Прочие тесты
 - [test-ipv6](https://test-ipv6.com/)
+- [httpbin.org](https://httpbin.org/)
 
 ## Wi-fi
 ### Стандарты и технологии
