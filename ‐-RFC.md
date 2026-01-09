@@ -1,4 +1,5 @@
-# Must read RFCs
+Must read RFCs  
+
 - [RFC 1925 - 12 Network Truth](https://www.rfc-editor.org/rfc/rfc1925)
 - [RFC 791 - Internet Protocol](https://www.rfc-editor.org/rfc/rfc791.html)
 - [RFC 1191 - PMTUD](https://www.rfc-editor.org/rfc/rfc1191)
@@ -23,7 +24,7 @@
 - [RFC 2865 - RADIUS](https://www.rfc-editor.org/rfc/rfc2865.html)
 - [RFC 2866 - RADIUS Accounting](https://www.rfc-editor.org/rfc/rfc2866.html)
 
-Несколько интересных RFC, не относящиеся к конкретному протоколу:  
+  
 - [RFC 8774 - The Quantum Bug](https://www.rfc-editor.org/rfc/rfc8774.html)
 - [RFC 7938 - Use of BGP for Routing in Large-Scale Data Centers](https://www.rfc-editor.org/rfc/rfc7938.html)
 - [RFC 1122 - Requirements for Internet Hosts -- Communication Layers](https://www.rfc-editor.org/rfc/rfc1122.html)
