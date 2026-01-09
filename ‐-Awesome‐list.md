@@ -19,8 +19,8 @@ Awesome-list для тех.поддержки интернет провайде�
 
 ### Проверка в спам-базах
 - [MX Toolbox](https://mxtoolbox.com/SuperTool.aspx?action=mx%3a93.85.82.1&run=toolpage#)
-- [![2ip.ru](https://2ip.ru/favicon.ico)](https://2ip.ru/spam/) [2ip.ru](https://2ip.ru/spam/)
-- [![portscaner.ru](https://portscaner.ru/favicon.ico)](https://portscaner.ru/ip-blacklist-checker) [portscaner.ru](https://portscaner.ru/ip-blacklist-checker)
+- [2ip.ru](https://2ip.ru/spam/)
+- [portscaner.ru](https://portscaner.ru/ip-blacklist-checker)
 
 ### Онлайн пинг и трассировка
 - [ping.eu](https://ping.eu/)
