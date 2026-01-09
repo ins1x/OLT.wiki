@@ -37,14 +37,20 @@
 ### Проверка заблокированных ресурсов  
 - [БелГИЭ](https://belgie.by/ru/other/info)
 
-### Проверка доступности сайта
+### Проверка доступности сайта (из других регионов и стран)
 - [reg.ru](https://www.reg.ru/whois/check_site)
 - [2ip.ru](https://2ip.ru/site-availability/)
+
+### Информация о IP и домене (whois)
+- [who.is](https://who.is/)
+- [nic.ru](www.nic.ru/whois)
+- [lookup.icann.org](https://lookup.icann.org/en)
 
 ### Проверка браузера
 - [caniuse.com](https://caniuse.com/)
 - [webGL](https://get.webgl.org/)
 - [html5test](https://html5test.com/)
+- [browserleaks.com Check your browser privacy leaks](https://browserleaks.com/)
 
 ### Прочие тесты
 - [test-ipv6 Тест ipv6 в браузере](https://test-ipv6.com/)
