@@ -22,6 +22,12 @@
 - [2ip.ru](https://2ip.ru/spam/)
 - [portscaner.ru](https://portscaner.ru/ip-blacklist-checker)
 
+### Онлайн пинг и трассировка
+- [ping.eu](https://ping.eu/)
+- [traceroute-online.com](https://traceroute-online.com/)
+- [MXtoolbox TraceRoute](https://mxtoolbox.com/TraceRouteLookup.aspx)
+- [tools.bunny.net](https://tools.bunny.net/traceroute)
+
 ### Проверка открытых портов
 - [2ip.io](https://2ip.io/ru/check-port)
 - [reg.ru](https://www.reg.ru/web-tools/port-checker)
@@ -35,9 +41,15 @@
 - [reg.ru](https://www.reg.ru/whois/check_site)
 - [2ip.ru](https://2ip.ru/site-availability/)
 
+### Проверка браузера
+- [caniuse.com](https://caniuse.com/)
+- [webGL](https://get.webgl.org/)
+- [html5test](https://html5test.com/)
+
 ### Прочие тесты
-- [test-ipv6](https://test-ipv6.com/)
-- [httpbin.org](https://httpbin.org/)
+- [test-ipv6 Тест ipv6 в браузере](https://test-ipv6.com/)
+- [httpbin.org Различные тесты для HTTP](https://httpbin.org/)
+- [dnschecker.org Проверка DNS записей](https://dnschecker.org/all-dns-records-of-domain.php)
 
 ## Wi-fi
 ### Стандарты и технологии
