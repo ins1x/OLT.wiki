@@ -1004,6 +1004,18 @@ Count of line initialization attempts: 0 - число указывает кол�
 **ARP с OLT**  
 `display arp 10.165.107.163` или `display arp all`   
 
+**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**  
+`#display arp dynamic | include 0 /0 /0`  
+или   
+`display arp dynamic | include 0000.0000.0000`  
+
+```cfg
+IP Address      MAC Address    VLAN ID F /S /P  ONT Type    VPN-Instance
+10.203.103.169  d880-3971-1111 3956    0 /3 /15 18  Dynamic
+10.203.103.199  d880-39c7-2222 3956    0 /4 /0  24  Dynamic
+10.203.96.1     a08c-f88a-3333 3956    0 /17/0  -   Dynamic
+```
+
 **Трассировка с OLT**  
 `tracert -q 5 10.10.0.10`  
 `tracert ipv6 -q 5 2001:db8:100::3` - для ipv6  
