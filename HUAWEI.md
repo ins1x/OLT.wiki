@@ -1376,6 +1376,14 @@ ont modify <port> <ont-id> sn "new-sn"
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
 **(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
 
+**************** Ограничение скорости на порту ***********************************
+
+### Ограничение скорости на порту  
+```cfg
+(config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed 100 duplex full           - включение
+(config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed auto-neg duplex auto-neg  - отключение
+```
+  
 ### Прошивка
 
 **(config)#**`display ont version 11 1` - проверить прошивку
@@ -1975,6 +1983,13 @@ The 'auto' means VPI/VCI autosense.
 (config)#btv
 (config-btv)#igmp user add port 0/0/0 adsl 1 34 no-auth
 ```
+
+**Обновить мультикаст на PON**  
+```cfg
+(config)multicast-vlan 1000
+(config-mvlan1000)#igmp multicast-vlan member service-port 1179
+```
+> Применять если услуга активна но несколько программ из всех работают при просмотре, либо черный экран
 
 ### Удалить Multicast
 Предварительно перейти в настройку командой `#btv`     
