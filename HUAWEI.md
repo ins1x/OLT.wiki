@@ -1634,10 +1634,19 @@ display arp 10.165.107.163
 Вариант 2  
 `display current-configuration section vlan` - просмотр списка созданных vlan на dslam (ADSL/VDSL)  
 
+### Добавление VLAN
+
+**Добавление VLAN на PON**   
+**(config)#**`service-port 2587 inbound traffic-table index 210 outbound traffic-table index 210`  
+
+**(config)#**`service-port 9518 vlan 3334 gpon 0/5/13 ont 10 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound traffic-table index 201`  
+
 **Добавление VLAN на ADSL**  
 **(config)**`service-port vlan 0000 adsl 0/0/0 vpi 0 vci 0 rx-cttr 0 tx-cttr 0`  
-Удаление VLAN на ADSL  
+
+**Удаление VLAN на ADSL**  
 **(config)#**`undo service-port vlan 0000 adsl 0/0/0`  
+
 Если не удаляется 1000 Vlan:  
 ```cfg
 (config)#btv
