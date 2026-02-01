@@ -1531,6 +1531,8 @@ display arp 10.165.107.163
 - VPI обозначает ONT ID для PON
 - VCI обозначает GEM index для GPON
 
+### Просмотр VLAN
+
 `display service-port port 0/5/13 ont 14` - список VLAN на ONT (Проверка влана на порту)
 ```cfg
   -----------------------------------------------------------------------------
@@ -1621,7 +1623,7 @@ display arp 10.165.107.163
       20  130 common   gpon 0/5 /10 14   4     vlan  40         204  204  up
 ```
 
-`#display vlan all` -  Проверка какие есть VLAN на DSLAM
+`#display vlan all` -  Проверка какие есть VLAN на DSLAM (ADSL/VDSL)
 ```cfg
   ---------------------------------------------------------
   VLAN   Type      Attribute  STND-Port NUM   SERV-Port NUM
