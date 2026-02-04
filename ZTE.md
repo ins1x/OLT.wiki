@@ -403,6 +403,11 @@ end
 ```
 
 ### Настроить 4-й порт
+
+**IPTV**
+- vlan 20 для блока  Splitter_ZTE_C300M
+- vlan 1000 для блока Splitter_ZTE_C300
+
 **4-й порт на Internet (vlan может отличаться в зависимости от OLT)**   
 ```cfg
 #conf t
@@ -422,6 +427,7 @@ end
 ```
 
 **4-й порт на IPTV + multicast(Вариант 2)**  
+
 ```cfg
 #conf t
 (config)#pon-onu-mng gpon-onu_1/7/4:18
