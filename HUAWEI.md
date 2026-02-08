@@ -1298,6 +1298,25 @@ Service profile name : TS-4224
 (config-if-gpon-0/0)#ont add 2 3 sn-auth 4857544AAAAAAA omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
 ```
 
+> цифра 3 означает ID ONT и указывается следующей по очередности после добавленных в конфиге ONT, список занятых ID можно увидеть набрав команду отображающую конфигурации display current-configuration (для каждого gpon порта свои ID ONT).
+
+После добавления ONT необходимо настроить служебный порт, что бы трафик пошел сквозь onu в Интернет.  
+Можно посмотреть по конфигу соседней ONT например `display current-configuration ont 0/5/13 10`  
+и оттуда копируем сервис-порт нужного VLAN, например:   
+
+```
+service-port 9518 vlan 3334 gpon 0/5/13 ont 10 gemport 1 multi-service
+user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+traffic-table index 201) 
+```
+
+копируем полностью строчку для нужного нам **VLAN 3334**, удаляем номер сервис-порта, и изменяем номер **ont 10** на номер **ont 14** текущего абонента
+```cfg
+(config)#service-port vlan 3334 gpon 0/5/13 ont 14 gemport 1 multi-service
+user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound
+traffic-table index 201  
+```
+
 **Разрегистрация ONT**  
 ```cfg
 (config)#interface gpon 0/1
