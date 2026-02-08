@@ -894,7 +894,8 @@ Count of line initialization attempts: 0 - число указывает кол�
 ```
 
 ### Статус Ethernet портов
-**(config-if-gpon-0/9)#**`display ont port state 1 13 eth-port all` - инфа по портам 
+
+**(config-if-gpon-0/9)#**`display ont port state 1 13 eth-port all` - информация по портам, какие задействованы.
 ```cfg
   --------------------------------------------------------------------------
   ONT-ID   ONT      ONT       Speed(Mbps)   Duplex   LinkState  RingStatus
@@ -907,6 +908,13 @@ Count of line initialization attempts: 0 - число указывает кол�
   --------------------------------------------------------------------------
 ``` 
 > display ont port state 1 13 pots-port all - проверить порты FXS
+
+
+**Ограничение скорости на порту**  
+```cfg
+(config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed 100 duplex full           - включение
+(config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed auto-neg duplex auto-neg  - отключение
+```
 
 Пример проблемы с подключением:  
 - 10 full может быть устройство в режиме ожидания (выключено) либо проблема с физикой подключения 
@@ -925,6 +933,8 @@ Count of line initialization attempts: 0 - число указывает кол�
       26         4         GE -             -        down       -
   --------------------------------------------------------------------------
 ```
+
+> Если отображается пустая таблица на 8 портов на обычном 4-х портовом модеме значит нет связи с ONT  
 
 ### Статические маршруты
 Проверить ip *TR-69*   
@@ -1305,8 +1315,6 @@ ont modify <port> <ont-id> sn "new-sn"
 ### Активировать ONU на порту
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
 **(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
-
-**************** Ограничение скорости на порту ***********************************
 
 ### Ограничение скорости на порту  
 ```cfg
