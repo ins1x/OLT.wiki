@@ -1945,7 +1945,13 @@ The 'auto' means VPI/VCI autosense.
    7       S     238.0.2.8        PROGRAM-7         1     1000  disable    7
 ```
 
-`display multicast flow-statistic vlan 642 ip x.x.x.x` - проверить перенаправление трафика по IP  
+Проверить перенаправление трафика для программы multicast в режиме реального времени  
+(IP брать с таблицы выше, для конкретной программы)   
+
+`display multicast flow-statistic vlan 1000 ip 238.0.2.1`  
+```cfg
+  Multicast flow statistic result: 8736(kbps)
+```
 
 ### Добавить Multicast  
 
