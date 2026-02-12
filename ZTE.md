@@ -717,7 +717,7 @@ Region code:               N/A
 Product SN:                N/A
 Chip info:                 0
 ```
-**MA670V3-U**  
+**MA670V3-U (RTL960xu)**  
 ```cfg
 Vendor ID:           HWTC
 Version:             RTL960xu
@@ -739,7 +739,7 @@ TotalGemPortNum:     127
 SysUpTime:           216.00 s
 Region code:         N/A
 ```
-**MA670V3**  
+**MA670V3 (RTL960x)**  
 ```
 Vendor ID:           DPTC
 Version:             RTL960x
@@ -759,6 +759,28 @@ Model:               N/A
 Survival time:       N/A
 TotalGemPortNum:     127
 SysUpTime:           25.00 s
+Region code:         N/A
+```
+**MA670V3-H (RTL960xh)**  
+```
+Vendor ID:           HWTC
+Version:             RTL960xh
+SN:                  DPDPc55609ac
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3-H
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           446.00 s
 Region code:         N/A
 ```
 
