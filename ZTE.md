@@ -693,7 +693,7 @@ show arp
 ```
 
 ## Прошивка
-`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия ONT 
+`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия прошивки ONT и upTime
 ```cfg
 Vendor ID:                 ZTEG 
 Version:                   V1.1.01 
