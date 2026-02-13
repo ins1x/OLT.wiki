@@ -1849,6 +1849,49 @@ ReadMe:
   Source address             : -
   -----------------------------------------------------------------------
 ```
+
+Если STB будет активна и будет работать, внизу будет отображать информацию о транслируемой программе  
+```
+A83130-A013UL67(config)#display igmp user service-port 63
+  User                       : 0/4/8/63
+  State                      : online
+  Authentication             : no-auth
+  Quick leave                : MAC-based
+  IGMP flow ID               : 63
+  Video flow ID              : 63
+  Log switch                 : enable
+  Bind profiles              : -
+  IGMP version               : IGMP v3
+  Current version            : IGMP v2
+  IGMP IPv6 version          : IGMP IPv6 v2
+  Current IGMP IPv6 version  : IGMP IPv6 v2
+  Available programs         : 3
+  Global leave               : disable
+  User max bandwidth         : no-limit
+  Used bandwidth(kbps)       : -
+  Used bandwidth
+  to max bandwidth(%)        : -
+  Total video bandwidth      : -
+  Mcast video bandwidth      : -
+  Reserved unicast
+  bandwidth(kbps)            : 0
+  Information of latest watched video
+  -----------------------------------------------------------------------
+  Time                       : 2026-02-13 01:35:28+03:00
+  VLAN                       : 1000
+  Group address              : 238.0.2.161
+  Source address             : -
+  -----------------------------------------------------------------------
+  Active program list
+  ---------------------------------------------------------------------------
+  Program name     VLAN  IP/MAC           State           Start time
+  ---------------------------------------------------------------------------
+  PROGRAM-18       1000  238.0.2.19       watching        2026-02-13
+                                                          11:17:35+03:00
+  ---------------------------------------------------------------------------
+  Total: 1
+```
+
 для ADSL просмотр активных мультикастов:  
 `#display igmp user port 0/9/15`  
 
