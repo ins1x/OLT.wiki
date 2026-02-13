@@ -1,4 +1,3 @@
-## Онлайн сервисы
 ### Определение производителя по MAC-адресу
 - [Определение производителя по MAC-адресу](https://metroethernet.ru/tools/oui)
 - [MAC Address Lookup](https://maclookup.app/)
