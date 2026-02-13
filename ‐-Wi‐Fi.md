@@ -48,8 +48,31 @@
 **Смена режима беспроводной сети**  
 Режим работы роутера 802.11N. Этот способ подходит для устройств с несколькими встроенными антеннами. В настройках нужно зайти в «Режим беспроводной сети» и выбрать пункт N only.
 
+## Выбор предпочтительного типа сети wifi (n/ac/ax)
 
-### Усиление с помощью дополнительных устройств
+**Расшифровка класса Wi-Fi**
+
+**AX**
+Означает, что точка доступа Wi-Fi интернет-центра поддерживает стандарт IEEE 802.11ax (Wi-Fi 6). Интернет-центр может работать в двух частотных диапазонах 2.4 и 5 ГГц. Данный стандарт обратно совместим с предыдущими стандартами беспроводных сетей. К этой точке доступа вы сможете подключить устройства стандартов IEEE 802.11a/b/g/n/ac/ax.
+
+**AC**
+Означает, что точка доступа Wi-Fi интернет-центра поддерживает стандарт IEEE 802.11ac (Wi-Fi 5). Интернет-центр может работать в двух частотных диапазонах 2.4 и 5 ГГц. Данный стандарт обратно совместим с предыдущими стандартами беспроводных сетей. К этой точке доступа вы сможете подключить устройства стандартов IEEE 802.11a/b/g/n/ac.
+
+**N**
+Означает, что точка доступа Wi-Fi интернет-центра поддерживает стандарт IEEE 802.11n (Wi-Fi 4).
+Интернет-центр может работать в одном частотном диапазоне 2.4 ГГц. Данный стандарт обратно совместим с предыдущими стандартами беспроводных сетей. К этой точке доступа вы сможете подключить устройства стандартов IEEE 802.11b/g/n.
+
+Справка: Что касается цифр в обозначении класса Wi-Fi, они показывают округленные значения, получаемые в результате суммирования максимально возможных канальных скоростей точек доступа в диапазонах 2,4 и 5 ГГц, которые реализованы аппаратно на разных чипах и работают параллельно и независимо друг от друга.  
+[Расшифровка класса Wi-Fi](https://help.keenetic.com/hc/ru/articles/360002452739-%D0%A0%D0%B0%D1%81%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B0-Wi-Fi)
+
+
+- [Доступные каналы в диапазоне 5 ГГц](https://help.keenetic.com/hc/ru/articles/360012060379-%D0%94%D0%BE%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%8B%D0%B5-%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D1%8B-%D0%B2-%D0%B4%D0%B8%D0%B0%D0%BF%D0%B0%D0%B7%D0%BE%D0%BD%D0%B5-5-%D0%93%D0%93%D1%86)
+- [Расшифровка класса Wi-Fi](https://help.keenetic.com/hc/ru/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGwrCAN90dFTADoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCGzVTNJTADoLbG9jYWxlSSIHcnUGOgZFVDoIdXJsSSIBii9oYy9ydS9hcnRpY2xlcy8zNjAwMDI0NTI3MzktJUQwJUEwJUQwJUIwJUQxJTgxJUQxJTg4JUQwJUI4JUQxJTg0JUQxJTgwJUQwJUJFJUQwJUIyJUQwJUJBJUQwJUIwLSVEMCVCQSVEMCVCQiVEMCVCMCVEMSU4MSVEMSU4MSVEMCVCMC1XaS1GaQY7CFQ6CXJhbmtpBw%3D%3D--62d5373b9004d1aacb10423e13d72ffe8b4fae8d)
+
+- [Базовые положения стандарта Wi-Fi 5 (IEEE 802.11ac)](https://help.keenetic.com/hc/ru/related/click?data=BAh7CjobZGVzdGluYXRpb25fYXJ0aWNsZV9pZGkENejADDoYcmVmZXJyZXJfYXJ0aWNsZV9pZGwrCGzVTNJTADoLbG9jYWxlSSIHcnUGOgZFVDoIdXJsSSIByC9oYy9ydS9hcnRpY2xlcy8yMTM5Njg5NDktJUQwJTkxJUQwJUIwJUQwJUI3JUQwJUJFJUQwJUIyJUQxJThCJUQwJUI1LSVEMCVCRiVEMCVCRSVEMCVCQiVEMCVCRSVEMCVCNiVEMCVCNSVEMCVCRCVEMCVCOCVEMSU4Ri0lRDElODElRDElODIlRDAlQjAlRDAlQkQlRDAlQjQlRDAlQjAlRDElODAlRDElODIlRDAlQjAtV2ktRmktNS1JRUVFLTgwMi0xMWFjBjsIVDoJcmFua2kJ--7243d8c92f346bd4f8c7611be1d68b56a1705f57)
+- [Что нужно знать о стандарте Wi-Fi 6 (IEEE 802.11ax)](https://help.keenetic.com/hc/ru/articles/360010536300-%D0%A7%D1%82%D0%BE-%D0%BD%D1%83%D0%B6%D0%BD%D0%BE-%D0%B7%D0%BD%D0%B0%D1%82%D1%8C-%D0%BE-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%B5-Wi-Fi-6-IEEE-802-11ax)
+
+## Усиление с помощью дополнительных устройств
 Установка репитера
 Усилить сигнал можно с помощью установки репитера. Устройство принимает сигнал от маршрутизатора, обрабатывает его, улучшает и передает на принимающий гаджет. В качестве репитера можно использовать другой маршрутизатор. Что касается расстановки электроники, то все зависит от архитектуры здания. Если у вас одноэтажное строение и сигнал теряется в удаленных комнатах, значит устанавливать ретранслятор нужно в том месте, где сигнал угасает, но еще присутствует. Если речь идет о двухэтажном доме, то на первом этаже надо устанавливать репитер, на втором – маршрутизатор.
 
@@ -61,11 +84,10 @@
 
 > [Часто задаваемые вопросы по Mesh Wi-Fi-системе Keenetic](https://help.keenetic.com/hc/ru/articles/360016127780-%D0%A7%D0%B0%D1%81%D1%82%D0%BE-%D0%B7%D0%B0%D0%B4%D0%B0%D0%B2%D0%B0%D0%B5%D0%BC%D1%8B%D0%B5-%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%8B-%D0%BF%D0%BE-Mesh-Wi-Fi-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B5-Keenetic)
 
-### Ссылки
+## Ссылки
 
 - [Коэффициенты затухания сигнала Wi-Fi при прохождении через различные среды](https://help.keenetic.com/hc/ru/articles/213968869-%D0%9A%D0%BE%D1%8D%D1%84%D1%84%D0%B8%D1%86%D0%B8%D0%B5%D0%BD%D1%82%D1%8B-%D0%B7%D0%B0%D1%82%D1%83%D1%85%D0%B0%D0%BD%D0%B8%D1%8F-%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%B0-Wi-Fi-%D0%BF%D1%80%D0%B8-%D0%BF%D1%80%D0%BE%D1%85%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8-%D1%87%D0%B5%D1%80%D0%B5%D0%B7-%D1%80%D0%B0%D0%B7%D0%BB%D0%B8%D1%87%D0%BD%D1%8B%D0%B5-%D1%81%D1%80%D0%B5%D0%B4%D1%8B)
 - [Почему при подключении к роутеру по Wi-Fi наблюдается низкая скорость?](https://help.keenetic.com/hc/ru/articles/360012702420-%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-%D0%BF%D1%80%D0%B8-%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B8-%D0%BA-%D1%80%D0%BE%D1%83%D1%82%D0%B5%D1%80%D1%83-%D0%BF%D0%BE-Wi-Fi-%D0%BD%D0%B0%D0%B1%D0%BB%D1%8E%D0%B4%D0%B0%D0%B5%D1%82%D1%81%D1%8F-%D0%BD%D0%B8%D0%B7%D0%BA%D0%B0%D1%8F-%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C)
 - [Реальная скорость соединения, используемая в технологии Wi-Fi](https://help.keenetic.com/hc/ru/articles/214471625-%D0%A0%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F-%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8C-%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F-%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B5%D0%BC%D0%B0%D1%8F-%D0%B2-%D1%82%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8-Wi-Fi)
 - [Почему не подключается к сети Wi-Fi одно из устройств домашней сети?](https://help.keenetic.com/hc/ru/articles/4402854785170-%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83-%D0%BD%D0%B5-%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D0%B5%D1%82%D1%81%D1%8F-%D0%BA-%D1%81%D0%B5%D1%82%D0%B8-Wi-Fi-%D0%BE%D0%B4%D0%BD%D0%BE-%D0%B8%D0%B7-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2-%D0%B4%D0%BE%D0%BC%D0%B0%D1%88%D0%BD%D0%B5%D0%B9-%D1%81%D0%B5%D1%82%D0%B8)
 - [Способы увеличения скорости соединения, пропускной способности и стабильности беспроводной сети Wi-Fi](https://help.keenetic.com/hc/ru/articles/213968749-%D0%A1%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D1%8B-%D1%83%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D1%8F-%D1%81%D0%BA%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8-%D1%81%D0%BE%D0%B5%D0%B4%D0%B8%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BF%D1%80%D0%BE%D0%BF%D1%83%D1%81%D0%BA%D0%BD%D0%BE%D0%B9-%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%B8-%D1%81%D1%82%D0%B0%D0%B1%D0%B8%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D0%B8-%D0%B1%D0%B5%D1%81%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%BE%D0%B9-%D1%81%D0%B5%D1%82%D0%B8-Wi-Fi)
-- [Что нужно знать о стандарте Wi-Fi 6 (IEEE 802.11ax)](https://help.keenetic.com/hc/ru/articles/360010536300-%D0%A7%D1%82%D0%BE-%D0%BD%D1%83%D0%B6%D0%BD%D0%BE-%D0%B7%D0%BD%D0%B0%D1%82%D1%8C-%D0%BE-%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%B5-Wi-Fi-6-IEEE-802-11ax)
