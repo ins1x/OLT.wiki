@@ -805,6 +805,22 @@ Commited      : Yes
 Activated     : Yes
 Valid         : Yes
 ```
+**MA670V3-U**
+```
+gpon-onu_1/13/11: 16
+RuVendorName : HWTC
+RuType       : MA670V3-U
+Region 1
+Vertag        : V06.00.05
+Commited      : Yes
+Activated     : Yes
+Valid         : Yes
+Region 2
+Vertag        : V06.00.05
+Commited      : No
+Activated     : No
+Valid         : No
+```
 
 `show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых) 
 
