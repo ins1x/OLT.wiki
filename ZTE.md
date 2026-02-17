@@ -188,6 +188,7 @@ Total statistic:
     Bytes:2574412910108        Packets:3352992688
 ```
 
+> 1 Mbps = 1000000 bps
 ### PPPoE
 `show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
 ```cfg
