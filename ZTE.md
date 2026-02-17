@@ -27,7 +27,13 @@ gpon-onu_1/13/5:2   -24.686(dbm)
  up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
  down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
 ```
+
 `show gpon onu distance gpon_onu_1/5/2:9` - расстояние до клиента 
+```cfg
+    Eqd (bit)       Distance(m)
+.......................................
+213062              4211
+```
 
 `show gpon onu baseinfo gpon-olt_1/14/11` - список оборудования по блоку  
 ```cfg
