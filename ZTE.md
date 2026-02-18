@@ -956,7 +956,7 @@ exit
 ```
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**  
-Проверить опцию InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable по TR чтобы стояло 1 (1 - Разрешен)  
+Проверить опцию `InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable` по TR чтобы стояло 1 (1 - Разрешен)  
 
 Пример для AT4:  
 ```cfg
