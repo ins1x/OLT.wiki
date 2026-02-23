@@ -1428,6 +1428,12 @@ display arp 10.165.107.163
   ------------------------------------------------------------------------------
 ```
 
+При звонке Call State меняется на Ringing когда идет дозвон, в разговоре меняется на InCall  
+```cfg
+ 2    Normal   Unlock OnHook  TwoWay     InService   Ringing       G711A
+ 2    Normal   Unlock OffHook TwoWay     InService   InCall        G711U
+```
+
 На двух-диапазонных терминалах статус не отображается и выдает при нормальной работе:  
 
 Для TS-4224:  
