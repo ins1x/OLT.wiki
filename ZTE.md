@@ -430,6 +430,7 @@ end
 (gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 
 (gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
 (gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
 end
 ```
 
@@ -441,6 +442,7 @@ end
 (gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 либо (gpon-onu-mng)#vlan port eth_0/4 vlan 1000
 (gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
 (gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
 end
 ```
 
