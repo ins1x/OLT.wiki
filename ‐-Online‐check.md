@@ -30,6 +30,7 @@
 - [who.is](https://who.is/)
 - [nic.ru](www.nic.ru/whois)
 - [lookup.icann.org](https://lookup.icann.org/en)
+- [peeringdb](https://www.peeringdb.com/)
 
 ### Проверка браузера
 - [caniuse.com](https://caniuse.com/)
