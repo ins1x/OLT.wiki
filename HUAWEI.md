@@ -1543,6 +1543,9 @@ display arp 10.165.107.163
 `service-port vlan 1277 adsl 0/9/26 vpi 2 vci 35 rx-cttr 100 tx-cttr 100` - прописать VLAN  
 `(config)#dhcp option82 service-port 0/14/38 vpi 2 vci 35 enable` - прописать опцию 82  
 
+**Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
+> Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
+
 ## VLAN  
 
 ReadMe:  
