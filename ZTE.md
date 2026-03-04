@@ -701,6 +701,9 @@ show arp
 10.65.0.2        -     4cac.0add.e3eb  vlan133      133     N/A
 ```
 
+**Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
+> Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
+
 ## Прошивка
 `show gpon remote-onu equip gpon-onu_1/2/2:17` - версия прошивки ONT и upTime
 ```cfg
