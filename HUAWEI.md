@@ -1156,19 +1156,20 @@ Option 82 состоит из двух suboptions:
   DHCP option82 transparent user-vlan: -
 ```
 
-**Включить DHCP на сервисном порту для ONT**  
-`dhcp option82 service-port 0 enable`  
-`display dhcp option82 service-port all`  
+**Проверить option-82 на сервисном порту для ONT**  
+`display dhcp option82 service-port 26111`  
 ```cfg
-       -------------------------------------------------------------------------
-       Service-  F /S /P   VPI   VCI   Flow        Flow           Option82 
-       portID                          Type        Para 
-       -------------------------------------------------------------------------
-       0         0 /4 /0   30    1      vlan        491            Enable
-       -------------------------------------------------------------------------
-       Note: F--Frame, S--Slot, P--Port,
-       VPI indicates ONT ID for PON, VCI indicates GEM index for GPON
+  -------------------------------------------------------------------------
+  Service-  F /S /P   VPI   VCI   Flow        Flow           Option82
+  portID                          Type        Para
+  -------------------------------------------------------------------------
+     26111  0 /15/9   8     5     vlan        50             Enable
+  -------------------------------------------------------------------------
 ```
+> Узнать сервисный порт командой `display service-port port 0/15/9 ont 8`
+
+**Включить DHCP на сервисном порту для ONT**  
+`dhcp option82 service-port 26111 enable`  
 
 ## Поиск и регистрация
 
