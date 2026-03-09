@@ -1149,7 +1149,7 @@ Option 82 состоит из двух suboptions:
 **Проверить option 82 на OLT**
 `display dhcp option82 config`
 ```cfg
-  DHCP option82 is disabled 
+  DHCP option82 is enabled
   Maximum length of DHCP packet is 900 bytes
   DHCP Sub-Option7 is disabled
   DHCP Sub-Option90 is disabled
@@ -1168,8 +1168,9 @@ Option 82 состоит из двух suboptions:
 ```
 > Узнать сервисный порт командой `display service-port port 0/15/9 ont 8`
 
-**Включить DHCP на сервисном порту для ONT**  
+**Включить option82 на сервисном порту для ONT**  
 `dhcp option82 service-port 26111 enable`  
+> не поможет при ошибке привязки к порту - Операция не выполнена: не найдена option82 в TR-069!
 
 ## Поиск и регистрация
 
