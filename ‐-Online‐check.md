@@ -21,6 +21,8 @@
 
 ### Проверка заблокированных ресурсов  
 - [БелГИЭ](https://belgie.by/ru/other/info)
+- [zvelo](https://tools.zvelo.com/)
+- [fortinet](https://url.fortinet.net/rate/submit.php)
 
 ### Проверка доступности сайта (из других регионов и стран)
 - [reg.ru](https://www.reg.ru/whois/check_site)
