@@ -1862,8 +1862,8 @@ ReadMe:
 ```
 
 Если STB будет активна и будет работать, внизу будет отображать информацию о транслируемой программе  
-```
-A83130-A013UL67(config)#display igmp user service-port 63
+```cfg
+display igmp user service-port 63
   User                       : 0/4/8/63
   State                      : online
   Authentication             : no-auth
