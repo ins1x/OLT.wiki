@@ -1,4 +1,4 @@
-# Shell команды для диагностики сети
+**Shell команды для диагностики сети**
 
 Большинство примеров ниже приведены для [PowerShell](https://learn.microsoft.com/ru-ru/powershell/)
 
@@ -6,6 +6,22 @@
 ```shell
 telnet localhost 4000
 ```
+
+Проверить процесс использующий определенный порт (Для Linux и macOS)   
+```
+sudo lsof -i :4000
+```
+
+Проверить какие порты слушает система (Для Linux и macOS)  
+```shell
+sudo lsof -i -P -n | grep LISTEN
+```
+
+После проверки вы увидите список портов со статусами:  
+- LISTENING — порт открыт и ожидает соединений  
+- ESTABLISHED — активное соединение  
+- CLOSE_WAIT — соединение закрывается  
+- TIME_WAIT — соединение завершено, но порт временно занят
 
 Проверить коннект на определенный порт:
 ```powershell
@@ -103,6 +119,19 @@ Name                                           Type   TTL   Section    IPAddress
 onliner.by                                     A      400   Answer     178.124.129.12
 onliner.by                                     A      400   Answer     178.124.129.14
 ```
+
+```shell
+nslookup www.google.com
+
+Sever:    192.168.1.1
+Address:  192.168.1.105
+
+Не заслуживающий доверия ответ:
+Name:     wikipedia.org
+Addresses:  2a02:ec80:300:ed1a::1
+          185.15.59.224
+```
+> Для теста через определенный DNS сервер его нужно дописать после домена (например DNS Google): nslookup www.google.com 8.8.8.8
 
 Маршруты IP из таблицы маршрутизации:
 ```powershell
