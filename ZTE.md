@@ -544,6 +544,12 @@ end
 ```
 multicast vlan:    1000
 ```
+если недоступно (например для vlan tag-20), проверить опцию def-pri в конфиге onu `show onu running config gpon-onu_1/6/1:4`  
+```cfg
+vlan port eth_0/4 mode hybrid def-vlan 20 def-pri 4
+vlan port eth_0/4 vlan 20
+dhcp-ip ethuni eth_0/4 from-internet
+```
 
 Добавить мультикаст  
 ```cfg
