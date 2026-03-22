@@ -35,6 +35,11 @@ SourceAddress    : 100.111.112.2
 TcpTestSucceeded : True
 ```
 
+Проверить коннект с определенным MTU и TTL:  
+```
+Test-Connection -ComputerName server1 -MtuSize 1400 -Ttl 128
+```
+
 Команда netstat показывает статистику соединений:
 ```powershell
 netstat -an
