@@ -8,7 +8,7 @@ telnet localhost 4000
 ```
 
 Проверить процесс использующий определенный порт (Для Linux и macOS)   
-```
+```shell
 sudo lsof -i :4000
 ```
 
@@ -36,7 +36,7 @@ TcpTestSucceeded : True
 ```
 
 Проверить коннект с определенным MTU и TTL:  
-```
+```powershell
 Test-Connection -ComputerName server1 -MtuSize 1400 -Ttl 128
 ```
 
