@@ -513,7 +513,7 @@ Count of line initialization attempts: 0 - число указывает кол�
 ```
 
 **Для ADSL**  
-**(config)#**`display mac-address adsl 0/5/4`    
+**(config)#**`display mac-address adsl 0/5/4` либо `display mac-address port 0/5/4`   
 
 **Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**  
 `#display arp dynamic | include 0 /0 /0`  
