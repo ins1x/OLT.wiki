@@ -285,6 +285,15 @@ DomainName:
 State:disable
 ```
 
+Перевести в режим Low
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/8/6:17
+firewall enable level low anti-hack disable
+security-mgmt 1 state enable protocol web telnet
+security-mgmt 2 state enable ingress-type lan protocol telnet
+```
+
 ## Конфигурация
 
 Режимы конфигурации:  
