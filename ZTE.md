@@ -1,6 +1,7 @@
 ## Параметры линии и статистика отключений
 
-`show gpon onu state gpon-olt_1/6/3`  - состояние абонентов на сплиттере  
+Состояние абонентов на сплиттере:  
+`show gpon onu state gpon-olt_1/6/3`
 ```cfg
 OnuIndex               Admin State  OMCC State   O7 State     Phase State
 ----------------------------------------------------------------------------
@@ -13,29 +14,8 @@ gpon-onu_1/13/5:3      enable       disable      unknown      OffLine
 * DyingGasp - ушел по питанию
 * Offline - модем выключен
 
-`show pon power onu-rx gpon-olt_1/2/4` - оптические параметры абонетов на сплиттере
-```cfg
-Onu                 Rx power
-------------------------------------
-gpon-onu_1/13/5:1   -19.508(dbm)
-gpon-onu_1/13/5:2   -24.686(dbm)
-```
-`show pon power attenuation gpon-onu_1/15/7:2` - оптические параметры ONU (затухание)  
-```cfg
-           OLT                  ONU              Attenuation
---------------------------------------------------------------------------
- up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
- down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
-```
-
-`show gpon onu distance gpon_onu_1/5/2:9` - расстояние до клиента 
-```cfg
-    Eqd (bit)       Distance(m)
-.......................................
-213062              4211
-```
-
-`show gpon onu baseinfo gpon-olt_1/14/11` - список оборудования по блоку  
+Список оборудования по блоку  
+`show gpon onu baseinfo gpon-olt_1/14/11`
 ```cfg
 OnuIndex            Type        Mode    AuthInfo                State
 -------------------------------------------------------------------------------
@@ -45,7 +25,8 @@ gpon-onu_1/14/11:3  MA670       sn      SN:DPDP4XXXXXXX         ready
 gpon-onu_1/14/11:4  MA670V3-U   sn      SN:DPDPCXXXXXXX         ready
 ```
 
-`show card` - Состояние плат
+Состояние плат (поиск зависших)  
+`show card`
 ```cfg
 Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 -------------------------------------------------------------------------------
@@ -54,6 +35,32 @@ Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY
 ```
 > inservice - все в норме, hwonline - плата зависла.
+
+Оптические параметры ONU на сплиттере:  
+
+`show pon power onu-rx gpon-olt_1/2/4` 
+```cfg
+Onu                 Rx power
+------------------------------------
+gpon-onu_1/13/5:1   -19.508(dbm)
+gpon-onu_1/13/5:2   -24.686(dbm)
+```
+
+Возможные варианты использования вместо onu-rx: 
+- olt-rx       Show PON OLT Rx power
+- olt-tx       Show PON OLT Tx power
+- onu-rx       Show PON ONU Rx power
+- onu-tx       Show PON ONU Tx power
+
+Оптические параметры между ONU и OLT (затухание)  
+
+`show pon power attenuation gpon-onu_1/15/7:2`
+```cfg
+           OLT                  ONU              Attenuation
+--------------------------------------------------------------------------
+ up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
+ down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
+```
 
 ##  Информация по ONU 
 
@@ -133,6 +140,15 @@ ONU interface:         gpon-onu_1/12/7:2
    1   2023-03-27 01:26:17    2023-08-02 07:14:44     DyingGasp
    2   2023-08-02 07:18:11    2024-02-01 11:28:51     LOS
 ```
+
+Расстояние до клиента  
+`show gpon onu distance gpon_onu_1/5/2:9`
+```cfg
+    Eqd (bit)       Distance(m)
+.......................................
+213062              4211
+```
+
 ### Задействованные порты
 `show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
 ```cfg
