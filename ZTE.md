@@ -1,6 +1,6 @@
-## Параметры линии и статистика отключений
+## Состояние оборудования на станции
 
-Состояние абонентов на сплиттере:  
+Состояние ONU на сплиттере  
 `show gpon onu state gpon-olt_1/6/3`
 ```cfg
 OnuIndex               Admin State  OMCC State   O7 State     Phase State
@@ -14,7 +14,7 @@ gpon-onu_1/13/5:3      enable       disable      unknown      OffLine
 * DyingGasp - ушел по питанию
 * Offline - модем выключен
 
-Список оборудования по блоку  
+Список оборудования по сплиттеру  
 `show gpon onu baseinfo gpon-olt_1/14/11`
 ```cfg
 OnuIndex            Type        Mode    AuthInfo                State
@@ -35,6 +35,8 @@ Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY
 ```
 > inservice - все в норме, hwonline - плата зависла.
+
+## Оптические параметры линии
 
 Оптические параметры ONU на сплиттере:  
 
