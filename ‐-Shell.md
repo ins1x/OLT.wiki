@@ -168,3 +168,6 @@ ifIndex IPAddress                                          LinkLayerAddress     
 17      192.168.1.112                                      A8-A1-59-22-0B-E9     Stale       ActiveStore
 17      192.168.1.97                                       00-00-00-00-00-00     Unreachable ActiveStore
 ```
+
+---
+* Debugging MTU Problems - https://fasterdata.es.net/network-tuning/mtu-issues/debugging-mtu-problems/
