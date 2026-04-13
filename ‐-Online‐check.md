@@ -19,6 +19,10 @@
 - [portscan.ru](https://portscan.ru/)
 - [tools.ivit.pro (сразу по группе портов)](https://tools.ivit.pro/setevye-utility/avail-services/)
 
+### Проверка DNS и суб-доменов
+- [rapiddns.io](https://rapiddns.io/)
+- [dnschecker.org](https://dnschecker.org/all-dns-records-of-domain.php)
+
 ### Проверка заблокированных ресурсов  
 - [БелГИЭ](https://belgie.by/ru/other/info)
 - [zvelo](https://tools.zvelo.com/)
@@ -43,7 +47,6 @@
 ### Прочие тесты
 - [test-ipv6 Тест ipv6 в браузере](https://test-ipv6.com/)
 - [httpbin.org Различные тесты для HTTP](https://httpbin.org/)
-- [dnschecker.org Проверка DNS записей](https://dnschecker.org/all-dns-records-of-domain.php)
 
 ### Калькулятор подсетей
 - [Калькулятор подсетей IPv6](https://edgecenter.ru/dev-tools/calc-net-ipv6)
