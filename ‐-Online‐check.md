@@ -29,6 +29,7 @@
 - [fortinet](https://url.fortinet.net/rate/submit.php)
 
 ### Проверка доступности сайта (из других регионов и стран)
+- [downdetector](https://downdetector.com/)
 - [reg.ru](https://www.reg.ru/whois/check_site)
 - [2ip.ru](https://2ip.ru/site-availability/)
 
