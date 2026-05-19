@@ -312,6 +312,93 @@ security-mgmt 1 state enable protocol web telnet
 security-mgmt 2 state enable ingress-type lan protocol telnet
 ```
 
+## Поиск и регистрация ONU
+
+### Поиск ONU на блоке
+`show gpon onu by sn ZTEGC1B3AAAA` поиск по серийному номеру (найти на блоке)
+```cfg
+SearchResult
+-----------------
+gpon-onu_1/6/3:1
+``` 
+Вариант 2: `show running-config | begin ZTEGC166AAAA` - долго ищет
+
+`show gpon onu baseinfo gpon-olt_1/15/5` - показывает зарегистрированные серийники на порту  
+```cfg
+OnuIndex            Type        Mode    AuthInfo                State
+-------------------------------------------------------------------------------
+gpon-onu_1/6/3:1    MA670       sn      SN:DPDP453E1BBB         ready
+gpon-onu_1/6/3:2    ZTEG-F660   sn      SN:ZTEGC1FFEAAA         ready
+gpon-onu_1/6/3:4    ZTEG-F660   sn      SN:ZTEGC1BC3CCC         ready
+```
+`show gpon onu uncfg` - незарегистрированные серийники на олт
+```cfg
+OnuIndex                 Sn                  State
+---------------------------------------------------------------------
+gpon-onu_1/4/5:1         ZTEGC0522AAA        unknown
+gpon-onu_1/16/8:1        ZTEGC1DB0BBB        unknown
+```  
+
+`show running-config interface gpon-olt_1/6/3` - список зарегистрированных в конфиге
+```cfg
+Building configuration...
+!
+interface gpon-olt_1/6/3
+  onu 1 type MA670 sn DPDP453E1AAA
+  onu 2 type ZTEG-F660 sn ZTEGC1FFEBBB
+!
+end
+```
+
+`show mac 9813.33f8.AAAA` - поиск по MAC  
+```cfg
+Total mac address : 3
+
+Mac address      Vlan   Type      Port                         Vc
+------------------------------------------------------------------------
+3c46.453e.AAAA   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
+```
+
+### Регистрация
+
+Общий алгоритм Разрегистрация/регистрация вручную:  
+1. `show running-config interface gpon-olt_1/9/4` - найти порт абонента, скопировать строчку
+2. `show running-config interface gpon-onu_1/9/4:22` - копируем все
+3. `show onu running config gpon-onu_1/9/4:22` - копируем все
+4. `conf t` -> `interface gpon-olt_1/9/4` -> `no onu 22` - разрегистрация
+5. ту строчку, что скопировали в п. 1 прописываем (`onu 11 type ZTEG-F660 sn ZTEGC09E118C`) - регистрация модема
+6. `exit` -> `interface gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 2
+7. `exit` -> `pon-onu-mng gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 3 (только в некоторых строчках нужно удалить перенос строк)
+
+**Регистрация ONU**  
+```cfg
+configure terminal
+(config)#interface gpon-olt_1/2/2
+(config-if)onu 17 type F670L sn ZTEGC11F4854     
+exit
+``` 
+
+> После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
+
+### Разрегистрация ONU
+```cfg
+configure terminal
+(config)#interface gpon-olt_1/12/7
+(config-if)#no onu 7
+exit
+```
+
+**Короткая регистрация (смена SN)**  
+```
+config t
+(config)#interface gpon-onu_x/y/z:a
+(config-if)#registration-method sn ZTEGBxxxxx
+exit
+```
+
+**Поиск петли**  
+`show pon-loopback-detection`  
+
 ## Конфигурация
 
 Режимы конфигурации:  
@@ -909,93 +996,6 @@ ImageSize  : 9050384
 Action     : Update-and-reboot
 UpdateMode : Bot
 ```
-
-## Поиск и регистрация ONU
-
-### Поиск ONU на блоке
-`show gpon onu by sn ZTEGC1B3AAAA` поиск по серийному номеру (найти на блоке)
-```cfg
-SearchResult
------------------
-gpon-onu_1/6/3:1
-``` 
-Вариант 2: `show running-config | begin ZTEGC166AAAA` - долго ищет
-
-`show gpon onu baseinfo gpon-olt_1/15/5` - показывает зарегистрированные серийники на порту  
-```cfg
-OnuIndex            Type        Mode    AuthInfo                State
--------------------------------------------------------------------------------
-gpon-onu_1/6/3:1    MA670       sn      SN:DPDP453E1BBB         ready
-gpon-onu_1/6/3:2    ZTEG-F660   sn      SN:ZTEGC1FFEAAA         ready
-gpon-onu_1/6/3:4    ZTEG-F660   sn      SN:ZTEGC1BC3CCC         ready
-```
-`show gpon onu uncfg` - незарегистрированные серийники на олт
-```cfg
-OnuIndex                 Sn                  State
----------------------------------------------------------------------
-gpon-onu_1/4/5:1         ZTEGC0522AAA        unknown
-gpon-onu_1/16/8:1        ZTEGC1DB0BBB        unknown
-```  
-
-`show running-config interface gpon-olt_1/6/3` - список зарегистрированных в конфиге
-```cfg
-Building configuration...
-!
-interface gpon-olt_1/6/3
-  onu 1 type MA670 sn DPDP453E1AAA
-  onu 2 type ZTEG-F660 sn ZTEGC1FFEBBB
-!
-end
-```
-
-`show mac 9813.33f8.AAAA` - поиск по MAC  
-```cfg
-Total mac address : 3
-
-Mac address      Vlan   Type      Port                         Vc
-------------------------------------------------------------------------
-3c46.453e.AAAA   1546   Dynamic   gpon-onu_1/6/3:1          vport 1
-```
-
-### Регистрация
-
-Общий алгоритм Разрегистрация/регистрация вручную:  
-1. `show running-config interface gpon-olt_1/9/4` - найти порт абонента, скопировать строчку
-2. `show running-config interface gpon-onu_1/9/4:22` - копируем все
-3. `show onu running config gpon-onu_1/9/4:22` - копируем все
-4. `conf t` -> `interface gpon-olt_1/9/4` -> `no onu 22` - разрегистрация
-5. ту строчку, что скопировали в п. 1 прописываем (`onu 11 type ZTEG-F660 sn ZTEGC09E118C`) - регистрация модема
-6. `exit` -> `interface gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 2
-7. `exit` -> `pon-onu-mng gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 3 (только в некоторых строчках нужно удалить перенос строк)
-
-**Регистрация ONU**  
-```cfg
-configure terminal
-(config)#interface gpon-olt_1/2/2
-(config-if)onu 17 type F670L sn ZTEGC11F4854     
-exit
-``` 
-
-> После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
-
-### Разрегистрация ONU
-```cfg
-configure terminal
-(config)#interface gpon-olt_1/12/7
-(config-if)#no onu 7
-exit
-```
-
-**Короткая регистрация (смена SN)**  
-```
-config t
-(config)#interface gpon-onu_x/y/z:a
-(config-if)#registration-method sn ZTEGBxxxxx
-exit
-```
-
-**Поиск петли**  
-`show pon-loopback-detection`  
 
 ## Wi-fi
 `show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
