@@ -173,7 +173,8 @@ ifIndex IPAddress                                          LinkLayerAddress     
 
 ```shell
 curl -w "time_connect: %{time_connect}\ntime_appconnect: %{time_appconnect}\ntime_starttransfer: %{time_starttransfer}\ntime_total: %{time_total}\n" \
--o /dev/null -s https://apphost/cgi```
+-o /dev/null -s https://apphost/cgi
+```
 
 ```cfg
 time_connect: 0.016985
