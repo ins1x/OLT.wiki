@@ -491,14 +491,6 @@ end
 (gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
 ```
 
-Снять PPPoE  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#pon-on-mng
-(gpon-onu-mng)#no pppoe 1
-```
-
 ### Настройка в bridge
 ```cfg
 #conf t
@@ -510,19 +502,27 @@ end
 ```
 > vid 2023 - влан рррое
 
-**Снять PPPoE**  
+### Удалить/Снять услугу с порта
+Снять PPPoE  
 ```cfg
-conf t
-pon-onu-mng gpon-onu_1/3/1:1
-no pppoe 1
-
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#pon-on-mng
+(gpon-onu-mng)#no pppoe 1
 ```
 
 **Снять IMS**  
-```
+```cfg
 conf t
 pon-onu-mng gpon-onu_1/3/1:1
 no sip-user pots_0/1
+```
+
+**Снять IPTV**  
+```cfg
+conf t
+no vlan port eth_0/2 mode
+no vlan port eth_0/2 vlan 1000
 ```
 
 ### Настроить порт на услугу
