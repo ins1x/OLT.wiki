@@ -623,6 +623,14 @@ dhcp-ip ethuni eth_0/4 from-onu
 end
 ```
 
+**Настроить 2-й порт под VPN (ВК)**  
+```cfg
+#conf t
+vlan port eth_0/2 mode tag vlan 100 pri 4
+dhcp-ip ethuni eth_0/2 from-internet
+end
+```
+
 ### Выключить/включить логический порт на OLT
 **Включить**  
 ```cfg
@@ -630,6 +638,7 @@ end
 (config)#interface gpon-onu_1/8/7:1
 (config-if)#shutdown   
 ```
+
 **Выключить**  
 ```cfg
 #conf t
