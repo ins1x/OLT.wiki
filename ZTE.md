@@ -943,13 +943,13 @@ Mac address      Vlan   Type      Port                         Vc
 ### Регистрация
 
 Общий алгоритм Разрегистрация/регистрация вручную:  
-1. show running-config interface gpon-olt_1/9/4 - найти порт абонента, скопировать строчку
-2. show running-config interface gpon-onu_1/9/4:22 - копируем все
-3. show onu running config gpon-onu_1/9/4:22 - копируем все
-4. conf t -> interface gpon-olt_1/9/4 -> no onu 22 - разрегистрация
-5. ту строчку, что скопировали в п. 1 прописываем (onu 11 type ZTEG-F660 sn ZTEGC09ECD8C) - регистрация модема
-6. exit -> interface gpon-onu_1/9/4:22 -> прописываешь то что скопировали в п. 2
-7. exit -> pon-onu-mng gpon-onu_1/9/4:22 -> прописываешь то что скопировали в п. 3 (только в некоторых строчках нужно удалить перенос строк)
+1. `show running-config interface gpon-olt_1/9/4` - найти порт абонента, скопировать строчку
+2. `show running-config interface gpon-onu_1/9/4:22` - копируем все
+3. `show onu running config gpon-onu_1/9/4:22` - копируем все
+4. `conf t` -> `interface gpon-olt_1/9/4` -> `no onu 22` - разрегистрация
+5. ту строчку, что скопировали в п. 1 прописываем (`onu 11 type ZTEG-F660 sn ZTEGC09E118C`) - регистрация модема
+6. `exit` -> `interface gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 2
+7. `exit` -> `pon-onu-mng gpon-onu_1/9/4:22` -> прописываешь то что скопировали в п. 3 (только в некоторых строчках нужно удалить перенос строк)
 
 **Регистрация ONU**  
 ```cfg
