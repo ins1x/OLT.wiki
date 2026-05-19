@@ -896,6 +896,8 @@ UpdateMode : Bot
 ```
 
 ## Поиск и регистрация ONU
+
+### Поиск ONU на блоке
 `show gpon onu by sn ZTEGC1B3AAAA` поиск по серийному номеру (найти на блоке)
 ```cfg
 SearchResult
@@ -961,7 +963,7 @@ exit
 
 > После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
 
-**Разрегистрация ONU**
+### Разрегистрация ONU
 ```cfg
 configure terminal
 (config)#interface gpon-olt_1/12/7
