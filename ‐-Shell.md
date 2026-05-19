@@ -169,5 +169,17 @@ ifIndex IPAddress                                          LinkLayerAddress     
 17      192.168.1.97                                       00-00-00-00-00-00     Unreachable ActiveStore
 ```
 
+Проверка коннекта к приложению через curl  
+
+```shell
+curl -w "time_connect: %{time_connect}\ntime_appconnect: %{time_appconnect}\ntime_starttransfer: %{time_starttransfer}\ntime_total: %{time_total}\n" \
+-o /dev/null -s https://apphost/cgi```
+
+```cfg
+time_connect: 0.016985
+time_appconnect: 0.075189
+time_starttransfer: 0.089458
+```
+
 ---
 * Debugging MTU Problems - https://fasterdata.es.net/network-tuning/mtu-issues/debugging-mtu-problems/
