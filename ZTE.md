@@ -423,6 +423,21 @@ end
 ```
 > vid 2023 - влан рррое
 
+**Снять PPPoE**  
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/3/1:1
+no pppoe 1
+
+```
+
+**Снять IMS**  
+```
+conf t
+pon-onu-mng gpon-onu_1/3/1:1
+no sip-user pots_0/1
+```
+
 ### Настроить порт на услугу
 
 Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
