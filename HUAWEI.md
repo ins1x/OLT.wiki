@@ -525,14 +525,19 @@ Count of line initialization attempts: 0 - число указывает кол�
 
 ### Траффик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
+  
+Up traffic - upstream traffic - исходящий сетевой трафик  
+Down traffic - downstream traffic - входящий сетевой трафик  
+
 ```cfg
  ----------------------------------------------------------------
   Traffic Information
  ----------------------------------------------------------------
- Up traffic (kbps)          :  0
- Down traffic (kbps)        :  0
+ Up traffic (kbps)          :  24792
+ Down traffic (kbps)        :  1047
  ----------------------------------------------------------------   
 ``` 
+> kbps 24792 = 24,79 mbps 
 
 ## Маршрутизация 
 
