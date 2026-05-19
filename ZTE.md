@@ -680,13 +680,19 @@ vlan port eth_0/4 vlan 20
 dhcp-ip ethuni eth_0/4 from-internet
 ```
 
-Добавить мультикаст  
+**Добавить мультикаст**  
 ```cfg
 configure terminal
 (config)#igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2
 ```
 
-Добавление 1000 VLANa на любой Ethernet-порт модема  
+**Удалить мультикаст**  
+```cfg
+configure terminal
+(config)#no igmp mvlan 1000 receive-port gpon-onu_1/4/5:1 vport 2
+```
+
+**Добавление 1000 VLANa на любой Ethernet-порт модема**  
 ```cfg
 configure terminal
 (config)#pon-onu-mng gpon-onu_0/0/0:0
@@ -696,6 +702,23 @@ configure terminal
 (gpon-onu-mng)#multicast vlan add vlanlist 1000 – если мультикаста нет вообще
 (gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
 ```
+
+**Не работает 1 канал**
+1. Определить номер линейной платы и порта абонента, с вышеизложенной проблемой. Например 1/9/5.
+2. Определить Multicast Group неработающего канала. Например 238.0.2.16 (БТ1).
+`show igmp dynamic-member slot 2`
+3. Найти все ONU в пределах порта проблемного абонента (1/9/5), которые в данный момент получают мультикаст группу неработающего канала.
+`show igmp dy mvlan 1000 group 238.0.2.16`
+```cfg
+Mvlan 1000 Group 238.0.2.16
+gpon-onu_1/9/1:15:2
+gpon-onu_1/9/5:18:2
+gpon-onu_1/9/6:5:2
+gpon-onu_1/9/7:15:2
+```
+4. Удалить эти ONU из списка портов-получателей IGMP и добавить заново.
+**ZXAN(config)#**`no igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
+**ZXAN(config)#**`igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 
 ## VLAN
 
