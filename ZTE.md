@@ -386,7 +386,7 @@ config t
 exit
 ```  
 
-## Конфигурация
+## Конфигурация ONU
 
 Режимы конфигурации:  
 1. Global configuration mode  
