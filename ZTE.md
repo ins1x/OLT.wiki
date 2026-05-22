@@ -1074,3 +1074,24 @@ config t
 pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
 ```
+
+## Возможные проблемы с OLT
+
+По умолчанию OLT не отдает по SNMP все необходимые разделы. Их нужно включить:
+```cfg
+snmp-server community КОМЬЮНИТИ view allview rw
+snmp-server view allview org included
+snmp-server view allview internet included
+snmp-server view allview mgmt included
+snmp-server view allview mib-2 included
+snmp-server view allview system included
+snmp-server view DefaultView system included
+```
+
+**Неверная идентификация интерфейсов ONU на шасси C320 FW v2.1.0**  
+Если имена интерфейсов ваших ONU имеют вид onu:25 вместо epon-1/2/3:25, то вам нужно настроить mib-compatibility iftable v2 на вашем OLT.  
+Решить данную проблему можно установив правильный режим (v2) индексации интерфейсов. В CLI вашего OLT добавьте в конфигурацию следующую команду:  
+```
+mib-compatibility iftable v2
+```
+> Подробное описание почему это происходит и как диагностировать [wiki.userside.eu - FAQ ZTE_OLT](https://wiki.userside.eu/FAQ._%D0%9E%D0%BF%D1%80%D0%BE%D1%81_%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_ZTE_OLT)
