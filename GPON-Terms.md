@@ -59,6 +59,7 @@ Alloc-ID по умолчанию используется для передач�
 - Восходящий сигнал (upstream) – 1310 нм.
 - Сигнал CATV – 1550 нм.
 
+### Классы GPON
 Сравнение классов GPON Class B+ vs. Class C+ vs. Class C++
 
 Выбор правильного класса трансивера — это стратегическое решение, которое влияет как на капитальные затраты, так и на охват сети. В то время как B+ является стандартом, C+ и C++ предлагают более высокие бюджеты для больших расстояний или более высоких коэффициентов разделения.
@@ -72,6 +73,8 @@ Alloc-ID по умолчанию используется для передач�
 | Typical Distance | 20 km | 30 km | 40 km+ |
 | Cost Profile | Economical | Mid-Range | Premium |
 | Primary Use Case | Urban/Suburban FTTH | Rural / High-Density | Long-haul / Deep Rural |
+
+Подробнее [zte-gpon-olt-b-optical-transceiver-full-technical-guide](https://www.telecomate.com/zte-gpon-olt-b-optical-transceiver-full-technical-guide/)  
 
 ## Потоки
 
