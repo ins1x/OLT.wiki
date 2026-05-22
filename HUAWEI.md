@@ -540,7 +540,7 @@ Current associate number : 0 - текущее кол-во подключенны
   -----------------------------------------------------------------------------
 ```
 
-## Маршрутизация 
+### Маршрутизация 
 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настройки WAN на ONT (Маршрутизация)  
 ```cfg
@@ -906,7 +906,7 @@ Current associate number : 0 - текущее кол-во подключенны
   DS-Lite peer address       : -
 ```
 
-### Статус Ethernet портов
+#### Статус Ethernet портов
 
 **(config-if-gpon-0/9)#**`display ont port state 1 13 eth-port all` - информация по портам, какие задействованы.
 ```cfg
@@ -921,7 +921,6 @@ Current associate number : 0 - текущее кол-во подключенны
   --------------------------------------------------------------------------
 ``` 
 > display ont port state 1 13 pots-port all - проверить порты FXS
-
 
 **Ограничение скорости на порту**  
 ```cfg
@@ -949,7 +948,7 @@ Current associate number : 0 - текущее кол-во подключенны
 
 > Если отображается пустая таблица на 8 портов на обычном 4-х портовом модеме значит нет связи с ONT  
 
-### Статические маршруты
+#### Статические маршруты
 Проверить ip *TR-69*   
 **(config-if-gpon-0/13)#**`display ont routing-table static-route 11 2` 
 ```cfg
@@ -1017,7 +1016,7 @@ Current associate number : 0 - текущее кол-во подключенны
  Total: 5
 ```
 
-### Пинг, трассировка, ARP
+#### Пинг, трассировка, ARP
 
 **Пинг с OLT**  
 `ping 10.165.107.163`  
@@ -2081,7 +2080,7 @@ display version
 display patch all
 display io-packetfile information
 ```
-### Расширенная настройка
+### Особенности конфигурации
 **Option 82** 
 [Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
 На коммутаторах SNR DHCP Option 82 может использоваться как с функционалом DHCP Snooping (ip dhcp snooping information option), так и с DHCP Relay (ip dhcp relay information option).
