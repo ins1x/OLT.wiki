@@ -5,6 +5,7 @@
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
 - [HUAWEI Equipment](https://wikidevi.wi-cat.ru/Huawei)
 - [HUAWEI on OpenWRT](https://openwrt.org/toh/huawei/start)
+- [Первые шаги по настройке Huawei SmartAX OLT MA5608T](https://truenetwork.ru/community/tutorials/sample-base-configuration-olt-for-equipment-huawei-ma5608t)
 
 ## ZTE OLT configuration
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
