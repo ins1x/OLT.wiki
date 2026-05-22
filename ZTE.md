@@ -1072,9 +1072,12 @@ Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 -------------------------------------------------------------------------------
 1    1     0    PRWG    PRWG     0     090301                  INSERVICE
 1    1     1    GTGH    GTGHG    16    140901  V4.3P7          INSERVICE
-1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY
+1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY 
 ```
 > inservice - все в норме, hwonline - плата зависла.
+
+Типы модулей:  
+> GTGOE = 8 Port (O = Octal), GTGH = 16 Port (H = Hexa), SCXN (Control Module), HUTQ (Uplink Module)  
 
 `show card slotno 12` - состояние платы по слоту
 ```cfg
@@ -1089,8 +1092,14 @@ Mem-Usage     : 55%       Mem-Alarm-Threshold : 100%
 Uptime        : 259 Day , 11 Hours , 16 Minutes , 57 Second
 ```
 
-Информация по модулю  
+**Проверить uptime OLT**  
+`show system-group`
+```cfg
+System Description: ZX Version V4.
+Started before: 47484 days, 5 hours, 25 minutes
+```
 
+**Информация по модулю**  
 `show interface optical-module-info gpon-olt_1/1/1` - подробная информация по оптическому модулю
 ```cfg
 Optical module information:gpon-olt_1/2/1
