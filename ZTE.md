@@ -422,22 +422,21 @@ exit
 
 ## Управление ONT
 
-### Аттрибуты порта
-**Выключить/включить логический порт на OLT**  
-**Включить**  
+### Активировать ONT на порту
+**Активировать**  
 ```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
 (config-if)#shutdown   
 ```
 
-**Выключить**  
+**Деактивировать**  
 ```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
 (config-if)#no shutdown 
 ```
-
+### Аттрибуты eth порта
 **Выключить/включить порт Ethernet на ONT**  
 ```cfg
 config t
