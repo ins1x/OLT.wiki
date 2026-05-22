@@ -420,7 +420,7 @@ config t
 exit
 ```  
 
-## Конфигурация ONU
+## Конфигурация ONT
 
 Режимы конфигурации:  
 1. Global configuration mode  
