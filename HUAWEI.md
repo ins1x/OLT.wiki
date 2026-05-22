@@ -436,7 +436,7 @@ Count of line initialization attempts: 0 - число указывает кол�
 
 ### Маршрутизация 
 
-#### Траффик 
+#### Трафик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
   
 Up traffic - upstream traffic - исходящий сетевой трафик  
