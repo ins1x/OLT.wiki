@@ -436,18 +436,6 @@ pon-onu-mng gpon-onu_1/1/8:5
 либо включить интерфейс **eth2**  
 `(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
-### TR-69
-Если мак ТР на OLT есть, а в управлении не опрашивается, проверить есть ли строчка ниже в конфиге.   
-Если ее нет попробовать прописать, и должен ONU опрашиваться после этого.  
-
-```
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-(gpon-onu-mng)veip 1 port udp 1000 host 3
-(gpon-onu-mng)reboot
-end
-```  
-
 ### Сброс и перезагрузка ONT
 
 Cброс ONT на заводские (Ресет)  
@@ -1040,6 +1028,18 @@ show arp
 
 **Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
 > Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
+
+### TR-69
+Если мак ТР на OLT есть, а в управлении не опрашивается, проверить есть ли строчка ниже в конфиге.   
+Если ее нет попробовать прописать, и должен ONU опрашиваться после этого.  
+
+```
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)veip 1 port udp 1000 host 3
+(gpon-onu-mng)reboot
+end
+```  
 
 ## Проверка состояния OLT
 
