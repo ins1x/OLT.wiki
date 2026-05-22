@@ -1087,6 +1087,28 @@ System Description: ZX Version V4.
 Started before: 47484 days, 5 hours, 25 minutes
 ```
 
+**Версии и патчи**  
+`show patch-running`  
+```cfg
+Loc FileName PatchTag OperateTime PatchState
+-------------------------------------------------------------------------------
+1/1/1 gtgogv125p2t6_r1.pat 2.0 2017-02-14 08:42:34 ACTIVE
+1/1/1 gtgogv125p2t6_r3.pat 2.0 2017-02-14 08:42:36 ACTIVE
+1/1/4 smxav125p2t6_r4.pat 2.0 2017-02-14 08:41:59 ACTIVE
+1/1/4 smxav125p2t6_r5.pat 2.0 2017-02-14 08:41:59 ACTIVE
+```
+
+`show version-running`  
+```
+PhyLoc FileType VerType VerTag BuildTime VerLength
+--------------------------------------------------------------------------------
+1/1/1 GTGOG MVR V1.2.5P2 2013-09-23 02:11:57 5193224
+1/1/1 PM FW V1.2.5P2 2013-09-22 22:22:22 934
+1/1/1 GTGOG BT V4.0.0 2013-03-05 14:11:46 524288
+1/1/4 SMXA MVR V1.2.5P2 2013-09-23 07:34:16 13989282
+1/1/4 SMXA BT V4.0.11 2016-05-11 12:07:39 524288
+```
+
 **Информация по модулю (трансиверу)**  
 `show interface optical-module-info gpon-olt_1/1/1` - подробная информация по оптическому модулю
 ```cfg
