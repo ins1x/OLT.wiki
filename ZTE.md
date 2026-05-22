@@ -692,43 +692,6 @@ end
 - Режим "Hybrid" в VLAN (Virtual Local Area Network) означает, что порт может одновременно обрабатывать как тегированный, так и нетегированный трафик. 
 > Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
 
-### PPPoE
-
-`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
-```cfg
-hostid:             1
-  NAT:              enable
-  Mode:             auto
-  Connect:          always
-  Release timer:    1200 (s)
-  Username:         170XXXXXXXX0001@beltel.by
-  Password:         123456789
-  Status:           unconfigured
-  Online duration:  0 (s)
-```
-
-**Настройка в router**   
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
-(gpon-onu-mng)#pppoe 1 nat enable user 176000999990001@beltel.by password 123123123
-(gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
-(gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
-```
-
-**Настройка в bridge**  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#no switchport-bind iphost 1
-(gpon-onu-mng)#no pppoe 1
-(gpon-onu-mng)#no vlan-filter-mode iphost 1
-(gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
-```
-> vid 2023 - влан рррое
-
-
 ### Отключить услугу
 Снять PPPoE  
 ```cfg
@@ -865,6 +828,42 @@ vlan port eth_0/2 mode tag vlan 100 pri 4
 dhcp-ip ethuni eth_0/2 from-internet
 end
 ```
+
+### PPPoE
+
+`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
+```cfg
+hostid:             1
+  NAT:              enable
+  Mode:             auto
+  Connect:          always
+  Release timer:    1200 (s)
+  Username:         170XXXXXXXX0001@beltel.by
+  Password:         123456789
+  Status:           unconfigured
+  Online duration:  0 (s)
+```
+
+**Настройка в router**   
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
+(gpon-onu-mng)#pppoe 1 nat enable user 176000999990001@beltel.by password 123123123
+(gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+(gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
+```
+
+**Настройка в bridge**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#no switchport-bind iphost 1
+(gpon-onu-mng)#no pppoe 1
+(gpon-onu-mng)#no vlan-filter-mode iphost 1
+(gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
+```
+> vid 2023 - влан рррое
 
 ### IPTV (Multicast)
 
