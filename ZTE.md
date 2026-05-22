@@ -144,26 +144,6 @@ ONU interface:         gpon-onu_1/12/7:2
 213062              4211
 ```
 
-### Задействованные порты
-`show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
-```cfg
-Interface:     eth_0/1
-Speed status:  full-1000
-Operate status:enable  –> должен быть enable
-Admin status:  unlock  –> должно быть unlock
-Arc:           0
-Arc-interval   0
-Expect-type:   0
-Speed config:  auto
-Eth-loop:      disable
-Max-frame:     1632
-Pause-time:    0
-Wiring :       dce
-BridgeOrIP:    either
-PPPOE-filter:  disable
-Power-control: disable
-```
-
 ### MAC-адреса 
 `show mac gpon onu gpon-onu_1/6/3:25` 
 ```cfg
@@ -219,7 +199,7 @@ pon-onu-mng gpon_1/1/8:5
 
 ### Маршрутизация
 
-### Трафик
+#### Трафик
 `show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
 ```cfg
 ONU statistic:
@@ -407,6 +387,26 @@ exit
 ```  
 
 ## Управление ONT
+
+### Задействованные порты
+`show gpon remote-onu interface eth gpon-onu_1/4/7:18` - задейств. порты [eth/pots/wifi]  
+```cfg
+Interface:     eth_0/1
+Speed status:  full-1000
+Operate status:enable  –> должен быть enable
+Admin status:  unlock  –> должно быть unlock
+Arc:           0
+Arc-interval   0
+Expect-type:   0
+Speed config:  auto
+Eth-loop:      disable
+Max-frame:     1632
+Pause-time:    0
+Wiring :       dce
+BridgeOrIP:    either
+PPPOE-filter:  disable
+Power-control: disable
+```
 
 ### Активировать ONT на порту
 **Активировать**  
