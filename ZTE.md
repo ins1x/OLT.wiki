@@ -525,8 +525,6 @@ no vlan port eth_0/2 vlan 1000
   service Ohrana gemport 6 vlan 60
 ```
 
-### Настроить 4-й порт
-
 **IPTV**
 - vlan 20 для блока  Splitter_ZTE_C300M
 - vlan 1000 для блока Splitter_ZTE_C300
