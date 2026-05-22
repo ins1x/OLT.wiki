@@ -434,7 +434,7 @@ pon-onu-mng gpon-onu_1/8/6:17
   security-mng 2 state enable ingress-type lan protocol telnet
 !
 ```
-`show run interface gpon-onu_1/8/6:17` - Просмотр конфигурацию интерфейса для ONU
+`show run interface gpon-onu_1/8/6:17` - Просмотр конфигурацию интерфейса для ONU (BANDWIDTH Профиль)
 ```cfg
 Building configuration...
 !
@@ -609,6 +609,16 @@ end
 dhcp-ip ethuni eth_0/4 from-onu
 end
 ```
+
+**Перезапусе DHCP клиента на ONU**
+```cfg
+conf t
+(config)#pon-onu-mng gpon-onu_1/2/1:3
+(gpon-onu-mng)#ip-host 3 dhcp-enable false ping-response false traceroute-response false
+(gpon-onu-mng)#ip-host 3 dhcp-enable true ping-response true traceroute-response true
+end
+```
+> ip-host 1 заменить на соответствующий из конфига ONU (show onu running config)
 
 **Настроить 2-й порт под VPN (ВК)**  
 ```cfg
