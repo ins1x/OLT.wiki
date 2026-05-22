@@ -8,6 +8,71 @@
 > CLI поддерживает две команды для вызова справки: команда “help” и “?”  
 
 ## Информация по ONT
+
+**(config-if-gpon-0/4)#**`display ont info 10 23` либо `#display ont info 0 7 10 23` (без входа в интерфейс)
+```cfg
+ -----------------------------------------------------------------------------
+  F/S/P                   : 0/1/7
+  ONT-ID                  : 26
+  Control flag            : active
+  Run state               : online
+  Config state            : normal
+  Match state             : match
+  DBA type                : SR
+  ONT distance(m)         : 3209
+  ONT last distance(m)    : 3208
+  ONT battery state       : not support
+  ONT power type          : -
+  Memory occupation       : 55%
+  CPU occupation          : 1%
+  Temperature             : 70(C)
+  Authentic type          : SN-auth
+  SN                      : 4857544XXXXXXXX (HWTC-2F659C34)
+  Management mode         : OMCI
+  Software work mode      : normal
+  Isolation state         : normal
+  ONT IP 0 address/mask   : 10.57.XX.73/19
+  Description             : ONT_NO_DESCRIPTION
+  Last down cause         : dying-gasp
+  Last up time            : 2025-06-20 17:45:34+03:00
+  Last down time          : 2025-06-20 15:49:50+03:00
+  Last dying gasp time    : 2025-06-20 15:49:50+03:00
+  ONT online duration     : 1 day(s), 18 hour(s), 44 minute(s), 41 second(s)
+  ONT system up duration  : -
+  Type C support          : Not support
+  Interoperability-mode   : ITU-T
+  Power reduction status  : -
+  FEC upstream state      : use-profile-config
+  -----------------------------------------------------------------------------
+  VoIP configure method   : Default
+  -----------------------------------------------------------------------------
+  Line profile ID      : 2001
+  Line profile name    : line-profile_2001
+  -----------------------------------------------------------------------------
+  FEC upstream switch :Disable
+  OMCC encrypt switch :Off
+  Qos mode            :PQ
+  Mapping mode        :VLAN
+  TR069 management    :Disable
+  TR069 IP index      :0
+```
+
+> Log Last Uptime - последний запуск ONT (uptime)
+
+При нормальной работе должны быть выставлены:  
+``` 
+ Control flag : active // ONU активна на OLT  
+ Run state : online // ONU в сети, если oofline проблема с линией или ONU
+ Config state : normal // Если failed то проблема с конфигом
+ Match state : match   // Если failed профиль связанный с ONT, не соответствует фактическим возможностям ONT.
+```
+
+Когда состояние конфигурации не выполняется, состояние работы отключено или состояние соответствия не соответствует:  
+- Если флаг управления (Control flag) деактивирован, выполните команду ont active для активации ONU.
+- Если Run state offline, возможно оборудование выключено либо повреждена физическая линия или оптический модуль. 
+- Если состояние конфигурации (onfig state) не выполняется, возможно сконфигурированные возможности ONU превышают фактические возможности. В этом случае выполните команду display ont failed-configuration в режиме диагностики (diagnose), чтобы проверить причину сбоя.
+- Если ONU Match state failed то профиль связанный с ONT не соответствует фактическим возможностям. В этом случае выполните команду display ont capability, чтобы узнать фактические возможности ONU, а затем выберите один из следующих режимов для изменения конфигурации ONU. Создайте соответствующий профиль ONU в соответствии с фактическими возможностями ONU, а затем выполните команду ont modify для изменения данных конфигурации ONU. Измените профиль ONU в соответствии с фактическими возможностями ONU и сохраните изменения. 
+
 ### Параметры линии и статистика отключений
 
 #### Проверка рабочих по сплиттеру
@@ -368,160 +433,6 @@ Count of line initialization attempts: 0 - число указывает кол�
 Если нужно включить только порт для ONT то:  
 **(config-interface-gpon-0/0)#**`ont activate 1 2` - Активировать  
 **(config-interface-gpon-0/0)#**`ont deactivate 1 2` - Деактивировать  
-
-### Полная информация по ONT
-**(config-if-gpon-0/4)#**`display ont info 10 23`  
-  
-`#display ont info 0 7 10 23` - второй вариант (без входа в интерфейс)
-
-```cfg
- -----------------------------------------------------------------------------
-  F/S/P                   : 0/1/7
-  ONT-ID                  : 26
-  Control flag            : active
-  Run state               : online
-  Config state            : normal
-  Match state             : match
-  DBA type                : SR
-  ONT distance(m)         : 3209
-  ONT last distance(m)    : 3208
-  ONT battery state       : not support
-  ONT power type          : -
-  Memory occupation       : 55%
-  CPU occupation          : 1%
-  Temperature             : 70(C)
-  Authentic type          : SN-auth
-  SN                      : 4857544XXXXXXXX (HWTC-2F659C34)
-  Management mode         : OMCI
-  Software work mode      : normal
-  Isolation state         : normal
-  ONT IP 0 address/mask   : 10.57.XX.73/19
-  Description             : ONT_NO_DESCRIPTION
-  Last down cause         : dying-gasp
-  Last up time            : 2025-06-20 17:45:34+03:00
-  Last down time          : 2025-06-20 15:49:50+03:00
-  Last dying gasp time    : 2025-06-20 15:49:50+03:00
-  ONT online duration     : 1 day(s), 18 hour(s), 44 minute(s), 41 second(s)
-  ONT system up duration  : -
-  Type C support          : Not support
-  Interoperability-mode   : ITU-T
-  Power reduction status  : -
-  FEC upstream state      : use-profile-config
-  -----------------------------------------------------------------------------
-  VoIP configure method   : Default
-  -----------------------------------------------------------------------------
-  Line profile ID      : 2001
-  Line profile name    : line-profile_2001
-  -----------------------------------------------------------------------------
-  FEC upstream switch :Disable
-  OMCC encrypt switch :Off
-  Qos mode            :PQ
-  Mapping mode        :VLAN
-  TR069 management    :Disable
-  TR069 IP index      :0
-```
-
-> Log Last Uptime - последний запуск ONT (uptime)
-
-При нормальной работе должны быть выставлены:  
-``` 
- Control flag : active // ONU активна на OLT  
- Run state : online // ONU в сети, если oofline проблема с линией или ONU
- Config state : normal // Если failed то проблема с конфигом
- Match state : match   // Если failed профиль связанный с ONT, не соответствует фактическим возможностям ONT.
-```
-
-Когда состояние конфигурации не выполняется, состояние работы отключено или состояние соответствия не соответствует:  
-- Если флаг управления (Control flag) деактивирован, выполните команду ont active для активации ONU.
-- Если Run state offline, возможно оборудование выключено либо повреждена физическая линия или оптический модуль. 
-- Если состояние конфигурации (onfig state) не выполняется, возможно сконфигурированные возможности ONU превышают фактические возможности. В этом случае выполните команду display ont failed-configuration в режиме диагностики (diagnose), чтобы проверить причину сбоя.
-- Если ONU Match state failed то профиль связанный с ONT не соответствует фактическим возможностям. В этом случае выполните команду display ont capability, чтобы узнать фактические возможности ONU, а затем выберите один из следующих режимов для изменения конфигурации ONU. Создайте соответствующий профиль ONU в соответствии с фактическими возможностями ONU, а затем выполните команду ont modify для изменения данных конфигурации ONU. Измените профиль ONU в соответствии с фактическими возможностями ONU и сохраните изменения. 
-
-### Список MAC
-**(config)#**`display mac-address port 0/5/4 ont 9`  
-```cfg
-  -----------------------------------------------------------------------
-   SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
-   INDEX INDEX
-  -----------------------------------------------------------------------
-   13048     -  gpon 60f1-XXXX-34ec dynamic  0 /1 /7   2    70       2621
-   13047     -  gpon 60f1-XXXX-34e4 dynamic  0 /1 /7   2    5        1237
-   13046     -  gpon 60f1-XXXX-34e3 dynamic  0 /1 /7   2    4         130
-  -----------------------------------------------------------------------
-  Total: 3
-  Note: F--Frame, S--Slot, P--Port, F/S/P indicates PW Index for PW,
-        A--The MAC address is learned or configured on the aggregation port,
-        VPI indicates CM index for DOCSIS,
-        v/e--vlan/encap, pritag--priority-tagged,
-        ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
-```
-
-**Для ADSL**  
-**(config)#**`display mac-address adsl 0/5/4` либо `display mac-address port 0/5/4`   
-
-**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**  
-`#display arp dynamic | include 0 /0 /0`  
-или   
-`display arp dynamic | include 0000.0000.0000`  
-
-**Ограничение маков на ADSL (Кол-во доступных МАСов)**  
-**(config)#**`mac-address max-mac-count adsl 0/0/0 vpi 0 vci 0 0`  
-
-### WLAN
-> Статус wlan практически никогда не отображается  
-
-**(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
-```cfg
-  ------------------------------------------------------------------------------
-  F/S/P                    : 0/13/11
-  ONT ID                   : 2
-  The total number of SSID : 2
-  ------------------------------------------------------------------------------
-  SSID Index               : 1
-  SSID                     : test123
-  Wireless Standard        : IEEE 802.11b/g/n
-  Administrative state     : enable
-  Operational state        : up
-  Maximum associate number : 32
-  Current associate number : 0
-  ------------------------------------------------------------------------------
-  SSID Index               : 2
-  SSID                     : byfly WIFI
-  Wireless Standard        : IEEE 802.11b/g/n
-  Administrative state     : enable
-  Operational state        : up
-  Maximum associate number : 8
-  Current associate number : 0
-  ------------------------------------------------------------------------------
-```
-Maximum associate number : 32 - Максимальное кол-во устройств  
-Current associate number : 0 - текущее кол-во подключенных устройств  
-  
-**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
-
-```cfg
- Command is being executed. Please wait
-  -----------------------------------------------------------------------------
-  Channel Information:
-  -----------------------------------------------------------------------------
-  Channel Num                     : 1
-  AP ID                           : ONU
-  AP Number                       : 0
-  Interference degree             : 4
-  -----------------------------------------------------------------------------
-  Channel Num                     : 2
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 7
-  -----------------------------------------------------------------------------
-  Channel Num                     : 13
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 3
-  -----------------------------------------------------------------------------
-  Statistics of SSID:
-  -----------------------------------------------------------------------------
-```
 
 ### Маршрутизация 
 
@@ -973,6 +884,92 @@ Down traffic - downstream traffic - входящий сетевой трафик
  Wan name           : 4_INTERNET_R_VID_10
  -----------------------------------------------------------------------------
  Total: 5
+```
+
+#### Список MAC
+**(config)#**`display mac-address port 0/5/4 ont 9`  
+```cfg
+  -----------------------------------------------------------------------
+   SRV-P BUNDLE TYPE MAC            MAC TYPE F /S /P   VPI  VCI   VLAN ID
+   INDEX INDEX
+  -----------------------------------------------------------------------
+   13048     -  gpon 60f1-XXXX-34ec dynamic  0 /1 /7   2    70       2621
+   13047     -  gpon 60f1-XXXX-34e4 dynamic  0 /1 /7   2    5        1237
+   13046     -  gpon 60f1-XXXX-34e3 dynamic  0 /1 /7   2    4         130
+  -----------------------------------------------------------------------
+  Total: 3
+  Note: F--Frame, S--Slot, P--Port, F/S/P indicates PW Index for PW,
+        A--The MAC address is learned or configured on the aggregation port,
+        VPI indicates CM index for DOCSIS,
+        v/e--vlan/encap, pritag--priority-tagged,
+        ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
+```
+
+**Для ADSL**  
+**(config)#**`display mac-address adsl 0/5/4` либо `display mac-address port 0/5/4`   
+
+**Просмотр IP-адреса, закрепленного за MAC-адресом модема или приставки**  
+`#display arp dynamic | include 0 /0 /0`  
+или   
+`display arp dynamic | include 0000.0000.0000`  
+
+**Ограничение маков на ADSL (Кол-во доступных МАСов)**  
+**(config)#**`mac-address max-mac-count adsl 0/0/0 vpi 0 vci 0 0`  
+
+#### WLAN
+> Статус wlan практически никогда не отображается  
+
+**(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
+```cfg
+  ------------------------------------------------------------------------------
+  F/S/P                    : 0/13/11
+  ONT ID                   : 2
+  The total number of SSID : 2
+  ------------------------------------------------------------------------------
+  SSID Index               : 1
+  SSID                     : test123
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 32
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+  SSID Index               : 2
+  SSID                     : byfly WIFI
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 8
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+```
+Maximum associate number : 32 - Максимальное кол-во устройств  
+Current associate number : 0 - текущее кол-во подключенных устройств  
+  
+**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
+
+```cfg
+ Command is being executed. Please wait
+  -----------------------------------------------------------------------------
+  Channel Information:
+  -----------------------------------------------------------------------------
+  Channel Num                     : 1
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 4
+  -----------------------------------------------------------------------------
+  Channel Num                     : 2
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 7
+  -----------------------------------------------------------------------------
+  Channel Num                     : 13
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 3
+  -----------------------------------------------------------------------------
+  Statistics of SSID:
+  -----------------------------------------------------------------------------
 ```
 
 #### Пинг, трассировка, ARP
