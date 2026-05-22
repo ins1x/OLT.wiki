@@ -403,7 +403,7 @@ exit
 
 > После такой регистрации нужно вручную прописать конфиг на сервисы ONU **pon-onu-mng** 
 
-### Разрегистрация ONU
+**Разрегистрация ONU**
 ```cfg
 configure terminal
 (config)#interface gpon-olt_1/12/7
