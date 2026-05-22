@@ -1271,26 +1271,6 @@ return
 - [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
 - [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
-
-### Отключить сервис
-`display service-port port 0/1/2 ont 3` - список сервисов
-
-> Может потребоваться предварительно удалить сервис-порты  
-
-`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
-
-Если выдает ошибку, и сервис не отключается   
-```cfg
-Failure: The service virtual port can not be deleted, because it is used by
-```
-На примере индекса 578 удалить сервис порт:  
-```
-btv
-igmp user delete service-port 578
-quit
-undo service-port 578
-```
-
 ### Атрибуты ethernet порта
 **(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
 ```cfg
@@ -1304,11 +1284,6 @@ undo service-port 578
 
 **Отключение ethernet порта**  
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
-
-### DHCP
-
-**Отключить DHCP**  
-**(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
 
 ### Перезагрузка и сброс ONT  
 
@@ -1381,7 +1356,27 @@ undo service-port 578
   Current fragment index : -
  -----------------------------------------------------------------------------
 ```
+
 ## Конфигурация сервисов  
+
+### Отключить сервис
+`display service-port port 0/1/2 ont 3` - список сервисов
+
+> Может потребоваться предварительно удалить сервис-порты  
+
+`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
+
+Если выдает ошибку, и сервис не отключается   
+```cfg
+Failure: The service virtual port can not be deleted, because it is used by
+```
+На примере индекса 578 удалить сервис порт:  
+```
+btv
+igmp user delete service-port 578
+quit
+undo service-port 578
+```
 
 ### VoIP (POTS)
 
@@ -1995,6 +1990,11 @@ The 'auto' means VPI/VCI autosense.
 #### Удалить Multicast
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642`  
+
+### DHCP
+
+**Отключить DHCP**  
+**(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
 
 ## Проверка состояния OLT
 
