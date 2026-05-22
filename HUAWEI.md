@@ -1009,129 +1009,6 @@ IP Address      MAC Address    VLAN ID F /S /P  ONT Type    VPN-Instance
   Error Code           : -
   -----------------------------------------
 ```
-## Конфигурация ONU  
-
-При ручном добавлении ONU к OLT необходимо привязать профиль ONU. Профиль ONU определяет тип и количество портов ONU, а также некоторые атрибуты GPON.
-Заполните правильные значения, которые поддерживает ONU. Если вы не знаете, сколько tcont и gemport поддерживает ONU, вы можете использовать значения по умолчанию. Их достаточно для всех служб.
-
-**(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
-Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
-```cfg
-[gpon]
-  <gpon-0/2>
- interface gpon 0/2
- ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
-```
-
-> не забывать разделять секции знаком # и return в конце конфига
-
-```
-#
-[bbs-config]
-  <bbs-config>
-  >>> Your config here <<<
-#
-return
-```
-
-Расширенные возможности фильтрации вывода:
-- `display current-configuration | include vlan 123` - Найти по конкретному  
-- `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
-- `display current-configuration | begin vlan 123` - Найти по первому вхождению  
-- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге 
-> (VLAN заменить на интересующий параметр в конфиге)  
-
-Система позволяет использовать | **count** для отображения количества строк, | **section** для отображения вывода команды по разделам после использования режима фильтрации, | **ignore-case **для сопоставления строки символов без учета регистра и | no-more для отображения отфильтрованной выходной информации только на одном экране. | **count**, | **section**, | **ignore-case** и | **no-more** могут работать вместе со следующими режимами фильтрации.
-
-Подробнее:  
-- [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
-- [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
-
-
-### Отключить сервис
-`display service-port port 0/1/2 ont 3` - список сервисов
-
-> Может потребоваться предварительно удалить сервис-порты  
-
-`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
-
-Если выдает ошибку, и сервис не отключается   
-```cfg
-Failure: The service virtual port can not be deleted, because it is used by
-```
-На примере индекса 578 удалить сервис порт:  
-```
-btv
-igmp user delete service-port 578
-quit
-undo service-port 578
-```
-
-### Атрибуты ethernet порта
-**(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
-```cfg
-  ----------------------------------------------------------------------------
-  ONT ONT     ONT       Auto-neg Speed  Duplex Port   Flow    Native Priority
-      port    port-type          (Mbps)        switch control VLAN
-  ----------------------------------------------------------------------------
-  17  3       ETH       enable   auto   auto   on     off     1      0
-  ----------------------------------------------------------------------------
-```
-
-**Отключение ethernet порта**  
-**(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
-
-### DHCP
-
-#### Отключить DHCP
-**(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
-
-#### Option 82
-[Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
-На коммутаторах SNR DHCP Option 82 может использоваться как с функционалом DHCP Snooping (ip dhcp snooping information option), так и с DHCP Relay (ip dhcp relay information option).
-
-> Важно! Одновременно включать DHCP Snooping Information Option и DHCP Relay Information Option нельзя!
-
-Option 82 состоит из двух suboptions:  
-- Agent Circuit ID - содержит информацию о том, с какого порта пришел запрос на коммутатор;
-- Agent Remote ID - идентификатор самого коммутатора.
-
-**Проверить option 82 на OLT**
-`display dhcp option82 config`
-```cfg
-  DHCP option82 is enabled
-  Maximum length of DHCP packet is 900 bytes
-  DHCP Sub-Option7 is disabled
-  DHCP Sub-Option90 is disabled
-  DHCP option82 transparent user-vlan: -
-```
-
-**Проверить option-82 на сервисном порту для ONT**  
-`display dhcp option82 service-port 26111`  
-```cfg
-  -------------------------------------------------------------------------
-  Service-  F /S /P   VPI   VCI   Flow        Flow           Option82
-  portID                          Type        Para
-  -------------------------------------------------------------------------
-     26111  0 /15/9   8     5     vlan        50             Enable
-  -------------------------------------------------------------------------
-```
-> Узнать сервисный порт командой `display service-port port 0/15/9 ont 8`
-
-**Включить option82 на сервисном порту для ONT**  
-`dhcp option82 service-port 26111 enable`  
-> не поможет при ошибке привязки к порту - Операция не выполнена: не найдена option82 в TR-069!
-
-### Перезагрузка и сброс ONT  
-
-Ресет (Полный сброс)  
-`(config-if-gpon-0/13)#ont factory-setting-restore 2 1`  
-
-Перезагрузка ONT  
-`(config-if-gpon-0/13)#ont reset 2 1`
-
-> Если нету маков TR-069, то удаленный сброс и перезагрузка работать не будут.  
-
 
 ## Поиск и регистрация
 
@@ -1300,6 +1177,129 @@ ont modify <port> <ont-id> sn "new-sn"
 ```
 
 > на olt huawei можно поменять зарегистрированный sn без полной перерегистрации (все настроенные услуги service-port останутся)
+
+## Конфигурация ONU  
+
+При ручном добавлении ONU к OLT необходимо привязать профиль ONU. Профиль ONU определяет тип и количество портов ONU, а также некоторые атрибуты GPON.
+Заполните правильные значения, которые поддерживает ONU. Если вы не знаете, сколько tcont и gemport поддерживает ONU, вы можете использовать значения по умолчанию. Их достаточно для всех служб.
+
+**(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
+Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
+```cfg
+[gpon]
+  <gpon-0/2>
+ interface gpon 0/2
+ ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+```
+
+> не забывать разделять секции знаком # и return в конце конфига
+
+```
+#
+[bbs-config]
+  <bbs-config>
+  >>> Your config here <<<
+#
+return
+```
+
+Расширенные возможности фильтрации вывода:
+- `display current-configuration | include vlan 123` - Найти по конкретному  
+- `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
+- `display current-configuration | begin vlan 123` - Найти по первому вхождению  
+- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге 
+> (VLAN заменить на интересующий параметр в конфиге)  
+
+Система позволяет использовать | **count** для отображения количества строк, | **section** для отображения вывода команды по разделам после использования режима фильтрации, | **ignore-case **для сопоставления строки символов без учета регистра и | no-more для отображения отфильтрованной выходной информации только на одном экране. | **count**, | **section**, | **ignore-case** и | **no-more** могут работать вместе со следующими режимами фильтрации.
+
+Подробнее:  
+- [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
+- [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
+
+
+### Отключить сервис
+`display service-port port 0/1/2 ont 3` - список сервисов
+
+> Может потребоваться предварительно удалить сервис-порты  
+
+`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
+
+Если выдает ошибку, и сервис не отключается   
+```cfg
+Failure: The service virtual port can not be deleted, because it is used by
+```
+На примере индекса 578 удалить сервис порт:  
+```
+btv
+igmp user delete service-port 578
+quit
+undo service-port 578
+```
+
+### Атрибуты ethernet порта
+**(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
+```cfg
+  ----------------------------------------------------------------------------
+  ONT ONT     ONT       Auto-neg Speed  Duplex Port   Flow    Native Priority
+      port    port-type          (Mbps)        switch control VLAN
+  ----------------------------------------------------------------------------
+  17  3       ETH       enable   auto   auto   on     off     1      0
+  ----------------------------------------------------------------------------
+```
+
+**Отключение ethernet порта**  
+**(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
+
+### DHCP
+
+#### Отключить DHCP
+**(config-if-gpon-0/1)#**`ont ipconfig 0 4 dhcp reset`
+
+#### Option 82
+[Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
+На коммутаторах SNR DHCP Option 82 может использоваться как с функционалом DHCP Snooping (ip dhcp snooping information option), так и с DHCP Relay (ip dhcp relay information option).
+
+> Важно! Одновременно включать DHCP Snooping Information Option и DHCP Relay Information Option нельзя!
+
+Option 82 состоит из двух suboptions:  
+- Agent Circuit ID - содержит информацию о том, с какого порта пришел запрос на коммутатор;
+- Agent Remote ID - идентификатор самого коммутатора.
+
+**Проверить option 82 на OLT**
+`display dhcp option82 config`
+```cfg
+  DHCP option82 is enabled
+  Maximum length of DHCP packet is 900 bytes
+  DHCP Sub-Option7 is disabled
+  DHCP Sub-Option90 is disabled
+  DHCP option82 transparent user-vlan: -
+```
+
+**Проверить option-82 на сервисном порту для ONT**  
+`display dhcp option82 service-port 26111`  
+```cfg
+  -------------------------------------------------------------------------
+  Service-  F /S /P   VPI   VCI   Flow        Flow           Option82
+  portID                          Type        Para
+  -------------------------------------------------------------------------
+     26111  0 /15/9   8     5     vlan        50             Enable
+  -------------------------------------------------------------------------
+```
+> Узнать сервисный порт командой `display service-port port 0/15/9 ont 8`
+
+**Включить option82 на сервисном порту для ONT**  
+`dhcp option82 service-port 26111 enable`  
+> не поможет при ошибке привязки к порту - Операция не выполнена: не найдена option82 в TR-069!
+
+### Перезагрузка и сброс ONT  
+
+Ресет (Полный сброс)  
+`(config-if-gpon-0/13)#ont factory-setting-restore 2 1`  
+
+Перезагрузка ONT  
+`(config-if-gpon-0/13)#ont reset 2 1`
+
+> Если нету маков TR-069, то удаленный сброс и перезагрузка работать не будут.  
 
 ### Активировать ONU на порту
 **(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
