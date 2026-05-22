@@ -1358,170 +1358,6 @@ return
 - [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
 - [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
-### Отключить сервис
-`display service-port port 0/1/2 ont 3` - список сервисов
-
-> Может потребоваться предварительно удалить сервис-порты  
-
-`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
-
-Если выдает ошибку, и сервис не отключается   
-```cfg
-Failure: The service virtual port can not be deleted, because it is used by
-```
-На примере индекса 578 удалить сервис порт:  
-```
-btv
-igmp user delete service-port 578
-quit
-undo service-port 578
-```
-
-### VoIP (POTS)
-
-На Huawei телефония вручную с OLT не настраивается в отличие от ZTE.  
-При поиске двойной регистрации обращать внимание на Original IP address, User agent, и Register time = 3600.  
-
-```cfg
-Для Huawei в поле User agent будет отображаться модель и прошивка модема например: User agent = HUAWEI-EchoLife HG8245H-256M/V3
-Однако для TS-4224 и MA670: User agent = eXosip/3.6.0
-```
-
-**Найти модем который поднимает телефонию через ARP**  
-```shell
-ping 10.165.104.151
-display arp 10.165.107.163
-```
-
-**Проверить состояние POTS(FXS) портов**
-**(config-if-gpon-0/9)#**`display ont port state 1 13 pots-port all`
-```cfg
-  ------------------------------------------------------------------------------
-   Port Physical Admin  Hook    Session    Service     Call          Service
-   ID   State    State  State   Type       State       State         Codec
-  ------------------------------------------------------------------------------
-   1    Normal   Unlock OnHook  Idle       InService   Idle          G711U
-   2    Normal   Unlock OnHook  Idle       LocalBlock  Deactivated   G711U
-  ------------------------------------------------------------------------------
-```
-
-При звонке Call State меняется на Ringing когда идет дозвон, в разговоре меняется на InCall  
-```cfg
- 2    Normal   Unlock OnHook  TwoWay     InService   Ringing       G711A
- 2    Normal   Unlock OffHook TwoWay     InService   InCall        G711U
-```
-
-На двух-диапазонных терминалах статус не отображается и выдает при нормальной работе:  
-
-Для TS-4224:  
-```cfg
-  ------------------------------------------------------------------------------
-   Port Physical Admin  Hook    Session    Service     Call          Service
-   ID   State    State  State   Type       State       State         Codec
-  ------------------------------------------------------------------------------
-   1    Normal   Unlock OnHook  Idle       -           -             Reserved
-  ------------------------------------------------------------------------------
-```
-
-Для MA670-U:  
-```
-  ------------------------------------------------------------------------------
-   Port Physical Admin  Hook    Session    Service     Call          Service
-   ID   State    State  State   Type       State       State         Codec
-  ------------------------------------------------------------------------------
-   1    Normal   Unlock OnHook  Idle       -           -             G711A
-  ------------------------------------------------------------------------------
-```
-
-**Проверить конфигурацию service-port под POTS:**  
-Найти в таблице сервисов нужный индекс командой (config)#`display service-port port 0/13/9 ont 1`  
-по VLAN ID и вывести по конкретному INDEX `display service-port 13673`  
-```cfg
-  -------------------------------------------------------------
-  Index               : 13673
-  VLAN ID             : 1225
-  VLAN attr           : common
-  Port type           : gpon
-  F/S/P               : 0/13/9
-  ONT ID              : 1
-  GEM port index      : 5
-  Flow type           : vlan
-  Flow para           : 50
-  TX                  : 205
-  Inbound table name  : VoIP-DOWN
-  RX                  : 205
-  Outbound table name : VoIP-DOWN
-  Admin status        : enable
-  State               : up
-  Label               : -
-  Priority            : -
-  PVC bundle          : no
-  Max MAC count       : 1023
-  Tag transform       : translate
-  Description         :
-  Remote description  :
-  Service-port bundle : -
-  Cos                 : -
-  Car-Group           : -
-  Static MAC          :
-  IP address          :
-  Stat. performance   : disable
-  Subscriber ID       : -
-  MAC authen          : no
-  -------------------------------------------------------------
-  Note: F--Frame, S--Slot, P--Port
-        v/e--vlan/encap
-        Dvlan--double vlan
-        pritag--priority-tagged,
-        ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
-        docs--docsis, CM--cable modem
-```
-> Обращать внимание на поле State должно быть в статусе Up, и Tag transform режим translate.  
-
-**Подробная статистика по статусу POTS для всего сплиттера:**  
-`display ont pots state 0/14/2`
-```cfg
-  ------------------------------------------------------------------------------
-  Port  ONT  Pots  Physical  Hook     Admin       Service
-  ID    ID   ID    State     State    State       State
-  ------------------------------------------------------------------------------
-  2     0    1     Normal    OnHook   Unlock      Registered
-  2     0    2     Normal    OnHook   Unlock      Registered
-  2     1    1     Normal    OnHook   Unlock      Registered
-  2     1    2     Normal    OnHook   Unlock      Initial
-  2     2    1     Normal    OnHook   Unlock      Initial
-  2     2    2     Normal    OnHook   Unlock      Initial
-  2     3    1     Normal    OnHook   Unlock      Initial
-  2     3    2     Normal    OnHook   Unlock      Initial
-  2     4    1     Normal    OnHook   Unlock      Initial
-  2     4    2     Normal    OnHook   Unlock      Initial
-  2     5    1     Normal    OnHook   Unlock      Registered
-  2     5    2     Normal    OnHook   Unlock      Registered
-  2     6    1     Normal    OnHook   Unlock      RegFail-Timeout
-  2     6    2     Normal    OnHook   Unlock      RegFail-Timeout
-  ------------------------------------------------------------------------------
-  Physical State: Normal          (14),   Fail           (0),    Invalid (0)
-  Hook State    : OnHook          (14),   OffHook        (0),    Invalid (0)
-  Admin State   : Unlock          (14),   Lock           (0),
-                  Shutdown        (0),    Invalid        (0)
-  Service State : Registered      (5),    InSession      (0),
-                  RegFail-ICMP    (0),    InvFail-ICMP   (0),
-                  RegFail-TCP     (0),    InvFail-TCP    (0),
-                  RegFail-Auth    (0),    InvFail-Auth   (0),
-                  RegFail-Timeout (2),    InvFail-Timeout(0),
-                  RegFail-Server  (0),    InvFail-Server (0),
-                  DisabledBySwitch(0),    Initial        (7),
-                  PortNotconfigure(0),    ConfigDone     (0),
-                  Invalid         (0)
-  ------------------------------------------------------------------------------
-```
-
-Не подымается телефония на ADSL:  
-`service-port vlan 1277 adsl 0/9/26 vpi 2 vci 35 rx-cttr 100 tx-cttr 100` - прописать VLAN  
-`(config)#dhcp option82 service-port 0/14/38 vpi 2 vci 35 enable` - прописать опцию 82  
-
-**Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
-> Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
 
 ### VLAN  
 
@@ -1685,6 +1521,24 @@ ReadMe:
 **Прописать VLAN на плате мультисервисом ADSL**  
 `multi-service-port vlan 125 adsl 0/11 0-63 vpi 5 vci 38 rx-cttr 6 tx-cttr 6`
 
+### Отключить сервис
+`display service-port port 0/1/2 ont 3` - список сервисов
+
+> Может потребоваться предварительно удалить сервис-порты  
+
+`(config)#undo service-port 578` и так каждую услугу их списка (Перед удалением список сохранить!   
+
+Если выдает ошибку, и сервис не отключается   
+```cfg
+Failure: The service virtual port can not be deleted, because it is used by
+```
+На примере индекса 578 удалить сервис порт:  
+```
+btv
+igmp user delete service-port 578
+quit
+undo service-port 578
+```
 
 ### Профили
 
@@ -1959,7 +1813,7 @@ The 'auto' means VPI/VCI autosense.
   Multicast flow statistic result: 8736(kbps)
 ```
 
-#### Добавить Multicast  
+**Добавить Multicast**    
 
 **Добавить мультикаст на PON**  
 ```cfg
@@ -1986,9 +1840,155 @@ The 'auto' means VPI/VCI autosense.
 ```
 > Применять если услуга активна но несколько программ из всех работают при просмотре, либо черный экран
 
-#### Удалить Multicast
+**Удалить Multicast**  
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642`  
+
+### VoIP (POTS)
+
+На Huawei телефония вручную с OLT не настраивается в отличие от ZTE.  
+При поиске двойной регистрации обращать внимание на Original IP address, User agent, и Register time = 3600.  
+
+```cfg
+Для Huawei в поле User agent будет отображаться модель и прошивка модема например: User agent = HUAWEI-EchoLife HG8245H-256M/V3
+Однако для TS-4224 и MA670: User agent = eXosip/3.6.0
+```
+
+**Найти модем который поднимает телефонию через ARP**  
+```shell
+ping 10.165.104.151
+display arp 10.165.107.163
+```
+
+**Проверить состояние POTS(FXS) портов**
+**(config-if-gpon-0/9)#**`display ont port state 1 13 pots-port all`
+```cfg
+  ------------------------------------------------------------------------------
+   Port Physical Admin  Hook    Session    Service     Call          Service
+   ID   State    State  State   Type       State       State         Codec
+  ------------------------------------------------------------------------------
+   1    Normal   Unlock OnHook  Idle       InService   Idle          G711U
+   2    Normal   Unlock OnHook  Idle       LocalBlock  Deactivated   G711U
+  ------------------------------------------------------------------------------
+```
+
+При звонке Call State меняется на Ringing когда идет дозвон, в разговоре меняется на InCall  
+```cfg
+ 2    Normal   Unlock OnHook  TwoWay     InService   Ringing       G711A
+ 2    Normal   Unlock OffHook TwoWay     InService   InCall        G711U
+```
+
+На двух-диапазонных терминалах статус не отображается и выдает при нормальной работе:  
+
+Для TS-4224:  
+```cfg
+  ------------------------------------------------------------------------------
+   Port Physical Admin  Hook    Session    Service     Call          Service
+   ID   State    State  State   Type       State       State         Codec
+  ------------------------------------------------------------------------------
+   1    Normal   Unlock OnHook  Idle       -           -             Reserved
+  ------------------------------------------------------------------------------
+```
+
+Для MA670-U:  
+```
+  ------------------------------------------------------------------------------
+   Port Physical Admin  Hook    Session    Service     Call          Service
+   ID   State    State  State   Type       State       State         Codec
+  ------------------------------------------------------------------------------
+   1    Normal   Unlock OnHook  Idle       -           -             G711A
+  ------------------------------------------------------------------------------
+```
+
+**Проверить конфигурацию service-port под POTS:**  
+Найти в таблице сервисов нужный индекс командой (config)#`display service-port port 0/13/9 ont 1`  
+по VLAN ID и вывести по конкретному INDEX `display service-port 13673`  
+```cfg
+  -------------------------------------------------------------
+  Index               : 13673
+  VLAN ID             : 1225
+  VLAN attr           : common
+  Port type           : gpon
+  F/S/P               : 0/13/9
+  ONT ID              : 1
+  GEM port index      : 5
+  Flow type           : vlan
+  Flow para           : 50
+  TX                  : 205
+  Inbound table name  : VoIP-DOWN
+  RX                  : 205
+  Outbound table name : VoIP-DOWN
+  Admin status        : enable
+  State               : up
+  Label               : -
+  Priority            : -
+  PVC bundle          : no
+  Max MAC count       : 1023
+  Tag transform       : translate
+  Description         :
+  Remote description  :
+  Service-port bundle : -
+  Cos                 : -
+  Car-Group           : -
+  Static MAC          :
+  IP address          :
+  Stat. performance   : disable
+  Subscriber ID       : -
+  MAC authen          : no
+  -------------------------------------------------------------
+  Note: F--Frame, S--Slot, P--Port
+        v/e--vlan/encap
+        Dvlan--double vlan
+        pritag--priority-tagged,
+        ppp--pppoe, ip--ipoe, ip4--ipv4oe, ip6--ipv6oe
+        docs--docsis, CM--cable modem
+```
+> Обращать внимание на поле State должно быть в статусе Up, и Tag transform режим translate.  
+
+**Подробная статистика по статусу POTS для всего сплиттера:**  
+`display ont pots state 0/14/2`
+```cfg
+  ------------------------------------------------------------------------------
+  Port  ONT  Pots  Physical  Hook     Admin       Service
+  ID    ID   ID    State     State    State       State
+  ------------------------------------------------------------------------------
+  2     0    1     Normal    OnHook   Unlock      Registered
+  2     0    2     Normal    OnHook   Unlock      Registered
+  2     1    1     Normal    OnHook   Unlock      Registered
+  2     1    2     Normal    OnHook   Unlock      Initial
+  2     2    1     Normal    OnHook   Unlock      Initial
+  2     2    2     Normal    OnHook   Unlock      Initial
+  2     3    1     Normal    OnHook   Unlock      Initial
+  2     3    2     Normal    OnHook   Unlock      Initial
+  2     4    1     Normal    OnHook   Unlock      Initial
+  2     4    2     Normal    OnHook   Unlock      Initial
+  2     5    1     Normal    OnHook   Unlock      Registered
+  2     5    2     Normal    OnHook   Unlock      Registered
+  2     6    1     Normal    OnHook   Unlock      RegFail-Timeout
+  2     6    2     Normal    OnHook   Unlock      RegFail-Timeout
+  ------------------------------------------------------------------------------
+  Physical State: Normal          (14),   Fail           (0),    Invalid (0)
+  Hook State    : OnHook          (14),   OffHook        (0),    Invalid (0)
+  Admin State   : Unlock          (14),   Lock           (0),
+                  Shutdown        (0),    Invalid        (0)
+  Service State : Registered      (5),    InSession      (0),
+                  RegFail-ICMP    (0),    InvFail-ICMP   (0),
+                  RegFail-TCP     (0),    InvFail-TCP    (0),
+                  RegFail-Auth    (0),    InvFail-Auth   (0),
+                  RegFail-Timeout (2),    InvFail-Timeout(0),
+                  RegFail-Server  (0),    InvFail-Server (0),
+                  DisabledBySwitch(0),    Initial        (7),
+                  PortNotconfigure(0),    ConfigDone     (0),
+                  Invalid         (0)
+  ------------------------------------------------------------------------------
+```
+
+Не подымается телефония на ADSL:  
+`service-port vlan 1277 adsl 0/9/26 vpi 2 vci 35 rx-cttr 100 tx-cttr 100` - прописать VLAN  
+`(config)#dhcp option82 service-port 0/14/38 vpi 2 vci 35 enable` - прописать опцию 82  
+
+**Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
+> Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
 
 ### DHCP
 
