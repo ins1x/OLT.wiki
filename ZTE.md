@@ -144,7 +144,29 @@ ONU interface:         gpon-onu_1/12/7:2
 213062              4211
 ```
 
-### MAC-адреса 
+### Маршрутизация
+
+#### Трафик
+`show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
+```cfg
+ONU statistic:
+   Input rate :                332 Bps                3 pps
+   Output rate:                859 Bps                7 pps
+   Input bandwidth throughput :0.0%
+   Output bandwidth throughput: N/A
+Interface peak rate:
+   Input peak rate :           14818459 Bps            11727 pps
+   Output peak rate:           28246961 Bps            45669 pps
+Total statistic:
+  Input:
+    Bytes:570473112402         Packets:2622924893
+  Output:
+    Bytes:2574412910108        Packets:3352992688
+```
+
+> 1 Mbps = 1000000 bps
+
+#### MAC-адреса 
 `show mac gpon onu gpon-onu_1/6/3:25` 
 ```cfg
 Total mac address : 2
@@ -167,7 +189,7 @@ f864.XXXX.b3c1   1222   Dynamic   gpon-onu_1/6/3:1         vport 3
 f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 ```
 
-### Wi-fi
+#### Wi-fi
 `show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
 
 **Cвязка wifi-lan**  
@@ -196,28 +218,6 @@ config t
 pon-onu-mng gpon_1/1/8:5
 (gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
 ```
-
-### Маршрутизация
-
-#### Трафик
-`show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
-```cfg
-ONU statistic:
-   Input rate :                332 Bps                3 pps
-   Output rate:                859 Bps                7 pps
-   Input bandwidth throughput :0.0%
-   Output bandwidth throughput: N/A
-Interface peak rate:
-   Input peak rate :           14818459 Bps            11727 pps
-   Output peak rate:           28246961 Bps            45669 pps
-Total statistic:
-  Input:
-    Bytes:570473112402         Packets:2622924893
-  Output:
-    Bytes:2574412910108        Packets:3352992688
-```
-
-> 1 Mbps = 1000000 bps
 
 #### Пинг, трассировка, ARP
 **ping с OLT**  
