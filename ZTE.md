@@ -522,143 +522,6 @@ end
 ```
 > vid 2023 - влан рррое
 
-### Удалить/Снять услугу с порта
-Снять PPPoE  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#pon-on-mng
-(gpon-onu-mng)#no pppoe 1
-```
-
-**Снять IMS**  
-```cfg
-conf t
-pon-onu-mng gpon-onu_1/3/1:1
-no sip-user pots_0/1
-```
-
-**Снять IPTV**  
-```cfg
-conf t
-no vlan port eth_0/2 mode
-no vlan port eth_0/2 vlan 1000
-```
-
-### Настроить порт на услугу
-
-Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
-```
-  ==Configured by profile: ZTEG-F660==
-  service PPPoE gemport 1 iphost 1 vlan 10
-  service IPTV gemport 2 vlan 20
-  service HomeWifi gemport 3 vlan 30
-  service TR069 gemport 4 iphost 3 vlan 40
-  service VOIP gemport 5 iphost 2 vlan 50
-  service Ohrana gemport 6 vlan 60
-```
-
-**IPTV**
-- vlan 20 для блока  Splitter_ZTE_C300M
-- vlan 1000 для блока Splitter_ZTE_C300
-
-**4-й порт на Internet (vlan может отличаться в зависимости от OLT)**   
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 10
-end
-```
-
-**4-й порт на IPTV + multicast**  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 
-(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
-(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
-(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
-end
-```
-
-**4-й порт на IPTV + multicast(Вариант 2)**  
-
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 либо (gpon-onu-mng)#vlan port eth_0/4 vlan 1000
-(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
-(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
-(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
-end
-```
-
-**Заблокировать порт 3**  
-```cfg
-#config t
-(config)#pon-onu-mng gpon-onu_1/4/1:2
-(gpon-onu-mng)#interface eth eth_0/3 state lock
-```
-
-**Разблокировать порт 3**  
-```cfg
-#config t
-(config)#pon-onu-mng gpon-onu_1/4/1:2
-(gpon-onu-mng)#interface eth eth_0/3 state unlock
-```
-
-> Не забыть добавить Multicast если его нету
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-(gpon-onu-mng)#multicast vlan add vlanlist 1000 – если мультикаста нет вообще
-(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
-end
-```
-
-**Удалить услугу с 4-го порта**  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-no vlan port eth_0/4 mode
-no vlan port eth_0/4 vlan 1000
-end
-```
-
-**Снять DHCP с 4-го порта**  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-dhcp-ip ethuni eth_0/4 from-internet
-end
-```
-
-**Вернуть DHCP на 4-й порт**  
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/7/4:18
-dhcp-ip ethuni eth_0/4 from-onu
-end
-```
-
-**Перезапусе DHCP клиента на ONU**
-```cfg
-conf t
-(config)#pon-onu-mng gpon-onu_1/2/1:3
-(gpon-onu-mng)#ip-host 3 dhcp-enable false ping-response false traceroute-response false
-(gpon-onu-mng)#ip-host 3 dhcp-enable true ping-response true traceroute-response true
-end
-```
-> ip-host 1 заменить на соответствующий из конфига ONU (show onu running config)
-
-**Настроить 2-й порт под VPN (ВК)**  
-```cfg
-#conf t
-vlan port eth_0/2 mode tag vlan 100 pri 4
-dhcp-ip ethuni eth_0/2 from-internet
-end
-```
-
 ### Выключить/включить логический порт на OLT
 **Включить**  
 ```cfg
@@ -874,6 +737,144 @@ UpdateMode : Bot
 ```
 
 ## Конфигурация сервисов
+
+### Отключить услугу
+Снять PPPoE  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#pon-on-mng
+(gpon-onu-mng)#no pppoe 1
+```
+
+**Снять IMS**  
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/3/1:1
+no sip-user pots_0/1
+```
+
+**Снять IPTV**  
+```cfg
+conf t
+no vlan port eth_0/2 mode
+no vlan port eth_0/2 vlan 1000
+```
+
+### Настроить порт на услугу
+
+Сперва проверить конфиг `show onu running config gpon-onu_1/7/4:18` и найти нужный VLAN услуги
+```
+  ==Configured by profile: ZTEG-F660==
+  service PPPoE gemport 1 iphost 1 vlan 10
+  service IPTV gemport 2 vlan 20
+  service HomeWifi gemport 3 vlan 30
+  service TR069 gemport 4 iphost 3 vlan 40
+  service VOIP gemport 5 iphost 2 vlan 50
+  service Ohrana gemport 6 vlan 60
+```
+
+**IPTV**
+- vlan 20 для блока  Splitter_ZTE_C300M
+- vlan 1000 для блока Splitter_ZTE_C300
+
+**4-й порт на Internet (vlan может отличаться в зависимости от OLT)**   
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 10
+end
+```
+
+**4-й порт на IPTV + multicast**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 
+(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
+end
+```
+
+**4-й порт на IPTV + multicast(Вариант 2)**  
+
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#vlan port eth_0/4 mode tag vlan 20 либо (gpon-onu-mng)#vlan port eth_0/4 vlan 1000
+(gpon-onu-mng)#vlan port eth_0/4 mode hybrid def-vlan 1000 def-prio 4
+(gpon-onu-mng)#dhcp-ip ethuni eth_0/4 from-internet
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
+end
+```
+
+**Заблокировать порт 3**  
+```cfg
+#config t
+(config)#pon-onu-mng gpon-onu_1/4/1:2
+(gpon-onu-mng)#interface eth eth_0/3 state lock
+```
+
+**Разблокировать порт 3**  
+```cfg
+#config t
+(config)#pon-onu-mng gpon-onu_1/4/1:2
+(gpon-onu-mng)#interface eth eth_0/3 state unlock
+```
+
+> Не забыть добавить Multicast если его нету
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+(gpon-onu-mng)#multicast vlan add vlanlist 1000 – если мультикаста нет вообще
+(gpon-onu-mng)#multicast vlan tag-strip port eth_0/4 enable
+end
+```
+
+**Удалить услугу с 4-го порта**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+no vlan port eth_0/4 mode
+no vlan port eth_0/4 vlan 1000
+end
+```
+
+**Снять DHCP с 4-го порта**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+dhcp-ip ethuni eth_0/4 from-internet
+end
+```
+
+**Вернуть DHCP на 4-й порт**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/7/4:18
+dhcp-ip ethuni eth_0/4 from-onu
+end
+```
+
+**Перезапусе DHCP клиента на ONU**
+```cfg
+conf t
+(config)#pon-onu-mng gpon-onu_1/2/1:3
+(gpon-onu-mng)#ip-host 3 dhcp-enable false ping-response false traceroute-response false
+(gpon-onu-mng)#ip-host 3 dhcp-enable true ping-response true traceroute-response true
+end
+```
+> ip-host 1 заменить на соответствующий из конфига ONU (show onu running config)
+
+**Настроить 2-й порт под VPN (ВК)**  
+```cfg
+#conf t
+vlan port eth_0/2 mode tag vlan 100 pri 4
+dhcp-ip ethuni eth_0/2 from-internet
+end
+```
+
 ### IPTV (Multicast)
 
 **Проверить мультикаст**  
