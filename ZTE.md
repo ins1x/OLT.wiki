@@ -962,7 +962,7 @@ gpon-onu_1/9/7:15:2
 
 ### VoIP (POTS)
 
-#### Статус линии
+**Статус линии**  
 `show gpon remote-onu voip-linestatus gpon-onu_1/9/3:18`
 ```cfg
 
@@ -985,7 +985,7 @@ Call dest address 1:0
                   2:0
 ```
 
-#### Настроить телефонию на порт 
+**Настроить телефонию на порт**   
 ```cfg
 conf t
 pon-onu-mng gpon-onu_1/7/4:20
@@ -1008,13 +1008,13 @@ pon-onu-mng gpon-onu_1/7/4:20
 service VOIP gemport 5 iphost 2 vlan 50
 ```
 
-#### Снять телефонию с порта 
+**Снять телефонию с порта**   
 ```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1
 ``` 
 
-#### Двойная регистрация
+**Двойная регистрация**
 Проверить по ARP-кэш таблице `show arp` либо `show arp 10.65.0.1` можно указывать без IP  
 ```cfg
 show arp 
