@@ -214,6 +214,21 @@
 `(config)#display statistics performance 0/9/20 last-24hours` (либо current-24hours)  
 Count of line initialization attempts: 0 - число указывает количество разрывов  
 
+**Предупреждения c ONT (для GPON)**  
+**(config-if-gpon-0/1)#**`display ont alarm-state 7 26`
+```
+  ---------------------------------------------------------------------
+  F/S/P              : 0/1/7
+  ---------------------------------------------------------------------
+  ONT ID             : 26
+  Active Alarm List  :
+  (1)The loss of signals occurs on the ethernet port of the ONT(ETH
+      Port ID:1)
+  (2)The loss of signals occurs on the ethernet port of the ONT(ETH
+      Port ID:2)
+  ---------------------------------------------------------------------
+```
+
 #### Оптические параметры
 **(config-if-gpon-0/4)#**`display ont optical-info 9 2` - оптические параметры ONT 
 ```cfg
@@ -421,22 +436,6 @@ Count of line initialization attempts: 0 - число указывает кол�
 - Если Run state offline, возможно оборудование выключено либо повреждена физическая линия или оптический модуль. 
 - Если состояние конфигурации (onfig state) не выполняется, возможно сконфигурированные возможности ONU превышают фактические возможности. В этом случае выполните команду display ont failed-configuration в режиме диагностики (diagnose), чтобы проверить причину сбоя.
 - Если ONU Match state failed то профиль связанный с ONT не соответствует фактическим возможностям. В этом случае выполните команду display ont capability, чтобы узнать фактические возможности ONU, а затем выберите один из следующих режимов для изменения конфигурации ONU. Создайте соответствующий профиль ONU в соответствии с фактическими возможностями ONU, а затем выполните команду ont modify для изменения данных конфигурации ONU. Измените профиль ONU в соответствии с фактическими возможностями ONU и сохраните изменения. 
-
-### Предупреждения c ONT
-
-**(config-if-gpon-0/1)#**`display ont alarm-state 7 26`
-```
-  ---------------------------------------------------------------------
-  F/S/P              : 0/1/7
-  ---------------------------------------------------------------------
-  ONT ID             : 26
-  Active Alarm List  :
-  (1)The loss of signals occurs on the ethernet port of the ONT(ETH
-      Port ID:1)
-  (2)The loss of signals occurs on the ethernet port of the ONT(ETH
-      Port ID:2)
-  ---------------------------------------------------------------------
-```
 
 ### Список MAC
 **(config)#**`display mac-address port 0/5/4 ont 9`  
@@ -2076,14 +2075,13 @@ The 'auto' means VPI/VCI autosense.
 display temperature 0/1
 display cpu 0/1
 ```
-
 Информация о версии и патчах:  
 ```cfg
 display version
 display patch all
 display io-packetfile information
 ```
-
+### Расширенная настройка
 **Option 82** 
 [Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
 На коммутаторах SNR DHCP Option 82 может использоваться как с функционалом DHCP Snooping (ip dhcp snooping information option), так и с DHCP Relay (ip dhcp relay information option).
