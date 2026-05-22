@@ -187,40 +187,6 @@ f864.XXXX.b3c1   1222   Dynamic   gpon-onu_1/6/3:1         vport 3
 f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 ```
 
-### Посмотреть трафик
-`show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
-```cfg
-ONU statistic:
-   Input rate :                332 Bps                3 pps
-   Output rate:                859 Bps                7 pps
-   Input bandwidth throughput :0.0%
-   Output bandwidth throughput: N/A
-Interface peak rate:
-   Input peak rate :           14818459 Bps            11727 pps
-   Output peak rate:           28246961 Bps            45669 pps
-Total statistic:
-  Input:
-    Bytes:570473112402         Packets:2622924893
-  Output:
-    Bytes:2574412910108        Packets:3352992688
-```
-
-> 1 Mbps = 1000000 bps
-### PPPoE
-`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
-```cfg
-hostid:             1
-  NAT:              enable
-  Mode:             auto
-  Connect:          always
-  Release timer:    1200 (s)
-  Username:         170XXXXXXXX0001@beltel.by
-  Password:         123456789
-  Status:           unconfigured
-  Online duration:  0 (s)
-```
-
-
 ### Wi-fi
 `show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
 
@@ -252,6 +218,26 @@ pon-onu-mng gpon_1/1/8:5
 ```
 
 ### Маршрутизация
+
+### Трафик
+`show interface gpon-onu_1/4/2:9` посмотреть трафик, скорость, загрузку канала  
+```cfg
+ONU statistic:
+   Input rate :                332 Bps                3 pps
+   Output rate:                859 Bps                7 pps
+   Input bandwidth throughput :0.0%
+   Output bandwidth throughput: N/A
+Interface peak rate:
+   Input peak rate :           14818459 Bps            11727 pps
+   Output peak rate:           28246961 Bps            45669 pps
+Total statistic:
+  Input:
+    Bytes:570473112402         Packets:2622924893
+  Output:
+    Bytes:2574412910108        Packets:3352992688
+```
+
+> 1 Mbps = 1000000 bps
 
 #### Пинг, трассировка, ARP
 **ping с OLT**  
@@ -719,6 +705,20 @@ end
 > Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
 
 ### PPPoE
+
+`show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
+```cfg
+hostid:             1
+  NAT:              enable
+  Mode:             auto
+  Connect:          always
+  Release timer:    1200 (s)
+  Username:         170XXXXXXXX0001@beltel.by
+  Password:         123456789
+  Status:           unconfigured
+  Online duration:  0 (s)
+```
+
 **Настройка в router**   
 ```cfg
 #conf t
