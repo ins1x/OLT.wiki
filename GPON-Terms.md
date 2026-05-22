@@ -59,6 +59,20 @@ Alloc-ID по умолчанию используется для передач�
 - Восходящий сигнал (upstream) – 1310 нм.
 - Сигнал CATV – 1550 нм.
 
+Сравнение классов GPON Class B+ vs. Class C+ vs. Class C++
+
+Выбор правильного класса трансивера — это стратегическое решение, которое влияет как на капитальные затраты, так и на охват сети. В то время как B+ является стандартом, C+ и C++ предлагают более высокие бюджеты для больших расстояний или более высоких коэффициентов разделения.
+
+| Feature | Class B+ (ZTE) | Class C+ (ZTE) | Class C++ (ZTE) |
+| -- | -- | -- | -- |
+| Max Launch Power | +5 dBm | +7 dBm | +10 dBm |
+| Receiver Sensitivity | -28 dBm | -32 dBm | -35 dBm |
+| Optical Link Budget | 28.5 dB | 32 dB | 35 dB |
+| Max Split Ratio | 1:64 | 1:128 | 1:128 (Long Reach) |
+| Typical Distance | 20 km | 30 km | 40 km+ |
+| Cost Profile | Economical | Mid-Range | Premium |
+| Primary Use Case | Urban/Suburban FTTH | Rural / High-Density | Long-haul / Deep Rural |
+
 ## Потоки
 
 **Upstream** - Направление передачи данных от абонента (ONU/ONT) к OLT.   
