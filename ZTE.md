@@ -1063,7 +1063,7 @@ pon-onu-mng gpon_1/1/8:5
 ## Проверка состояния OLT
 
 Проверить состояние плат (поиск зависших)  
-`show card`
+`show card`  
 ```cfg
 Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 -------------------------------------------------------------------------------
@@ -1071,6 +1071,15 @@ Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
 1    1     1    GTGH    GTGHG    16    140901  V4.3P7          INSERVICE
 1    1     2    SCXN    SCXN     4     120902  V4.3P7          STANDBY 
 ```
+
+`show subcard` (subcard - для плат управления)   
+```cfg
+Rack Shelf Slot Sub CfgType RealType Status
+----------------------------------------------
+ 1     1    3    1    UCDC/1  HWONLINE
+ 1     1    4    1    UCDC/1  HWONLINE
+```
+
 > inservice - все в норме, hwonline - плата зависла.
 
 Типы модулей:  
@@ -1182,7 +1191,14 @@ Slot   Temperature(Celsius scale)
 [Протокол Spanning Tree Protocol (STP)](https://www.nsc-com.com/support/more/principle-of-protocols-stp-rstp) является одним из наиболее широко используемых методов предотвращения петель в сетях Ethernet. STP работает путем выявления и блокировки избыточных путей, гарантируя, что между любыми двумя узлами будет только один активный путь. При обнаружении петли STP автоматически отключает избыточный путь, предотвращая возникновение сетевых проблем из-за петли.
 
 Проверить включено ли обнаружение на OLT:  
-`show pon-loopback-detection`  
+`show pon-loopback-detection` либо `show loop-detection global`  
+```cfg
+LoopDetectSwitch:disable
+AutoShutdownSwitch:disable
+ActiveDetect:disable
+AutoCheckTime:10(s)
+LoopDetectInterval:120(s) 
+```
 
 **Как устранить неполадки в порту PON, который не обнаруживает ONT на OLT ZTE**  
 Сначала проверьте оптическую мощность и состояние сигнала порта PON с помощью команды `show interface gpon-olt_1/1/1 optical`. Нормальная мощность приема должна быть в диапазоне от -8 дБм до -28 дБм. Затем проверьте, не отключен ли порт административно, с помощью команды `show interface gpon-olt_1/1/1 status` — если он отключен, используйте команду `interface gpon-olt_1/1/1`, а затем 'no shutdown'. После этого подтвердите режим регистрации ONU: 'show pon-onu-cfg', чтобы убедиться, что серийный номер (SN) или пароль ONU добавлены. Наконец, протестируйте с заведомо исправным ONU ZTE на конце оптоволоконного кабеля, чтобы выявить проблемы физического уровня.
