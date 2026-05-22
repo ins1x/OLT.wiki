@@ -422,7 +422,8 @@ exit
 
 ## Управление ONT
 
-### Выключить/включить логический порт на OLT
+### Аттрибуты порта
+**Выключить/включить логический порт на OLT**  
 **Включить**  
 ```cfg
 #conf t
@@ -437,7 +438,7 @@ exit
 (config-if)#no shutdown 
 ```
 
-### Выключить/включить порт Ethernet на ONT
+**Выключить/включить порт Ethernet на ONT**  
 ```cfg
 config t
 Enter configuration commands, one per line.  End with CTRL/Z.
@@ -1027,8 +1028,8 @@ service VOIP gemport 5 iphost 2 vlan 50
 (gpon-onu-mng)#no sip-user pots_0/1
 ``` 
 
-#### Двойная регистрация, проверить по ARP таблице
-`show arp` либо `show arp 10.65.0.1` можно указывать без IP  
+#### Двойная регистрация
+Проверить по ARP-кэш таблице `show arp` либо `show arp 10.65.0.1` можно указывать без IP  
 ```cfg
 show arp 
      IP                    Hardware               External Internal
