@@ -243,7 +243,7 @@ show arp
 10.65.0.2        -     4cac.0add.e3eb  vlan133      133     N/A
 ```
 
-#### IP, DNS, Gateway (Маршрутизация) 
+#### WAN 
 `show gpon remote-onu ip-host gpon-onu_1/17/4:1` 
 ```cfg
 Host ID:            1
@@ -287,7 +287,7 @@ DomainName:
 
 > Для MA670 не будет отображать корректно данные для интернета, будут стоять 0.0.0.0 даже при верно настроенном оборудовании!
 
-**Firewall**  
+#### Firewall  
 `show gpon remote-onu firewall gpon-onu_1/9/3:18`  
 ```
 State:disable
