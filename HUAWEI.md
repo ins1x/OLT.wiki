@@ -1233,43 +1233,7 @@ ont modify <port> <ont-id> sn "new-sn"
 
 > на olt huawei можно поменять зарегистрированный sn без полной перерегистрации (все настроенные услуги service-port останутся)
 
-## Конфигурация ONT  
-
-При ручном добавлении ONU к OLT необходимо привязать профиль ONU. Профиль ONU определяет тип и количество портов ONU, а также некоторые атрибуты GPON.
-Заполните правильные значения, которые поддерживает ONU. Если вы не знаете, сколько tcont и gemport поддерживает ONU, вы можете использовать значения по умолчанию. Их достаточно для всех служб.
-
-**(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
-Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
-```cfg
-[gpon]
-  <gpon-0/2>
- interface gpon 0/2
- ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
-```
-
-> не забывать разделять секции знаком # и return в конце конфига
-
-```
-#
-[bbs-config]
-  <bbs-config>
-  >>> Your config here <<<
-#
-return
-```
-
-Расширенные возможности фильтрации вывода:
-- `display current-configuration | include vlan 123` - Найти по конкретному  
-- `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
-- `display current-configuration | begin vlan 123` - Найти по первому вхождению  
-- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге 
-> (VLAN заменить на интересующий параметр в конфиге)  
-
-Система позволяет использовать | **count** для отображения количества строк, | **section** для отображения вывода команды по разделам после использования режима фильтрации, | **ignore-case **для сопоставления строки символов без учета регистра и | no-more для отображения отфильтрованной выходной информации только на одном экране. | **count**, | **section**, | **ignore-case** и | **no-more** могут работать вместе со следующими режимами фильтрации.
-
-Подробнее:  
-- [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
-- [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
+## Управление ONT  
 
 ### Атрибуты ethernet порта
 **(config-if-gpon-0/2)#**`display ont port attribute 10 18 eth 3` Посмотреть статус порта
@@ -1358,6 +1322,43 @@ return
 ```
 
 ## Конфигурация сервисов  
+
+### Конфигурация ONU
+При ручном добавлении ONU к OLT необходимо привязать профиль ONU. Профиль ONU определяет тип и количество портов ONU, а также некоторые атрибуты GPON.
+Заполните правильные значения, которые поддерживает ONU. Если вы не знаете, сколько tcont и gemport поддерживает ONU, вы можете использовать значения по умолчанию. Их достаточно для всех служб.
+
+**(config)#**`display current-configuration ont 0/2/14 0` - конфигурация ONT  
+Общая часть для всех конфигураций, содержит информацию для регистрации (Меняется серийный, слот и порт ONT) 
+```cfg
+[gpon]
+  <gpon-0/2>
+ interface gpon 0/2
+ ont add 14 0 sn-auth "4450445XXXXXXXXX" omci ont-lineprofile-id 2001 ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+```
+
+> не забывать разделять секции знаком # и return в конце конфига
+
+```
+#
+[bbs-config]
+  <bbs-config>
+  >>> Your config here <<<
+#
+return
+```
+
+Расширенные возможности фильтрации вывода:
+- `display current-configuration | include vlan 123` - Найти по конкретному  
+- `display current-configuration | exclude 123` - Найти все вхождения кроме указанного   
+- `display current-configuration | begin vlan 123` - Найти по первому вхождению  
+- `display current-configuration | include vlan | count` - Подсчитать сколько вхождений в конфиге 
+> (VLAN заменить на интересующий параметр в конфиге)  
+
+Система позволяет использовать | **count** для отображения количества строк, | **section** для отображения вывода команды по разделам после использования режима фильтрации, | **ignore-case **для сопоставления строки символов без учета регистра и | no-more для отображения отфильтрованной выходной информации только на одном экране. | **count**, | **section**, | **ignore-case** и | **no-more** могут работать вместе со следующими режимами фильтрации.
+
+Подробнее:  
+- [displaying-the-command-output](https://support.huawei.com/enterprise/en/doc/EDOC1000041694/d8a0608f/displaying-the-command-output)  
+- [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
 ### Отключить сервис
 `display service-port port 0/1/2 ont 3` - список сервисов
