@@ -1,4 +1,56 @@
+### Состояние ONU на сплиттере  
 
+`show gpon onu state gpon-olt_1/6/3`
+```cfg
+OnuIndex               Admin State  OMCC State   O7 State     Phase State
+----------------------------------------------------------------------------
+gpon-onu_1/13/5:1      enable       enable       operation    working
+gpon-onu_1/13/5:2      enable       disable      unknown      LOS
+gpon-onu_1/13/5:3      enable       disable      unknown      OffLine
+```
+* working - рабочие абоненты
+* LOS - горит LOS на модеме
+* DyingGasp - ушел по питанию
+* Offline - модем выключен
+
+Список оборудования по сплиттеру  
+`show gpon onu baseinfo gpon-olt_1/14/11`
+```cfg
+OnuIndex            Type        Mode    AuthInfo                State
+-------------------------------------------------------------------------------
+gpon-onu_1/14/11:1  ZTEG-F620   sn      SN:ZTEGCXXXXXXX         ready
+gpon-onu_1/14/11:2  ZTEG-F660   sn      SN:ZTEGCXXXXXXX         ready
+gpon-onu_1/14/11:3  MA670       sn      SN:DPDP4XXXXXXX         ready
+gpon-onu_1/14/11:4  MA670V3-U   sn      SN:DPDPCXXXXXXX         ready
+```
+
+### Оптические параметры линии
+
+Оптические параметры ONU на сплиттере:  
+
+`show pon power onu-rx gpon-olt_1/2/4` 
+```cfg
+Onu                 Rx power
+------------------------------------
+gpon-onu_1/13/5:1   -19.508(dbm)
+gpon-onu_1/13/5:2   -24.686(dbm)
+```
+
+Возможные варианты использования вместо onu-rx: 
+- olt-rx       Show PON OLT Rx power
+- olt-tx       Show PON OLT Tx power
+- onu-rx       Show PON ONU Rx power
+- onu-tx       Show PON ONU Tx power
+
+Оптические параметры между ONU и OLT (затухание)  
+
+`show pon power attenuation gpon-onu_1/15/7:2`
+```cfg
+           OLT                  ONU              Attenuation
+--------------------------------------------------------------------------
+ up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
+ down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
+```
 
 ##  Информация по ONU 
 
@@ -1013,63 +1065,7 @@ pon-onu-mng gpon_1/1/8:5
 
 ## Проверка состояния OLT
 
-### Состояние ONU на сплиттере  
-
-`show gpon onu state gpon-olt_1/6/3`
-```cfg
-OnuIndex               Admin State  OMCC State   O7 State     Phase State
-----------------------------------------------------------------------------
-gpon-onu_1/13/5:1      enable       enable       operation    working
-gpon-onu_1/13/5:2      enable       disable      unknown      LOS
-gpon-onu_1/13/5:3      enable       disable      unknown      OffLine
-```
-* working - рабочие абоненты
-* LOS - горит LOS на модеме
-* DyingGasp - ушел по питанию
-* Offline - модем выключен
-
-Список оборудования по сплиттеру  
-`show gpon onu baseinfo gpon-olt_1/14/11`
-```cfg
-OnuIndex            Type        Mode    AuthInfo                State
--------------------------------------------------------------------------------
-gpon-onu_1/14/11:1  ZTEG-F620   sn      SN:ZTEGCXXXXXXX         ready
-gpon-onu_1/14/11:2  ZTEG-F660   sn      SN:ZTEGCXXXXXXX         ready
-gpon-onu_1/14/11:3  MA670       sn      SN:DPDP4XXXXXXX         ready
-gpon-onu_1/14/11:4  MA670V3-U   sn      SN:DPDPCXXXXXXX         ready
-```
-
-### Оптические параметры линии
-
-Оптические параметры ONU на сплиттере:  
-
-`show pon power onu-rx gpon-olt_1/2/4` 
-```cfg
-Onu                 Rx power
-------------------------------------
-gpon-onu_1/13/5:1   -19.508(dbm)
-gpon-onu_1/13/5:2   -24.686(dbm)
-```
-
-Возможные варианты использования вместо onu-rx: 
-- olt-rx       Show PON OLT Rx power
-- olt-tx       Show PON OLT Tx power
-- onu-rx       Show PON ONU Rx power
-- onu-tx       Show PON ONU Tx power
-
-Оптические параметры между ONU и OLT (затухание)  
-
-`show pon power attenuation gpon-onu_1/15/7:2`
-```cfg
-           OLT                  ONU              Attenuation
---------------------------------------------------------------------------
- up      Rx :-21.742(dbm)      Tx:2.253(dbm)        23.995(dB)
- down    Tx :3.417(dbm)        Rx:-19.208(dbm)      22.625(dB)
-```
-
-### Проверка состояния плат
-
-Состояние плат (поиск зависших)  
+Проверить состояние плат (поиск зависших)  
 `show card`
 ```cfg
 Rack Shelf Slot CfgType RealType Port  HardVer SoftVer         Status
@@ -1093,7 +1089,48 @@ Mem-Usage     : 55%       Mem-Alarm-Threshold : 100%
 Uptime        : 259 Day , 11 Hours , 16 Minutes , 57 Second
 ```
 
-### Загрузка OLT и температура
+Информация по модулю  
+
+`show interface optical-module-info gpon-olt_1/1/1` - подробная информация по оптическому модулю
+```cfg
+Optical module information:gpon-olt_1/2/1
+Basic-info:
+ Vendor-Name    : EOPTOLINK INC
+ Vendor-Pn      : EOLSGT35DZTE1DM
+ Vendor-Sn      : SH8R868045
+ Version-Lev    : 1.0
+ Production-Date: 170919
+ Module-Type    : SFP/SFP+
+ Wavelength     : 1490      (nm)
+ Connector      : SC
+ OTDR           : NON-OTDR
+ OTDR-Version   : N/A
+ Fiber-Type     : N/A
+ Class          : GPON/C+
+ Trans-Distance : 20(km)
+ Material-Number: N/A
+ Register-Data  : N/A
+Diagnostic-info:
+ RxPower        : N/A  TxPower      : 4.785(dbm)
+ TxBias-Current : 30.566    (mA)
+ Laser-Rate   : 25(100Mb/s)
+ Temperature    : 30.566    (c)
+ Supply-Vol   : 3.249(v)
+Alarm-thresh:
+ RxPower-Upper    : 3  (dbm)
+ RxPower-Lower    : -34(dbm)
+ TxPower-Upper    : 9  (dbm)
+ TxPower-Lower    : -14(dbm)
+ Bias-Upper       : 131(mA)
+ Bias-Lower       : 0  (mA)
+ Voltage-Upper    : 7  (v)
+ Voltage-Lower    : 0  (v)
+ Temperature-Upper: 90 (c)
+ Temperature-Lower: -45(c)
+ Configuration-Module-Class: N/A
+```
+
+Загрузка OLT и температура  
 `show processor` - загрузка процессора (CPU)
 ```cfg
 Rack   Shelf    Slot   CPU(5s)   CPU(1m)    CPU(5m)   PhyMem(MB)  Memory
@@ -1149,46 +1186,6 @@ Slot   Temperature(Celsius scale)
 20        N/A.
 21        N/A.
 22        N/A.
-```
-### Информация по модулю
-
-`show interface optical-module-info gpon-olt_1/1/1` - подробная информация по оптическому модулю
-```cfg
-Optical module information:gpon-olt_1/2/1
-Basic-info:
- Vendor-Name    : EOPTOLINK INC
- Vendor-Pn      : EOLSGT35DZTE1DM
- Vendor-Sn      : SH8R868045
- Version-Lev    : 1.0
- Production-Date: 170919
- Module-Type    : SFP/SFP+
- Wavelength     : 1490      (nm)
- Connector      : SC
- OTDR           : NON-OTDR
- OTDR-Version   : N/A
- Fiber-Type     : N/A
- Class          : GPON/C+
- Trans-Distance : 20(km)
- Material-Number: N/A
- Register-Data  : N/A
-Diagnostic-info:
- RxPower        : N/A  TxPower      : 4.785(dbm)
- TxBias-Current : 30.566    (mA)
- Laser-Rate   : 25(100Mb/s)
- Temperature    : 30.566    (c)
- Supply-Vol   : 3.249(v)
-Alarm-thresh:
- RxPower-Upper    : 3  (dbm)
- RxPower-Lower    : -34(dbm)
- TxPower-Upper    : 9  (dbm)
- TxPower-Lower    : -14(dbm)
- Bias-Upper       : 131(mA)
- Bias-Lower       : 0  (mA)
- Voltage-Upper    : 7  (v)
- Voltage-Lower    : 0  (v)
- Temperature-Upper: 90 (c)
- Temperature-Lower: -45(c)
- Configuration-Module-Class: N/A
 ```
 
 ### Решение проблем с OLT
