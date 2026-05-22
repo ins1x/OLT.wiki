@@ -873,7 +873,8 @@ Action     : Update-and-reboot
 UpdateMode : Bot
 ```
 
-## Multicast
+## Конфигурация сервисов
+### IPTV (Multicast)
 
 **Проверить мультикаст**  
 `show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
@@ -927,7 +928,7 @@ gpon-onu_1/9/7:15:2
 **ZXAN(config)#**`no igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 **ZXAN(config)#**`igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 
-## VLAN
+### VLAN
 
 **Показать созданные VLAN на OLT**  
 `#show vlan summary`
@@ -968,9 +969,9 @@ configure terminal
 (gpon-onu-mng)#no flow 0
 ```
 
-## VoIP (POTS)
+### VoIP (POTS)
 
-### Статус линии
+#### Статус линии
 `show gpon remote-onu voip-linestatus gpon-onu_1/9/3:18`
 ```cfg
 
@@ -993,7 +994,7 @@ Call dest address 1:0
                   2:0
 ```
 
-### Настроить телефонию вручную 
+#### Настроить телефонию на порт 
 ```cfg
 conf t
 pon-onu-mng gpon-onu_1/7/4:20
@@ -1016,13 +1017,13 @@ pon-onu-mng gpon-onu_1/7/4:20
 service VOIP gemport 5 iphost 2 vlan 50
 ```
 
-### Снять телефонию с порта 
+#### Снять телефонию с порта 
 ```cfg
 (config)#pon-onu-mng gpon-onu_1/6/7:25
 (gpon-onu-mng)#no sip-user pots_0/1
 ``` 
 
-### Двойная регистрация, проверить по ARP таблице
+#### Двойная регистрация, проверить по ARP таблице
 `show arp` либо `show arp 10.65.0.1` можно указывать без IP  
 ```cfg
 show arp 
