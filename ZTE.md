@@ -659,7 +659,7 @@ ZXAN(config-pon)#exit
 ZXAN(config)#
 ```
 
-**Посмотреть конфиг ONU**
+### Конфигурация ONU
   
 `show onu running config gpon-onu_1/8/6:17` - посмотреть конфиг ONU (сверить пароль услуги) 
 ```cfg
