@@ -1054,7 +1054,7 @@ return
 - [display-current-configuration syntax](https://support.huawei.com/enterprise/en/doc/EDOC1100064353/32b784cf/display-current-configuration)  
 
 
-#### Отключить сервис
+### Отключить сервис
 `display service-port port 0/1/2 ont 3` - список сервисов
 
 > Может потребоваться предварительно удалить сервис-порты  
@@ -1084,7 +1084,7 @@ undo service-port 578
   ----------------------------------------------------------------------------
 ```
 
-### Отключение ethernet порта
+**Отключение ethernet порта**  
 **(config-if-gpon-0/2)#**`ont port attribute 10 18 eth 3 operational-state off` (on включить)
 
 ### DHCP
