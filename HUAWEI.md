@@ -57,55 +57,6 @@
   0/ 1/7    2  4857544CCCCCCCCC  active      offline  initial  initial  no
 ```
 
-`display board 0/0` - количество рабочих на плате  
-```cfg
-  ---------------------------------------
-  Board Name          : H805GPFD
-  Board Status        : Normal
-  ---------------------------------------
-
-  ------------------------------------------------------------------------------
-  Power Status      Power-off cause                    Power-off Time
-  ------------------------------------------------------------------------------
-  POWER-ON          -                                  -
-  ------------------------------------------------------------------------------
-  -------------------------------------------------------------
-    Port   Port   min-distance   max-distance   Optical-module
-           type       (km)           (km)           status
-  -------------------------------------------------------------
-    0     GPON        0              20             Online
-    1     GPON        0              20             Online
-    2     GPON        0              20             Online
-    3     GPON        0              20             Online
-  -------------------------------------------------------------
-  -----------------------------------------------------------------------------
-  F/S/P   ONT         SN         Control     Run      Config   Match    Protect
-          ID                     flag        state    state    state    side
-  -----------------------------------------------------------------------------
-  0/ 1/0    0  4857544AAAAAAAAA  active      offline  initial  initial  no
-  0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
-  0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
-```
-> Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.html
-
-**Проверка онлайн абонентов на плате ADSL**  
-`display adsl port state 0/10`  
-```cfg
-  ----------------------------------------------------------------------
-  Port         Status           Line_Profile   Alm_Profile   Ext_Profile
-  ----------------------------------------------------------------------
-     0         Activated                 408             1            --
-     1         Activated                 342             1            --
-     2         Activating                610             1            --
-     3         Activating                674             1            --
-     4         Activating               1002             1            --
-     5         Activating                610             1            --
-```
-Расшифровка статуса:  
-- [Activated](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/14_IP_address_fails_to_be_obtained_through_DHCP_dialup/trouble_511156.html) - Порт находится в активированном состоянии (DSL горит)
-- Activating - Порт находится в активированном состоянии (DSL не горит)
-- Deactivated - Порт находится в деактивированном состоянии
-
 **Просмотр полной информации о порте ADSL**  
 **(config)**`display interface adsl 0/14/1`  
 ```cfg
@@ -2085,3 +2036,66 @@ Current associate number : 0 - текущее кол-во подключенны
 `(config-if-gpon-0/13)#ont reset 2 1`
 
 > Если нету маков TR-069, то удаленный сброс и перезагрузка работать не будут.  
+
+
+## Проверка состояния OLT
+
+Состояние платы:  
+`display board 0/0`   
+```cfg
+  ---------------------------------------
+  Board Name          : H805GPFD
+  Board Status        : Normal
+  ---------------------------------------
+
+  ------------------------------------------------------------------------------
+  Power Status      Power-off cause                    Power-off Time
+  ------------------------------------------------------------------------------
+  POWER-ON          -                                  -
+  ------------------------------------------------------------------------------
+  -------------------------------------------------------------
+    Port   Port   min-distance   max-distance   Optical-module
+           type       (km)           (km)           status
+  -------------------------------------------------------------
+    0     GPON        0              20             Online
+    1     GPON        0              20             Online
+    2     GPON        0              20             Online
+    3     GPON        0              20             Online
+  -------------------------------------------------------------
+  -----------------------------------------------------------------------------
+  F/S/P   ONT         SN         Control     Run      Config   Match    Protect
+          ID                     flag        state    state    state    side
+  -----------------------------------------------------------------------------
+  0/ 1/0    0  4857544AAAAAAAAA  active      offline  initial  initial  no
+  0/ 1/0    1  4857544BBBBBBBBB  active      online   normal   match    no
+  0/ 1/0    2  4857544CCCCCCCCC  active      online   normal   match    no
+```
+> Board Status должнен быть в состоянии Normal или Active_normal.  
+
+Расшифровка обозначений для плат: https://gponsolution.com/huawei-olt-board-list-details.html   
+
+**Проверка онлайн абонентов на плате ADSL**  
+`display adsl port state 0/10`  
+```cfg
+  ----------------------------------------------------------------------
+  Port         Status           Line_Profile   Alm_Profile   Ext_Profile
+  ----------------------------------------------------------------------
+     0         Activated                 408             1            --
+     1         Activated                 342             1            --
+     2         Activating                610             1            --
+     3         Activating                674             1            --
+     4         Activating               1002             1            --
+     5         Activating                610             1            --
+```
+Расшифровка статуса:  
+- [Activated](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/14_IP_address_fails_to_be_obtained_through_DHCP_dialup/trouble_511156.html) - Порт находится в активированном состоянии (DSL горит)
+- Activating - Порт находится в активированном состоянии (DSL не горит)
+- Deactivated - Порт находится в деактивированном состоянии
+
+**Перезапуск платы**  
+При необходимости перезагрузить плату можно командой `board reset 0/0`
+> ВАЖНО! Перезапуск прерывает доступ к услуге для всех абонентов на плате!!
+
+**Заводские настройки**
+Заводской IP-адрес любого Huawei SmartAX MA5608T — 10.11.104.2/24.
+Имя пользователя по умолчанию — root, пароль — admin. Для прошивки R017 и более поздних версий пароль пользователя root — admin123.
