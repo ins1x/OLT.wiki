@@ -1014,7 +1014,7 @@ service VOIP gemport 5 iphost 2 vlan 50
 (gpon-onu-mng)#no sip-user pots_0/1
 ``` 
 
-**Двойная регистрация**
+**Двойная регистрация**  
 Проверить по ARP-кэш таблице `show arp` либо `show arp 10.65.0.1` можно указывать без IP  
 ```cfg
 show arp 
