@@ -1077,6 +1077,117 @@ pon-onu-mng gpon_1/1/8:5
 
 ## Возможные проблемы с OLT
 
+### Проверка состояния OLT
+
+`show processor` - загрузка процессора (CPU)
+```cfg
+Rack   Shelf    Slot   CPU(5s)   CPU(1m)    CPU(5m)   PhyMem(MB)  Memory
+——————————————————————————-
+1       1       2       14%       13%       13%       256         55%
+1       1       3       19%       21%       21%       1024        16%
+1       1       4       14%       12%       12%       256         55%
+1       1       5       10%       9%        10%       256         55%
+1       1       6       11%       11%       11%       256         55%
+1       1       7       9%        11%       11%       256         55%
+1       1       8       11%       10%       10%       256         55%
+1       1       9       10%       9%        10%       256         55%
+1       1       10      1%        1%        1%        1024        26%
+1       1       11      2%        1%        1%        1024        27%
+1       1       12      11%       10%       10%       256         55%
+1       1       13      9%        10%       10%       256         55%
+1       1       14      9%        11%       11%       256         55%
+1       1       15      9%        11%       11%       256         55%
+1       1       16      9%        11%       11%       256         55%
+1       1       17      12%       11%       11%       256         55%
+1       1       18      9%        11%       11%       256         55%
+1       1       19      12%       11%       11%       256         55%
+1       1       21      13%       12%       12%       32          21%
+1       1       22      13%       12%       12%       32          21%
+```
+
+`show temperature` - температура
+```cfg
+Card Temperature:
+——————————————-
+Slot   Temperature(Celsius scale)
+——————————————-
+0         N/A.
+1         N/A.
+2         35
+3         32
+4         33
+5         35
+6         36
+7         35
+8         34
+9         37
+10        20
+11        20
+12        34
+13        35
+14        36
+15        36
+16        35
+17        35
+18        35
+19        32
+20        N/A.
+21        N/A.
+22        N/A.
+```
+
+`show card slotno 12` - состояние платы
+```cfg
+Config-Type   : GTGO      Status              : INSERVICE
+Real-Type     : GTGOE     Serial-Number       : 272
+Port-Number   : 8         BootROM-VER         : V1.2.024 14:17:00
+PCB-VER       : 11   Software-VER        : V1.2.:52:53
+Cpld-VER      : V1
+Phy-Mem-Size  : 256MB     Main-CPU            : PowerPC Processor
+Cpu-Usage     : 10%       Cpu-Alarm-Threshold : 100%
+Mem-Usage     : 55%       Mem-Alarm-Threshold : 100%
+Uptime        : 259 Day , 11 Hours , 16 Minutes , 57 Second
+```
+
+`show interface optical-module-info gpon-olt_1/1/1` - подробная информация по оптическому модулю
+```cfg
+Optical module information:gpon-olt_1/2/1
+Basic-info:
+ Vendor-Name    : EOPTOLINK INC
+ Vendor-Pn      : EOLSGT35DZTE1DM
+ Vendor-Sn      : SH8R868045
+ Version-Lev    : 1.0
+ Production-Date: 170919
+ Module-Type    : SFP/SFP+
+ Wavelength     : 1490      (nm)
+ Connector      : SC
+ OTDR           : NON-OTDR
+ OTDR-Version   : N/A
+ Fiber-Type     : N/A
+ Class          : GPON/C+
+ Trans-Distance : 20(km)
+ Material-Number: N/A
+ Register-Data  : N/A
+Diagnostic-info:
+ RxPower        : N/A  TxPower      : 4.785(dbm)
+ TxBias-Current : 30.566    (mA)
+ Laser-Rate   : 25(100Mb/s)
+ Temperature    : 30.566    (c)
+ Supply-Vol   : 3.249(v)
+Alarm-thresh:
+ RxPower-Upper    : 3  (dbm)
+ RxPower-Lower    : -34(dbm)
+ TxPower-Upper    : 9  (dbm)
+ TxPower-Lower    : -14(dbm)
+ Bias-Upper       : 131(mA)
+ Bias-Lower       : 0  (mA)
+ Voltage-Upper    : 7  (v)
+ Voltage-Lower    : 0  (v)
+ Temperature-Upper: 90 (c)
+ Temperature-Lower: -45(c)
+ Configuration-Module-Class: N/A
+```
+
 По умолчанию OLT не отдает по SNMP все необходимые разделы. Их нужно включить:
 ```cfg
 snmp-server community КОМЬЮНИТИ view allview rw
