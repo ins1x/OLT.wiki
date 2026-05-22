@@ -1,4 +1,4 @@
-### Состояние ONU на сплиттере  
+## Состояние ONU на сплиттере  
 
 `show gpon onu state gpon-olt_1/6/3`
 ```cfg
