@@ -420,108 +420,7 @@ config t
 exit
 ```  
 
-## Конфигурация ONT
-
-Режимы конфигурации:  
-1. Global configuration mode  
-```
-ZXAN#configure terminal
-Enter the configuration commands, one per line. End with CTRL/Z.
-ZXAN(config)#
-```
-
-2. PON configuration mode and configure ONU type  
-```
-ZXAN(config)#pon
-ZXAN(config-pon)#onu-type ZTEG-F820 gpon
-```
-
-3. Configure ONU port type  
-```
-ZXAN(config-pon)#onu-type-if ZTEG-F820 eth_0/1-24
-ZXAN(config-pon)#exit
-ZXAN(config)#
-```
-
-**Посмотреть конфиг ONU**
-  
-`show onu running config gpon-onu_1/8/6:17` - посмотреть конфиг ONU (сверить пароль услуги) 
-```cfg
-pon-onu-mng gpon-onu_1/8/6:17
-  flow 6 switch switch_0/1
-  flow mode 1 tag-filter vid-filter untag-filter discard
-  flow mode 6 tag-filter vid-filter untag-filter discard
-  flow 1 priority 0 vid 3318
-  flow 6 priority 0 vid 182
-  gemport 1 flow 1
-  gemport 6 flow 6
-  switchport-bind switch_0/1 iphost 1
-  switchport-bind switch_0/1 iphost 3
-  ip-host 3 dhcp-enable true ping-response true traceroute-response true
-  pppoe 1 nat enable user 1705010000003@beltel.by password 112233
-  vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
-  vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
-  vlan-filter iphost 1 priority 0 vid 3318
-  vlan-filter iphost 3 priority 0 vid 182
-  vlan port eth_0/1 mode tag vlan 3318
-  veip 1 port udp 1000 host 3
-  security-mng 2 state enable ingress-type lan protocol telnet
-!
-```
-`show run interface gpon-onu_1/8/6:17` - Просмотр конфигурацию интерфейса для ONU (BANDWIDTH Профиль)
-```cfg
-Building configuration...
-!
-interface gpon-onu_1/8/6:17
-  tcont 1 profile UP-PPPoE-20MB
-  tcont 6 profile TR069-UP
-  gemport 1 name gemport-1 unicast tcont 1 dir both
-  gemport 6 name gem6 unicast tcont 6 dir both
-  switchport mode hybrid vport 6
-  switchport mode hybrid vport 1
-  service-port 1 vport 1 user-vlan 3318 vlan 3318
-  service-port 6 vport 6 user-vlan 182 vlan 182
-  port-location format dsl-forum sport 1,6
-  dhcp-option82 enable sport 6
-  dhcp-option82 trust true replace sport 6
-  pppoe-plus enable sport 1
-  pppoe-plus trust true replace sport 1
-  traffic-profile DOWN-PPPOE-40MB vport 1 direction egress
-!
-end
-```
-
-- service — задает параметры сервиса, например подключение к интернет, фактически это создание IP-хоста на ONU.  
-- ip-host — включаем на созданном хосте протокол DHCP.  
-- security-mng — правила безопасности, разрешающее получить удаленный доступ на ONU.  
-- sip-service – привязка к услуге аппарата подключенного в порт pots_0/1.  
-
-Режимы конфигурации портов:  
-- Режим "Transparent"  Прозрачный VLAN (Transparent VLAN) в контексте сетей относится к технологии, при которой устройства в сети могут передавать VLAN-теги (например, 802.1Q) без их обработки или изменения коммутатором.
-- Режим "Trunk" относится к нескольким VLAN и может принимать и отправлять кадры одновременно в нескольких VLAN. Обычно используется для соединения коммутаторов.
-- Режим "Hybrid" в VLAN (Virtual Local Area Network) означает, что порт может одновременно обрабатывать как тегированный, так и нетегированный трафик. 
-> Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
-
-### Настройка в router
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
-(gpon-onu-mng)#pppoe 1 nat enable user 176000999990001@beltel.by password 123123123
-(gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
-(gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
-```
-
-### Настройка в bridge
-```cfg
-#conf t
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#no switchport-bind iphost 1
-(gpon-onu-mng)#no pppoe 1
-(gpon-onu-mng)#no vlan-filter-mode iphost 1
-(gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
-```
-> vid 2023 - влан рррое
+## Управление ONT
 
 ### Выключить/включить логический порт на OLT
 **Включить**  
@@ -738,6 +637,109 @@ UpdateMode : Bot
 ```
 
 ## Конфигурация сервисов
+
+Режимы конфигурации:  
+1. Global configuration mode  
+```
+ZXAN#configure terminal
+Enter the configuration commands, one per line. End with CTRL/Z.
+ZXAN(config)#
+```
+
+2. PON configuration mode and configure ONU type  
+```
+ZXAN(config)#pon
+ZXAN(config-pon)#onu-type ZTEG-F820 gpon
+```
+
+3. Configure ONU port type  
+```
+ZXAN(config-pon)#onu-type-if ZTEG-F820 eth_0/1-24
+ZXAN(config-pon)#exit
+ZXAN(config)#
+```
+
+**Посмотреть конфиг ONU**
+  
+`show onu running config gpon-onu_1/8/6:17` - посмотреть конфиг ONU (сверить пароль услуги) 
+```cfg
+pon-onu-mng gpon-onu_1/8/6:17
+  flow 6 switch switch_0/1
+  flow mode 1 tag-filter vid-filter untag-filter discard
+  flow mode 6 tag-filter vid-filter untag-filter discard
+  flow 1 priority 0 vid 3318
+  flow 6 priority 0 vid 182
+  gemport 1 flow 1
+  gemport 6 flow 6
+  switchport-bind switch_0/1 iphost 1
+  switchport-bind switch_0/1 iphost 3
+  ip-host 3 dhcp-enable true ping-response true traceroute-response true
+  pppoe 1 nat enable user 1705010000003@beltel.by password 112233
+  vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter-mode iphost 3 tag-filter prio-vid-filter untag-filter discard
+  vlan-filter iphost 1 priority 0 vid 3318
+  vlan-filter iphost 3 priority 0 vid 182
+  vlan port eth_0/1 mode tag vlan 3318
+  veip 1 port udp 1000 host 3
+  security-mng 2 state enable ingress-type lan protocol telnet
+!
+```
+`show run interface gpon-onu_1/8/6:17` - Просмотр конфигурацию интерфейса для ONU (BANDWIDTH Профиль)
+```cfg
+Building configuration...
+!
+interface gpon-onu_1/8/6:17
+  tcont 1 profile UP-PPPoE-20MB
+  tcont 6 profile TR069-UP
+  gemport 1 name gemport-1 unicast tcont 1 dir both
+  gemport 6 name gem6 unicast tcont 6 dir both
+  switchport mode hybrid vport 6
+  switchport mode hybrid vport 1
+  service-port 1 vport 1 user-vlan 3318 vlan 3318
+  service-port 6 vport 6 user-vlan 182 vlan 182
+  port-location format dsl-forum sport 1,6
+  dhcp-option82 enable sport 6
+  dhcp-option82 trust true replace sport 6
+  pppoe-plus enable sport 1
+  pppoe-plus trust true replace sport 1
+  traffic-profile DOWN-PPPOE-40MB vport 1 direction egress
+!
+end
+```
+
+- service — задает параметры сервиса, например подключение к интернет, фактически это создание IP-хоста на ONU.  
+- ip-host — включаем на созданном хосте протокол DHCP.  
+- security-mng — правила безопасности, разрешающее получить удаленный доступ на ONU.  
+- sip-service – привязка к услуге аппарата подключенного в порт pots_0/1.  
+
+Режимы конфигурации портов:  
+- Режим "Transparent"  Прозрачный VLAN (Transparent VLAN) в контексте сетей относится к технологии, при которой устройства в сети могут передавать VLAN-теги (например, 802.1Q) без их обработки или изменения коммутатором.
+- Режим "Trunk" относится к нескольким VLAN и может принимать и отправлять кадры одновременно в нескольких VLAN. Обычно используется для соединения коммутаторов.
+- Режим "Hybrid" в VLAN (Virtual Local Area Network) означает, что порт может одновременно обрабатывать как тегированный, так и нетегированный трафик. 
+> Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
+
+### PPPoE
+**Настройка в router**   
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#switchport-bind switch_0/1 iphost 1
+(gpon-onu-mng)#pppoe 1 nat enable user 176000999990001@beltel.by password 123123123
+(gpon-onu-mng)#vlan-filter-mode iphost 1 tag-filter prio-vid-filter untag-filter discard
+(gpon-onu-mng)#vlan-filter iphost 1 priority 0 vid 3114
+```
+
+**Настройка в bridge**  
+```cfg
+#conf t
+(config)#pon-onu-mng gpon-onu_1/6/7:25
+(gpon-onu-mng)#no switchport-bind iphost 1
+(gpon-onu-mng)#no pppoe 1
+(gpon-onu-mng)#no vlan-filter-mode iphost 1
+(gpon-onu-mng)#no vlan-filter iphost 1 priority 0 vid 2023
+```
+> vid 2023 - влан рррое
+
 
 ### Отключить услугу
 Снять PPPoE  
