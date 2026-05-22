@@ -5,6 +5,7 @@
 - [List of useful command for Huawei OLTs](https://forum.huawei.com/enterprise/intl/en/thread/list-of-useful-command-for-huawei-olts/802625518766481408?blogId=802625518766481408)
 - [HUAWEI Equipment](https://wikidevi.wi-cat.ru/Huawei)
 - [HUAWEI on OpenWRT](https://openwrt.org/toh/huawei/start)
+
 ## ZTE OLT configuration
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
 - [zte-c320 config examples](https://github.com/randifilan/zte-c320)
@@ -13,6 +14,7 @@
 - [ZTE C6XX Series OLT Integration LAN-hosts examples](https://halny.com/knowledge-base/zte-c6xx-integration-halny-sfu-1-lan/)
 - [FAQ. Опрос оборудования ZTE OLT по SNMP (решение проблем)](https://wiki.userside.eu/FAQ._%D0%9E%D0%BF%D1%80%D0%BE%D1%81_%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_ZTE_OLT)
 - [ZTE 320 OLT Settings Config Snippet (RU)](https://noname.com.ua/mediawiki/index.php/ZTE_320_OLT_Settings_Config_Snippets)
+- [Первые шаги по настройке ZTE GPON OLT ZXA10 C320](https://truenetwork.ru/community/tutorials/sample-base-configuration-olt-for-equipment-zte-c320)
 
 ## GPON Fundamentals
 - [GPON Fundamentals](https://sites.google.com/site/amitsciscozone/gpon/gpon-fundamentals)
