@@ -1105,8 +1105,10 @@ Cpld-VER      : V1
 Phy-Mem-Size  : 256MB     Main-CPU            : PowerPC Processor
 Cpu-Usage     : 10%       Cpu-Alarm-Threshold : 100%
 Mem-Usage     : 55%       Mem-Alarm-Threshold : 100%
+Last restart reason:      Watchdog Unfed
 Uptime        : 259 Day , 11 Hours , 16 Minutes , 57 Second
 ```
+> Обращать внимание на последнюю причину перезгрузки платы (Last restart reason)
 
 **Проверить uptime OLT**  
 `show system-group`
@@ -1223,7 +1225,23 @@ AutoCheckTime:10(s)
 LoopDetectInterval:120(s) 
 ```
 
+Поиск Rouge ONU по syslog:  
+Найти строчку в syslog **GPON detect faked SN** смотреть какая именно ONU ложит плату (shelf 1 slot 2 olt 4 onu 23 level 6)  
+
 ### Особенности конфигурации  
+
+`show logging configure` - Посмотреть настройки для логов (найти сервер syslog)  
+```cfg
+logging on
+logging buffer 200
+logging mode fullcycle
+logging console notifications
+logging level notifications
+logging snmplog-save disable
+syslog facility local0
+syslog severity 6
+syslog-server host 168.1.1.1 fport 514 lport 514 alarmlog level notifications cmdlog snmplog get-pdu set-pdu
+```
 
 **По умолчанию OLT не отдает по SNMP все необходимые разделы**.  
 Их нужно включить:  
