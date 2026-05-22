@@ -219,6 +219,37 @@ hostid:             1
   Online duration:  0 (s)
 ```
 
+
+### Wi-fi
+`show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
+
+**Cвязка wifi-lan**  
+`pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
+
+**Разрешить на WAN интерфейсе ONT доступ к Web-GUI**  
+Проверить опцию `InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable` по TR чтобы стояло 1 (1 - Разрешен)  
+
+Пример для AT4:  
+```cfg
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)# security-mng 2 state enable ingress-type lan protocol telnet
+```
+
+**разрешить**  
+```cfg
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
+```
+
+**запретить**  
+```cfg
+config t
+pon-onu-mng gpon_1/1/8:5
+(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
+```
+
 ### Маршрутизация
 
 #### Пинг, трассировка, ARP
@@ -684,6 +715,164 @@ Cброс ONT на заводские (Ресет)
 (gpon-onu-mng)# reboot
 ```
 
+### Прошивка
+`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия прошивки ONT и upTime
+```cfg
+Vendor ID:                 ZTEG 
+Version:                   V1.1.01 
+SN:                        ZTEGC11F4854 
+Admin status:              unlock 
+Battery monitor:           false 
+Security mode:             aes 
+Product code:              0 
+Total priority queue num:  64 
+Total traffic schedule num:8 
+Traffic management option: priority-rate-controlled 
+Operate status:            enable 
+Equipment ID:              F670LV1.1.01 
+OMCC version:              a2 
+Security capability:       aes
+Model:                     F670LV1.1.01
+Survival time:             N/A
+Total GEM port num:        256
+System uptime:             0
+Region code:               N/A
+Product SN:                N/A
+Chip info:                 0
+```
+**MA670V3-U (RTL960xu)**  
+```cfg
+Vendor ID:           HWTC
+Version:             RTL960xu
+SN:                  DPDPc56d59e4
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3-U
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           216.00 s
+Region code:         N/A
+```
+**MA670V3 (RTL960x)**  
+```
+Vendor ID:           DPTC
+Version:             RTL960x
+SN:                  DPDPc55c1b48
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           25.00 s
+Region code:         N/A
+```
+**MA670V3-H (RTL960xh)**  
+```
+Vendor ID:           HWTC
+Version:             RTL960xh
+SN:                  DPDPc55609ac
+Admin status:        unlock
+Battery backup:      false
+Security mode:       aes
+Product code:        0
+TotalPrioQueueNum:   127
+TotalTrafficSchNum:  31
+TrafficMgmtOption:   priority-rate-controlled
+OperState:           enable
+EquipID:             MA670V3-H
+OMCC version:        80
+Security capability: aes
+Model:               N/A
+Survival time:       N/A
+TotalGemPortNum:     127
+SysUpTime:           446.00 s
+Region code:         N/A
+```
+
+Версии прошивок по моделям:   
+- Прошивка: V01.00.40 - MA670V3  
+- Прошивка: V06.00.05 - MA670-U  
+- Прошивка: V2.0.0P7T9S - F620V2 (AT3)  
+  
+Проверить прошивку Вариант 2:
+`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
+```cfg
+RuVendorName : ZTEG
+RuType       : F660V5.2
+Region 1
+Vertag        : V5.2.10P2T5
+Commited      : No
+Activated     : No
+Valid         : Yes
+Region 2
+Vertag        : V5.2.10P1T22S
+Commited      : Yes
+Activated     : Yes
+Valid         : Yes
+```
+**MA670V3-U**
+```
+gpon-onu_1/13/11: 16
+RuVendorName : HWTC
+RuType       : MA670V3-U
+Region 1
+Vertag        : V06.00.05
+Commited      : Yes
+Activated     : Yes
+Valid         : Yes
+Region 2
+Vertag        : V06.00.05
+Commited      : No
+Activated     : No
+Valid         : No
+```
+
+`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых) 
+
+`show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  (не работает на новых)
+```cfg
+Equipment ID:              F670LV1.1.01 
+Model:                     F670LV1.1.01
+```
+
+`show cpe update-status gpon-olt_1/3/7 31` - проверить статус обновления прошивки   
+> onu обновляется автоматически при подключении примерно в течении 5-минут  
+
+`show cpe task` - смотрим есть ли автоматическая прошивка.  
+```cfg
+Taskname   : ZTEG-F620_type
+Status     : Working                              - РАБОТАЕТ
+ImageSize  : 5582160
+Action     : Update-and-reboot
+UpdateMode : Both
+ImgLocation: Local
+ObjType    : Ne
+
+Taskname   : F660_type
+Status     : Aborted                             - ОТКЛЮЧЕНА
+ImageSize  : 9050384
+Action     : Update-and-reboot
+UpdateMode : Bot
+```
+
 ## Multicast
 
 **Проверить мультикаст**  
@@ -846,194 +1035,6 @@ show arp
 
 **Не работает CallerID. В настройках терминала нужно вручную включить DTMF.**  
 > Включение callerID на MA670 (Photonspeak) -  VOIP/Advance/callerID mode - выставить DTMF 
-
-## Прошивка
-`show gpon remote-onu equip gpon-onu_1/2/2:17` - версия прошивки ONT и upTime
-```cfg
-Vendor ID:                 ZTEG 
-Version:                   V1.1.01 
-SN:                        ZTEGC11F4854 
-Admin status:              unlock 
-Battery monitor:           false 
-Security mode:             aes 
-Product code:              0 
-Total priority queue num:  64 
-Total traffic schedule num:8 
-Traffic management option: priority-rate-controlled 
-Operate status:            enable 
-Equipment ID:              F670LV1.1.01 
-OMCC version:              a2 
-Security capability:       aes
-Model:                     F670LV1.1.01
-Survival time:             N/A
-Total GEM port num:        256
-System uptime:             0
-Region code:               N/A
-Product SN:                N/A
-Chip info:                 0
-```
-**MA670V3-U (RTL960xu)**  
-```cfg
-Vendor ID:           HWTC
-Version:             RTL960xu
-SN:                  DPDPc56d59e4
-Admin status:        unlock
-Battery backup:      false
-Security mode:       aes
-Product code:        0
-TotalPrioQueueNum:   127
-TotalTrafficSchNum:  31
-TrafficMgmtOption:   priority-rate-controlled
-OperState:           enable
-EquipID:             MA670V3-U
-OMCC version:        80
-Security capability: aes
-Model:               N/A
-Survival time:       N/A
-TotalGemPortNum:     127
-SysUpTime:           216.00 s
-Region code:         N/A
-```
-**MA670V3 (RTL960x)**  
-```
-Vendor ID:           DPTC
-Version:             RTL960x
-SN:                  DPDPc55c1b48
-Admin status:        unlock
-Battery backup:      false
-Security mode:       aes
-Product code:        0
-TotalPrioQueueNum:   127
-TotalTrafficSchNum:  31
-TrafficMgmtOption:   priority-rate-controlled
-OperState:           enable
-EquipID:             MA670V3
-OMCC version:        80
-Security capability: aes
-Model:               N/A
-Survival time:       N/A
-TotalGemPortNum:     127
-SysUpTime:           25.00 s
-Region code:         N/A
-```
-**MA670V3-H (RTL960xh)**  
-```
-Vendor ID:           HWTC
-Version:             RTL960xh
-SN:                  DPDPc55609ac
-Admin status:        unlock
-Battery backup:      false
-Security mode:       aes
-Product code:        0
-TotalPrioQueueNum:   127
-TotalTrafficSchNum:  31
-TrafficMgmtOption:   priority-rate-controlled
-OperState:           enable
-EquipID:             MA670V3-H
-OMCC version:        80
-Security capability: aes
-Model:               N/A
-Survival time:       N/A
-TotalGemPortNum:     127
-SysUpTime:           446.00 s
-Region code:         N/A
-```
-
-Версии прошивок по моделям:   
-- Прошивка: V01.00.40 - MA670V3  
-- Прошивка: V06.00.05 - MA670-U  
-- Прошивка: V2.0.0P7T9S - F620V2 (AT3)  
-  
-Проверить прошивку Вариант 2:
-`show remote-unit information gpon-olt_1/4/7 17` - (порт указать без двоеточия!) проверить прошивку  
-```cfg
-RuVendorName : ZTEG
-RuType       : F660V5.2
-Region 1
-Vertag        : V5.2.10P2T5
-Commited      : No
-Activated     : No
-Valid         : Yes
-Region 2
-Vertag        : V5.2.10P1T22S
-Commited      : Yes
-Activated     : Yes
-Valid         : Yes
-```
-**MA670V3-U**
-```
-gpon-onu_1/13/11: 16
-RuVendorName : HWTC
-RuType       : MA670V3-U
-Region 1
-Vertag        : V06.00.05
-Commited      : Yes
-Activated     : Yes
-Valid         : Yes
-Region 2
-Vertag        : V06.00.05
-Commited      : No
-Activated     : No
-Valid         : No
-```
-
-`show cpe information gpon-olt_1/8/2:15` - проверить прошивку onu (не работает на новых) 
-
-`show gpon remote-onu model gpon-onu_1/2/2:17` - модель ONU  (не работает на новых)
-```cfg
-Equipment ID:              F670LV1.1.01 
-Model:                     F670LV1.1.01
-```
-
-`show cpe update-status gpon-olt_1/3/7 31` - проверить статус обновления прошивки   
-> onu обновляется автоматически при подключении примерно в течении 5-минут  
-
-`show cpe task` - смотрим есть ли автоматическая прошивка.  
-```cfg
-Taskname   : ZTEG-F620_type
-Status     : Working                              - РАБОТАЕТ
-ImageSize  : 5582160
-Action     : Update-and-reboot
-UpdateMode : Both
-ImgLocation: Local
-ObjType    : Ne
-
-Taskname   : F660_type
-Status     : Aborted                             - ОТКЛЮЧЕНА
-ImageSize  : 9050384
-Action     : Update-and-reboot
-UpdateMode : Bot
-```
-
-## Wi-fi
-`show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать статус wifi сетей 
-
-### Cвязка wifi-lan
-`pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
-
-**Разрешить на WAN интерфейсе ONT доступ к Web-GUI**  
-Проверить опцию `InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable` по TR чтобы стояло 1 (1 - Разрешен)  
-
-Пример для AT4:  
-```cfg
-config t
-pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)# security-mng 2 state enable ingress-type lan protocol telnet
-```
-
-**разрешить**  
-```cfg
-config t
-pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state enable protocol web
-```
-
-**запретить**  
-```cfg
-config t
-pon-onu-mng gpon_1/1/8:5
-(gpon-onu-mng)# security-mng 2 ingress-type wan mode permit state disable protocol web
-```
 
 ## Проверка состояния OLT
 
