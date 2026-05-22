@@ -525,8 +525,7 @@ Current associate number : 0 - текущее кол-во подключенны
 
 ### Маршрутизация 
 
-
-### Траффик 
+#### Траффик 
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
   
 Up traffic - upstream traffic - исходящий сетевой трафик  
@@ -542,7 +541,7 @@ Down traffic - downstream traffic - входящий сетевой трафик
 ``` 
 > kbps 24792 = 24,79 mbps 
 
-### WAN и таблица хостов
+#### WAN и таблица хостов
 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настройки WAN на ONT (Маршрутизация)  
 ```cfg
