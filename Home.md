@@ -6,6 +6,7 @@
 - [HUAWEI Equipment](https://wikidevi.wi-cat.ru/Huawei)
 - [HUAWEI on OpenWRT](https://openwrt.org/toh/huawei/start)
 - [Первые шаги по настройке Huawei SmartAX OLT MA5608T](https://truenetwork.ru/community/tutorials/sample-base-configuration-olt-for-equipment-huawei-ma5608t)
+- [GPON. Huawei. Первичная настройка OLT & ONT](https://nag.wiki/pages/viewpage.action?pageId=32249069)
 - [OLT Fault](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/19_gpononu_failure_to_auto_discover/trouble_510602.html)
 
 ## ZTE OLT configuration
