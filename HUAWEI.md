@@ -75,7 +75,7 @@
 
 ### Параметры линии и статистика отключений
 
-#### Проверка рабочих по сплиттеру
+#### Состояние ONT по сплиттеру
 `display ont info summary 0/1/7`  
 ```cfg
   Command is being executed. Please wait
