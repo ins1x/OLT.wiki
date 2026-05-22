@@ -22,6 +22,7 @@
 ### Проверка DNS и суб-доменов
 - [rapiddns.io](https://rapiddns.io/)
 - [dnschecker.org](https://dnschecker.org/all-dns-records-of-domain.php)
+- [cloudflare DNS](https://radar.cloudflare.com/dns)
 
 ### Проверка заблокированных ресурсов  
 - [БелГИЭ](https://belgie.by/ru/other/info)
