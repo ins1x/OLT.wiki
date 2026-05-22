@@ -656,11 +656,6 @@ pon-onu-mng gpon-onu_1/1/8:5
 либо включить интерфейс **eth2**  
 `(gpon-onu-mng)# interface eth eth_0/2 state unlock`
 
-### Option 82
-Ошибка Операция не выполнена: не найдена option82 в TR-069! - сделать ресет модема  
-
-`show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли [option 82](https://nag.wiki/pages/viewpage.action?pageId=25107767) на ONU
-
 ### TR-69
 Если мак ТР на OLT есть, а в управлении не опрашивается, проверить есть ли строчка ниже в конфиге.   
 Если ее нет попробовать прописать, и должен ONU опрашиваться после этого.  
@@ -783,39 +778,6 @@ configure terminal
 (config)#pon-onu-mng gpon-onu_0/0/0:0
 (gpon-onu-mng)#no flow 0
 ```
-
-## Профиль
-
-Проверка профилей созданных на OLT  
-`show traffic-profile`
-```
------------------------------------------------------------------
-No. 1 profile : OHRANA
------------------------------------------------------------------
-No. 2 profile : DOWN-VPN
------------------------------------------------------------------
-No. 3 profile : DOWN-MNGMNT
------------------------------------------------------------------
-No. 4 profile : DOWN-VOIP-6MB
------------------------------------------------------------------
-No. 5 profile : HOMEWIFI-DOWN
------------------------------------------------------------------
-No. 6 profile : DOWN-IPTV-20MB
------------------------------------------------------------------
-No. 7 profile : DOWN-VPN-24576
------------------------------------------------------------------
-No. 8 profile : DOWN-PPPOE-40MB
------------------------------------------------------------------
-No. 9 profile : DOWN-VOIP-320KB
-```
-
-**Корректировка профиля**  
-```cfg
-configure terminal
-(config)#interface gpon-onu_0/0/0:0
-(config-if)#tcont 1 name tcont1 profile UP-PPPoE-50MB
-(config-if)#traffic-profile DOWN-PPPOE-100MB vport 1 direction egress
-``` 
 
 ## VoIP (POTS)
 
@@ -1231,7 +1193,45 @@ LoopDetectInterval:120(s)
 Поиск Rouge ONU по syslog:  
 Найти строчку в syslog **GPON detect faked SN** смотреть какая именно ONU ложит плату (shelf 1 slot 2 olt 4 onu 23 level 6)  
 
+
+### Профили (traffic)
+
+Проверка профилей созданных на OLT  
+`show traffic-profile`
+```
+-----------------------------------------------------------------
+No. 1 profile : OHRANA
+-----------------------------------------------------------------
+No. 2 profile : DOWN-VPN
+-----------------------------------------------------------------
+No. 3 profile : DOWN-MNGMNT
+-----------------------------------------------------------------
+No. 4 profile : DOWN-VOIP-6MB
+-----------------------------------------------------------------
+No. 5 profile : HOMEWIFI-DOWN
+-----------------------------------------------------------------
+No. 6 profile : DOWN-IPTV-20MB
+-----------------------------------------------------------------
+No. 7 profile : DOWN-VPN-24576
+-----------------------------------------------------------------
+No. 8 profile : DOWN-PPPOE-40MB
+-----------------------------------------------------------------
+No. 9 profile : DOWN-VOIP-320KB
+```
+
+**Корректировка профиля**  
+```cfg
+configure terminal
+(config)#interface gpon-onu_0/0/0:0
+(config-if)#tcont 1 name tcont1 profile UP-PPPoE-50MB
+(config-if)#traffic-profile DOWN-PPPOE-100MB vport 1 direction egress
+``` 
+
 ### Особенности конфигурации  
+
+**Option 82**  
+Ошибка Операция не выполнена: не найдена option82 в TR-069! - сделать ресет модема  
+`show dhcp-option82 port gpon-onu_1/1/1:1` - проверить активна ли [option 82](https://nag.wiki/pages/viewpage.action?pageId=25107767) на ONU
 
 `show logging configure` - Посмотреть настройки для логов (найти сервер syslog)  
 ```cfg
