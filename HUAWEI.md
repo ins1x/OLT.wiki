@@ -1361,10 +1361,11 @@ return
 
 ### VLAN  
 
-ReadMe:  
+Справка VLAN:  
 - [Базовые определения VLAN](https://github.com/ins1x/OLT/wiki/GPON-Terms#vlan)  
+- [FAQ-How to create and configure VLANs on the ONTs Ethernet ports](https://support.huawei.com/enterprise/en/knowledge/EKB1001120528)
 
-#### Просмотр VLAN
+**Просмотр VLAN**
 
 `display service-port port 0/5/13 ont 14` - список VLAN на ONT (Проверка влана на порту)
 ```cfg
@@ -1473,7 +1474,7 @@ ReadMe:
 Вариант 2  
 `display current-configuration section vlan` - просмотр списка созданных vlan на dslam (ADSL/VDSL)  
 
-#### Добавление VLAN
+**Добавление VLAN**
 
 **Добавление VLAN на PON**   
 **(config)#**`service-port 2587 inbound traffic-table index 210 outbound traffic-table index 210`  
@@ -1538,106 +1539,6 @@ btv
 igmp user delete service-port 578
 quit
 undo service-port 578
-```
-
-### Профили
-
-Для реализации различных моделей предоставления услуг вводится понятие сервисной модели. Сервисная модель предоставления услуг определяет общие принципы построения каналов передачи через GEM-порт внутри OLT. Используются следующие типы профилей:
-- **DBA Profile (Dynamic Bandwidth Allocation)** Алгоритм динамического распределения полосы пропускания **(DBA)** представляет собой механизм для быстрого перераспределения полосы пропускания на основании требований службы текущего пользователя. Позволяет задать скорость для исходящего от пользователя трафика.
-- **ONT Line Profile** Позволяет задать **TCONT** контейнеры, привязать к нему **GEM порты**  и задать сопоставление **vlan** и **GEM портов**.
-- **ONU Service Profile**  Предназначен для определения параметров ONT (количество и тип портов, привязка VLAN к портам ONT(Назначить **VLAN** в порты ONT можно отдельно из раздела interface GPON)
-
-`display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
-```cfg
-  ------------------------------------------------------------------------------
-  Profile-ID  Profile-name                                Binding times
-  ------------------------------------------------------------------------------
-  0           line-profile_default_0                      0
-  2001        line-profile_2001                           1795
-  4052        VPN-1GB                                     0
-  4088        test_IQM                                    1
-  6001        MDU_HUAWEI                                  1
-  ------------------------------------------------------------------------------
-```
-
-`display current-configuration ont 0/0/0 0` - Проверить профиль абонента
-```cfg
-[MA5600V800R018: 8510]
-#
-[gpon]
-  <gpon-0/4>
- interface gpon 0/4
- ont add 5 18 sn-auth "4857544AAAAAAAA" omci ont-lineprofile-id 2001
- ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
-#
-```
-
-Проверка скорости профиля (down)
-`display traffic table ip index 201` - (201 заменить на нужный индекс)
-```cfg
-  ------------------------------------------------
-  TD Index               : 201
-  TD Name                : PPPoE-DOWN
-  Priority               : 2
-  Copy Priority          : -
-  Mapping Index          : -
-  CTAG Mapping Priority  : -
-  CTAG Mapping Index     : -
-  CTAG Default Priority  : 0
-  Priority Policy        : tag-pri
-  CIR                    : 204800 kbps
-  CBS                    : 38400000 bytes
-  PIR                    : 614400 kbps
-  PBS                    : 57600000 bytes
-  Fix                    : 0 kbps
-  CAR Threshold Profile  : -
-  Color Mode             : color-blind
-  Color Policy           : dei
-  Referenced Status      : used
-  E2E Mapping Priority   : -
-  E2E Mapping Index      : -
-  E2E Default Priority   : -
-  Yellow WRR Weight      : auto
-  Green WRR Weight       : auto
-  ------------------------------------------------
-```
-
-**ADSL профили**
-
-В ADSL-подключениях профили «fast - быстрый» и «interleaved - чередующийся» означают различные настройки коррекции ошибок и задержки. Быстрый режим отдаёт приоритет меньшей задержке для приложений реального времени, но более подвержен ошибкам на зашумлённых линиях. Чередующийся режим добавляет задержку для повышения стабильности и уменьшения количества ошибок за счёт переупорядочивания битов данных, что делает его более удобным для общего использования в Интернете и более устойчивым к помехам на линии.  
-
-**Создание профиля fast**  
-```cfg
-(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel fast adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
-```
-
-**Создание профиля interleaved**  
-```cfg
-(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel interleaved 6 6 adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
-```
-
-**Если на порту вытягивает не выше 3550 Мб с interleaved профилем**  
-Проверяем есть ли extline профиль:  
-```cfg
-(config)#interface adsl 0/0
-(config-if-adsl-0/4)#display port state 0
-```
-
-Удаляем с конкретного порта:  
-```cfg
-(config)#interface adsl 0/0
-(config-if-adsl-0/4)#undo extline-config 0
-```
-
-Пример конфигурации профиля:  
-```cfg
-#display board 0/28 - смотрим номер профиля абонента, например 686
-#display adsl line-profile 686  - смотрим, какой профиль у абона, например Unlim4096+VOIP_i
-#display current-configuration | begin line-profile - все профили на дсламе, надо найти нужный тебе
-#config
-(config)#interface adsl 0/28
-(config-if-adsl-0/28)#deactivate 17 - номер порта
-(config-if-adsl-0/28)#activate 17 profile-index 319 прописать индекс нужного профиля
 ```
 
 ### IPTV (Multicast)  
@@ -2079,6 +1980,107 @@ display version
 display patch all
 display io-packetfile information
 ```
+
+### Профили
+
+Для реализации различных моделей предоставления услуг вводится понятие сервисной модели. Сервисная модель предоставления услуг определяет общие принципы построения каналов передачи через GEM-порт внутри OLT. Используются следующие типы профилей:
+- **DBA Profile (Dynamic Bandwidth Allocation)** Алгоритм динамического распределения полосы пропускания **(DBA)** представляет собой механизм для быстрого перераспределения полосы пропускания на основании требований службы текущего пользователя. Позволяет задать скорость для исходящего от пользователя трафика.
+- **ONT Line Profile** Позволяет задать **TCONT** контейнеры, привязать к нему **GEM порты**  и задать сопоставление **vlan** и **GEM портов**.
+- **ONU Service Profile**  Предназначен для определения параметров ONT (количество и тип портов, привязка VLAN к портам ONT(Назначить **VLAN** в порты ONT можно отдельно из раздела interface GPON)
+
+`display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
+```cfg
+  ------------------------------------------------------------------------------
+  Profile-ID  Profile-name                                Binding times
+  ------------------------------------------------------------------------------
+  0           line-profile_default_0                      0
+  2001        line-profile_2001                           1795
+  4052        VPN-1GB                                     0
+  4088        test_IQM                                    1
+  6001        MDU_HUAWEI                                  1
+  ------------------------------------------------------------------------------
+```
+
+`display current-configuration ont 0/0/0 0` - Проверить профиль абонента
+```cfg
+[MA5600V800R018: 8510]
+#
+[gpon]
+  <gpon-0/4>
+ interface gpon 0/4
+ ont add 5 18 sn-auth "4857544AAAAAAAA" omci ont-lineprofile-id 2001
+ ont-srvprofile-id 1001 desc "ONT_NO_DESCRIPTION"
+#
+```
+
+Проверка скорости профиля (down)
+`display traffic table ip index 201` - (201 заменить на нужный индекс)
+```cfg
+  ------------------------------------------------
+  TD Index               : 201
+  TD Name                : PPPoE-DOWN
+  Priority               : 2
+  Copy Priority          : -
+  Mapping Index          : -
+  CTAG Mapping Priority  : -
+  CTAG Mapping Index     : -
+  CTAG Default Priority  : 0
+  Priority Policy        : tag-pri
+  CIR                    : 204800 kbps
+  CBS                    : 38400000 bytes
+  PIR                    : 614400 kbps
+  PBS                    : 57600000 bytes
+  Fix                    : 0 kbps
+  CAR Threshold Profile  : -
+  Color Mode             : color-blind
+  Color Policy           : dei
+  Referenced Status      : used
+  E2E Mapping Priority   : -
+  E2E Mapping Index      : -
+  E2E Default Priority   : -
+  Yellow WRR Weight      : auto
+  Green WRR Weight       : auto
+  ------------------------------------------------
+```
+
+**ADSL профили**
+
+В ADSL-подключениях профили «fast - быстрый» и «interleaved - чередующийся» означают различные настройки коррекции ошибок и задержки. Быстрый режим отдаёт приоритет меньшей задержке для приложений реального времени, но более подвержен ошибкам на зашумлённых линиях. Чередующийся режим добавляет задержку для повышения стабильности и уменьшения количества ошибок за счёт переупорядочивания битов данных, что делает его более удобным для общего использования в Интернете и более устойчивым к помехам на линии.  
+
+**Создание профиля fast**  
+```cfg
+(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel fast adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
+```
+
+**Создание профиля interleaved**  
+```cfg
+(config)#adsl line-profile quickadd 000 basic-para all trellis 1 bitswap 1 1 channel interleaved 6 6 adapt at-startup snr 6 0 31 6 0 31 rate 32 0000 32 000 name XXXX
+```
+
+**Если на порту вытягивает не выше 3550 Мб с interleaved профилем**  
+Проверяем есть ли extline профиль:  
+```cfg
+(config)#interface adsl 0/0
+(config-if-adsl-0/4)#display port state 0
+```
+
+Удаляем с конкретного порта:  
+```cfg
+(config)#interface adsl 0/0
+(config-if-adsl-0/4)#undo extline-config 0
+```
+
+Пример конфигурации профиля:  
+```cfg
+#display board 0/28 - смотрим номер профиля абонента, например 686
+#display adsl line-profile 686  - смотрим, какой профиль у абона, например Unlim4096+VOIP_i
+#display current-configuration | begin line-profile - все профили на дсламе, надо найти нужный тебе
+#config
+(config)#interface adsl 0/28
+(config-if-adsl-0/28)#deactivate 17 - номер порта
+(config-if-adsl-0/28)#activate 17 profile-index 319 прописать индекс нужного профиля
+```
+
 ### Особенности конфигурации
 **Option 82** 
 [Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
