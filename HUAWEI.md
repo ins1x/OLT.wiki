@@ -484,6 +484,63 @@ Down traffic - downstream traffic - входящий сетевой трафик
 ``` 
 > kbps 24792 = 24,79 mbps 
 
+
+### WLAN
+> Статус wlan практически никогда не отображается  
+
+**(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
+```cfg
+  ------------------------------------------------------------------------------
+  F/S/P                    : 0/13/11
+  ONT ID                   : 2
+  The total number of SSID : 2
+  ------------------------------------------------------------------------------
+  SSID Index               : 1
+  SSID                     : test123
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 32
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+  SSID Index               : 2
+  SSID                     : byfly WIFI
+  Wireless Standard        : IEEE 802.11b/g/n
+  Administrative state     : enable
+  Operational state        : up
+  Maximum associate number : 8
+  Current associate number : 0
+  ------------------------------------------------------------------------------
+```
+Maximum associate number : 32 - Максимальное кол-во устройств  
+Current associate number : 0 - текущее кол-во подключенных устройств  
+  
+**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
+
+```cfg
+ Command is being executed. Please wait
+  -----------------------------------------------------------------------------
+  Channel Information:
+  -----------------------------------------------------------------------------
+  Channel Num                     : 1
+  AP ID                           : ONU
+  AP Number                       : 0
+  Interference degree             : 4
+  -----------------------------------------------------------------------------
+  Channel Num                     : 2
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 7
+  -----------------------------------------------------------------------------
+  Channel Num                     : 13
+  AP ID                           : ONU
+  AP Number                       : 3
+  Interference degree             : 3
+  -----------------------------------------------------------------------------
+  Statistics of SSID:
+  -----------------------------------------------------------------------------
+```
+
 ## Маршрутизация 
 
 **(config-if-gpon-0/4)#**`display ont wan-info 10 23` - настройки WAN на ONT (Маршрутизация)  
@@ -1941,62 +1998,6 @@ The 'auto' means VPI/VCI autosense.
 Предварительно перейти в настройку командой `#btv`     
 `(config-btv)#igmp user delete service-port 642`  
 
-## WLAN
-> Статус wlan практически никогда не отображается  
-
-**(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
-```cfg
-  ------------------------------------------------------------------------------
-  F/S/P                    : 0/13/11
-  ONT ID                   : 2
-  The total number of SSID : 2
-  ------------------------------------------------------------------------------
-  SSID Index               : 1
-  SSID                     : test123
-  Wireless Standard        : IEEE 802.11b/g/n
-  Administrative state     : enable
-  Operational state        : up
-  Maximum associate number : 32
-  Current associate number : 0
-  ------------------------------------------------------------------------------
-  SSID Index               : 2
-  SSID                     : byfly WIFI
-  Wireless Standard        : IEEE 802.11b/g/n
-  Administrative state     : enable
-  Operational state        : up
-  Maximum associate number : 8
-  Current associate number : 0
-  ------------------------------------------------------------------------------
-```
-Maximum associate number : 32 - Максимальное кол-во устройств  
-Current associate number : 0 - текущее кол-во подключенных устройств  
-  
-**(config-if-gpon-0/13)#**`display ont wlan-status 11 2` - состояние каналов и кол-во подключенных точек
-
-```cfg
- Command is being executed. Please wait
-  -----------------------------------------------------------------------------
-  Channel Information:
-  -----------------------------------------------------------------------------
-  Channel Num                     : 1
-  AP ID                           : ONU
-  AP Number                       : 0
-  Interference degree             : 4
-  -----------------------------------------------------------------------------
-  Channel Num                     : 2
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 7
-  -----------------------------------------------------------------------------
-  Channel Num                     : 13
-  AP ID                           : ONU
-  AP Number                       : 3
-  Interference degree             : 3
-  -----------------------------------------------------------------------------
-  Statistics of SSID:
-  -----------------------------------------------------------------------------
-```
-
 ## Проверка состояния OLT
 
 Показать доступные (установленные) карты в OLT:  
@@ -2118,7 +2119,6 @@ Option 82 состоит из двух suboptions:
 **Включить option82 на сервисном порту для ONT**  
 `dhcp option82 service-port 26111 enable`  
 > не поможет при ошибке привязки к порту - Операция не выполнена: не найдена option82 в TR-069!
-
 
 **Заводские настройки**  
 Заводской IP-адрес любого Huawei SmartAX MA5608T — 10.11.104.2/24.  
