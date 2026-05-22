@@ -1661,7 +1661,7 @@ ReadMe:
 ```
 
 **Настройка VLAN на всей плате**  
-`(config)#multi-service-port vlan 0000  board 0 (номер платы) vpi 0 vci 0 rx-ct tr 0 tx-cttr 0`  
+`(config)#multi-service-port vlan 0000 board 0 (номер платы) vpi 0 vci 0 rx-ct tr 0 tx-cttr 0`  
 
 **Прописать VLAN на плате мультисервисом ADSL**  
 `multi-service-port vlan 125 adsl 0/11 0-63 vpi 5 vci 38 rx-cttr 6 tx-cttr 6`
@@ -2040,7 +2040,22 @@ Current associate number : 0 - текущее кол-во подключенны
 
 ## Проверка состояния OLT
 
-Состояние платы:  
+Показать доступные (установленные) карты в OLT:  
+**(config)#**`display board 0`
+```cfg
+  -------------------------------------------------------------------------
+  SlotID  BoardName  Status          SubType0 SubType1    Online/Offline
+  -------------------------------------------------------------------------
+  0       H805GPFD   Auto_find                        
+  1       H806GPFD   Auto_find                        
+  2       H801MCUD   Active_normal   CPCA             
+  3     
+  4       H801MPWC   Normal                           
+  5     
+  -------------------------------------------------------------------------
+```
+
+Состояние платы на OLT:  
 `display board 0/0`   
 ```cfg
   ---------------------------------------
@@ -2096,6 +2111,19 @@ Current associate number : 0 - текущее кол-во подключенны
 При необходимости перезагрузить плату можно командой `board reset 0/0`
 > ВАЖНО! Перезапуск прерывает доступ к услуге для всех абонентов на плате!!
 
-**Заводские настройки**
-Заводской IP-адрес любого Huawei SmartAX MA5608T — 10.11.104.2/24.
-Имя пользователя по умолчанию — root, пароль — admin. Для прошивки R017 и более поздних версий пароль пользователя root — admin123.
+Посмотреть нагрузку на CPU и температуру:  
+```cfg
+display temperature 0/1
+display cpu 0/1
+```
+
+Информация о версии и патчах:  
+```cfg
+display version
+display patch all
+display io-packetfile information
+```
+
+**Заводские настройки**  
+Заводской IP-адрес любого Huawei SmartAX MA5608T — 10.11.104.2/24.  
+Имя пользователя по умолчанию — root, пароль — admin. Для прошивки R017 и более поздних версий пароль пользователя root — admin123.  
