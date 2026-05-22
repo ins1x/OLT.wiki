@@ -6,6 +6,7 @@
 - [HUAWEI Equipment](https://wikidevi.wi-cat.ru/Huawei)
 - [HUAWEI on OpenWRT](https://openwrt.org/toh/huawei/start)
 - [Первые шаги по настройке Huawei SmartAX OLT MA5608T](https://truenetwork.ru/community/tutorials/sample-base-configuration-olt-for-equipment-huawei-ma5608t)
+- [OLT Fault](https://info.support.huawei.com/network/ptmngsys/Web/tsrev_access/en/content/access/19_gpononu_failure_to_auto_discover/trouble_510602.html)
 
 ## ZTE OLT configuration
 - [ZTE CLI Commands Reference](https://pdfcoffee.com/cli-commands-list-for-zte-routets-pdf-free.html)
