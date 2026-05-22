@@ -12,6 +12,7 @@
 - [ZTE OLT configuration solutions](https://itsolution.drinia.tech/category/gpon/olt/zte-olt/)
 - [ZTE C6XX Series OLT Integration LAN-hosts examples](https://halny.com/knowledge-base/zte-c6xx-integration-halny-sfu-1-lan/)
 - [FAQ. Опрос оборудования ZTE OLT по SNMP (решение проблем)](https://wiki.userside.eu/FAQ._%D0%9E%D0%BF%D1%80%D0%BE%D1%81_%D0%BE%D0%B1%D0%BE%D1%80%D1%83%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F_ZTE_OLT)
+- [ZTE 320 OLT Settings Config Snippet (RU)](https://noname.com.ua/mediawiki/index.php/ZTE_320_OLT_Settings_Config_Snippets)
 
 ## GPON Fundamentals
 - [GPON Fundamentals](https://sites.google.com/site/amitsciscozone/gpon/gpon-fundamentals)
