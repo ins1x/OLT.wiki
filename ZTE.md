@@ -692,6 +692,47 @@ end
 - Режим "Hybrid" в VLAN (Virtual Local Area Network) означает, что порт может одновременно обрабатывать как тегированный, так и нетегированный трафик. 
 > Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
 
+### VLAN
+
+**Показать созданные VLAN на OLT**  
+`#show vlan summary`
+```
+All created vlan num: 44
+Details are following:
+    1,129,310,359,911,1000,1228,1230,2500-2510,2520,3962
+```
+
+**Показать все ONU на которых настроен указанный VLAN**  
+`show vlan 1000`  
+```cfg
+vlanid          :1000
+name            :VLAN1000
+description     :N/A
+multicast-packet:drop-unknown
+tpid            :0x8100
+vlan connect    :disable
+port(untagged):
+
+port(tagged):
+  gpon-onu_1/2/1:2,32:2,2:2-3,5,9,19-20:2
+  gpon-onu_1/2/2:21,23-25,29-30:2,3:3,5:2
+  gpon-onu_1/2/3:6,8-14:2
+```
+
+**Удаление Vlan на OLT**  
+```cfg
+configure terminal
+(config)#interface gpon-onu_0/0/0:0
+(config-if)#no tcont 0
+```
+
+**Удаление Vlan на ONT**  
+```cfg
+configure terminal
+(config)#pon-onu-mng gpon-onu_0/0/0:0
+(gpon-onu-mng)#no flow 0
+```
+
 ### Отключить услугу
 Снять PPPoE  
 ```cfg
@@ -918,47 +959,6 @@ gpon-onu_1/9/7:15:2
 4. Удалить эти ONU из списка портов-получателей IGMP и добавить заново.
 **ZXAN(config)#**`no igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 **ZXAN(config)#**`igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
-
-### VLAN
-
-**Показать созданные VLAN на OLT**  
-`#show vlan summary`
-```
-All created vlan num: 44
-Details are following:
-    1,129,310,359,911,1000,1228,1230,2500-2510,2520,3962
-```
-
-**Показать все ONU на которых настроен указанный VLAN**  
-`show vlan 1000`  
-```cfg
-vlanid          :1000
-name            :VLAN1000
-description     :N/A
-multicast-packet:drop-unknown
-tpid            :0x8100
-vlan connect    :disable
-port(untagged):
-
-port(tagged):
-  gpon-onu_1/2/1:2,32:2,2:2-3,5,9,19-20:2
-  gpon-onu_1/2/2:21,23-25,29-30:2,3:3,5:2
-  gpon-onu_1/2/3:6,8-14:2
-```
-
-**Удаление Vlan на OLT**  
-```cfg
-configure terminal
-(config)#interface gpon-onu_0/0/0:0
-(config-if)#no tcont 0
-```
-
-**Удаление Vlan на ONT**  
-```cfg
-configure terminal
-(config)#pon-onu-mng gpon-onu_0/0/0:0
-(gpon-onu-mng)#no flow 0
-```
 
 ### VoIP (POTS)
 
