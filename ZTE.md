@@ -1223,6 +1223,7 @@ Username Password Privilege Max-sessions
 zte dnXspUMqxfJOgln2Hm7Olw== supervisor 16
 abc kAFQmDzST7DWlj99KOF/cg== administrator 16
 ```
+> по-умолчанию 4 сессии
 
 `show users` - пользователи онлайн  
 ```cfg
