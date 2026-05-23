@@ -1211,6 +1211,33 @@ fan Speed
 -------------------------------------------
 ```
 
+`show clock` - настроенное время
+```cfg
+08:01:55 Mon Mar 7 2011 utc
+```
+
+**Пользователи и сессии**  
+`show username` - список всех созданных пользователей  
+```cfg
+Username Password Privilege Max-sessions
+zte dnXspUMqxfJOgln2Hm7Olw== supervisor 16
+abc kAFQmDzST7DWlj99KOF/cg== administrator 16
+```
+
+`show users` - пользователи онлайн  
+```cfg
+Line User Idle Server(s) Client
+0 con 0 00:41:57 self
+66 vty 0 zte 00:25:25 self 10.60.183.147
+* 67 vty 1 zte 00:00:00 self 10.60.138.40
+```
+
+`show tcp brief` - текущие сессии   
+```cfg
+TCB Local Address Foreign Address State
+955965472 10.63.196.232.23 10.60.138.40.2202 ESTAB
+955962928 10.63.196.232.23 10.60.183.147.2128 ESTA
+```
 ### Решение проблем с соединением
 
 **Rogue ONU Interference - Несанкционированные помехи от ONU (Засвет в линию)**  
