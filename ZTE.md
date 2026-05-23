@@ -1187,6 +1187,30 @@ Slot   Temperature(Celsius scale)
 8         34
 ```
 
+`show fan` - параметры вентиляторов охлаждения   
+```cfg
+FanControlType : temperature-control
+TemperatureThreshold : 30 40 50 60 (Celsiur scale)
+FanSpeedLevelPercent : 30% 45% 60% 80%
+HighTemperatureThreshold : 70 (Celsiur scale)
+Environment Temperature : 37 (Celsiur scale)
+HighTemperatureProtection : Threshold : N/A.(Celsius scale)
+RestartTime: N/A.(Minute)
+Upper Fanboard Status : online
+Filter Status : normally
+Fan SN : Invalid.
+System Power : 123(Watt)
+Fan Epm : Disable
+All fan status:
+Upper Fan Tray
+-------------------------------------------
+fan Speed
+-------------------------------------------
+1 0
+2 0
+-------------------------------------------
+```
+
 ### Решение проблем с соединением
 
 **Rogue ONU Interference - Несанкционированные помехи от ONU (Засвет в линию)**  
