@@ -979,6 +979,28 @@ Current associate number : 0 - текущее кол-во подключенны
 
 > ping [ ip ] [ -a source-ip-address | -c count | -d | { -f | ignore-mtu } | -h ttl-value | -nexthop nexthop-ip-address | -i interface-type interface-number | -m time | -n | -name | -p pattern | -q | -r | { -s packetsize | -range [ min min-size | max max-size | step step-size ] * } | -system-time | -t timeout | -tos tos-value | -v | -vpn-instance vpn-instance-name ] * host [ ip-forwarding ]
 
+Пинг с указанием количества запросов (например 10)     
+```cfg
+ping -c 10 10.164.197.139
+  PING 10.164.197.139: 56  data bytes, press CTRL_C to break
+    Reply from 10.164.197.139: bytes=56 Sequence=1 ttl=63 time=33 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=2 ttl=63 time=3 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=3 ttl=63 time=4 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=4 ttl=63 time=4 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=5 ttl=63 time=4 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=6 ttl=63 time=4 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=7 ttl=63 time=3 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=8 ttl=63 time=4 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=9 ttl=63 time=3 ms
+    Reply from 10.164.197.139: bytes=56 Sequence=10 ttl=63 time=4 ms
+
+  --- 10.164.197.139 ping statistics ---
+    10 packet(s) transmitted
+    10 packet(s) received
+    0.00% packet loss
+    round-trip min/avg/max = 3/6/33 ms
+```
+
 **ARP с OLT**  
 `display arp 10.165.107.163` или `display arp all`   
 
