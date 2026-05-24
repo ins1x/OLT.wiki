@@ -1996,12 +1996,14 @@ display io-packetfile information
 
 **Отключить всех абонентов по сплиттеру**  
 
-**Отключить интерфейс на OLT**  
-**(config-if-gpon-0/15)#**`shutdown`  
+Отключить интерфейс на OLT  
+```cfg
+(config-if-gpon-0/15)#shutdown```
 > Отключит все ONT подключенные на этот порт!  
 
-**Включить интерфейс на OLT**  
-**(config-if-gpon-0/15)#**`undo shutdown 3`  
+Включить интерфейс на OLT  
+```cfg
+(config-if-gpon-0/15)#undo shutdown 3```  
 
 ### Профили
 
