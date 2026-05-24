@@ -795,8 +795,10 @@ no vlan port eth_0/2 vlan 1000
 ```
 
 **IPTV**
-- vlan 20 для блока  Splitter_ZTE_C300M
-- vlan 1000 для блока Splitter_ZTE_C300
+
+Настройки профиля IPTV под разные блоки:  
+- IPTV-20 для блока  Splitter_ZTE_C300M
+- IPTV-1000 для блока Splitter_ZTE_C300
 
 **4-й порт на Internet (vlan может отличаться в зависимости от OLT)**   
 ```cfg
