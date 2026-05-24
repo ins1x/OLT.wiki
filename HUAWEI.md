@@ -1998,12 +1998,14 @@ display io-packetfile information
 
 Отключить интерфейс на OLT  
 ```cfg
-(config-if-gpon-0/15)#shutdown```
+(config-if-gpon-0/15)#shutdown
+```
 > Отключит все ONT подключенные на этот порт!  
 
 Включить интерфейс на OLT  
 ```cfg
-(config-if-gpon-0/15)#undo shutdown 3```  
+(config-if-gpon-0/15)#undo shutdown 3
+```  
 
 ### Профили
 
