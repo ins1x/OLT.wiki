@@ -692,6 +692,31 @@ end
 - Режим "Hybrid" в VLAN (Virtual Local Area Network) означает, что порт может одновременно обрабатывать как тегированный, так и нетегированный трафик. 
 > Подробнее на [NAG.wiki](https://nag.wiki/display/DOC/01.+VLAN)
 
+**Не отображаются настроенные порты и сервисы с OLT MA670-U на ZTE**  
+Для некоторых прошивок (MA670V3-U Vendor ID: HWTC Version: RTL960xu) могут не отображаться полностью все настроенные сервисы, при этом услуги должны работать. Если не работают, то необходимо перерегистрировать заново, и не отключать сервисы (например IPTV) после настройки чтобы не слетел порт-маппинг. Пример такой конфигурации с IPTV на VLAN 1000:  
+```cfg
+show onu running config gpon-onu_1/6/3:7
+pon-onu-mng gpon-onu_1/6/3:7
+  flow 2 switch switch_0/1
+  flow 3 switch switch_0/1
+  flow 6 switch switch_0/1
+  flow mode 1 tag-filter vid-filter untag-filter discard
+  flow mode 2 tag-filter vid-filter untag-filter discard
+  flow mode 3 tag-filter vid-filter untag-filter discard
+  flow mode 6 tag-filter vid-filter untag-filter discard
+  flow 1 priority 0 vid 10
+  flow 2 priority 4 vid 1000
+  flow 3 priority 0 vid 50
+  flow 6 priority 0 vid 40
+  gemport 1 flow 1
+  gemport 2 flow 2
+  gemport 3 flow 3
+  gemport 6 flow 6
+  multicast vlan add vlanlist 1000
+  veip 1 port udp 1000 host 3
+!
+```
+
 ### VLAN
 
 **Показать созданные VLAN на OLT**  
