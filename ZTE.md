@@ -772,6 +772,7 @@ configure terminal
 conf t
 pon-onu-mng gpon-onu_1/3/1:1
 no sip-user pots_0/1
+no sip-service pots_0/1 - если первый вариант не отработал
 ```
 
 **Снять IPTV**  
@@ -1012,6 +1013,14 @@ Call dest address 1:0
                   2:0
 ```
 
+**Снять телефонию**  
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/7/4:20
+no sip-user pots_0/1
+no sip-service pots_0/1 - если не отработал первый вариант
+```
+
 **Настроить телефонию на порт**   
 ```cfg
 conf t
@@ -1034,12 +1043,6 @@ conf t
 pon-onu-mng gpon-onu_1/7/4:20
 service VOIP gemport 5 iphost 2 vlan 50
 ```
-
-**Снять телефонию с порта**   
-```cfg
-(config)#pon-onu-mng gpon-onu_1/6/7:25
-(gpon-onu-mng)#no sip-user pots_0/1
-``` 
 
 **Двойная регистрация**  
 Проверить по ARP-кэш таблице `show arp` либо `show arp 10.65.0.1` можно указывать без IP  
