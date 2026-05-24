@@ -421,18 +421,7 @@ Count of line initialization attempts: 0 - число указывает кол�
 | от 60 dB и выше — оборудование работать не будет         |                                                      | от 29 dB — отличная линия                                                  |
 
 Проверить плата annex-B или annex-А:  
-`display current-configuration section dev` - ADE - анекс-А, ADB - анекс-Б  
-
-**Отключить интерфейс на OLT**  
-**(config-if-gpon-0/15)#**`shutdown`  
-Отключит все ONT подключенные на этот порт!  
-
-**Включить интерфейс на OLT**  
-**(config-if-gpon-0/15)#**`undo shutdown 3`  
-
-Если нужно включить только порт для ONT то:  
-**(config-interface-gpon-0/0)#**`ont activate 1 2` - Активировать  
-**(config-interface-gpon-0/0)#**`ont deactivate 1 2` - Деактивировать  
+`display current-configuration section dev` - ADE - анекс-А, ADB - анекс-Б   
 
 ### Маршрутизация 
 
@@ -1279,16 +1268,18 @@ ont modify <port> <ont-id> sn "new-sn"
 
 > Если нету маков TR-069, то удаленный сброс и перезагрузка работать не будут.  
 
-### Активировать ONT на порту
-**(config-interface-gpon-0/0)#** `ont activate 1 2` - Активировать  
-**(config-interface-gpon-0/0)#** `ont deactivate 1 2` - Деактивировать  
+### Активировать ONT на порту (активировать порт)
+```cfg
+(config-interface-gpon-0/0)#ont activate 1 2 - Активировать  
+(config-interface-gpon-0/0)#ont deactivate 1 2 - Деактивировать  
+```
 
 ### Ограничение скорости на порту  
 ```cfg
 (config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed 100 duplex full           - включение
 (config-if-gpon-0/15)#ont port attribute 10 2 eth 1 speed auto-neg duplex auto-neg  - отключение
 ```
-  
+
 ### Прошивка
 
 **(config)#**`display ont version 11 1` - проверить прошивку
@@ -2002,6 +1993,15 @@ display version
 display patch all
 display io-packetfile information
 ```
+
+**Отключить всех абонентов по сплиттеру**  
+
+**Отключить интерфейс на OLT**  
+**(config-if-gpon-0/15)#**`shutdown`  
+> Отключит все ONT подключенные на этот порт!  
+
+**Включить интерфейс на OLT**  
+**(config-if-gpon-0/15)#**`undo shutdown 3`  
 
 ### Профили
 
