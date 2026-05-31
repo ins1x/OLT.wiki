@@ -190,11 +190,12 @@ f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 ```
 
 #### Wi-fi
-**Статус сети wi-fi**
+
+**Статус сети wi-fi**  
 `show gpon remote-onu interface wifi gpon-onu_1/17/4:1` - показать скорость wifi сетей   
 `show gpon remote-onu ssid info gpon-onu_1/15/4:6` - показать статус wifi сетей  
-`show gpon remote-onu wifi info gpon-onu_1/15/4:6` - текущие настройки wifi
-> Выдает пустые данные на большинстве прошивок включая старые ZTE AT4. Не использовать в работе!
+`show gpon remote-onu wifi info gpon-onu_1/15/4:6` - текущие настройки wifi  
+> Выдает пустые данные на большинстве прошивок включая старые ZTE AT4. Не использовать в работе!  
 
 **Cвязка wifi-lan**  
 `pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
@@ -884,7 +885,7 @@ dhcp-ip ethuni eth_0/4 from-onu
 end
 ```
 
-**Перезапусе DHCP клиента на ONU**
+**Перезапуск DHCP клиента на ONU**
 ```cfg
 conf t
 (config)#pon-onu-mng gpon-onu_1/2/1:3
