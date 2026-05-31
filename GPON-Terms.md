@@ -232,6 +232,30 @@ LLDP (Link Layer Discovery Protocol, 802.1ab) - протокол канальн�
 
 **double-vlan** - Метод построения VLAN, описываемый стандартом 802.1ad. От первоначального протокола 802.1q отличается наличием двух тегов, обозначающих принадлежность пакета как к «внешней», так и «внутренней» виртуальной сети. Двойное тегирование позволяет расширить адресное пространство тегов до 4095х4095, а также помогает строить VLAN с более сложной структурой, нежели классические виртуальные сети. [подробнее](https://www.dlink.ru/ru/faq/468/2107.html)
 
+> По стандарту IEEE 802.1Q максимальное количество VLAN в сети составляет 4094. Значения (0) и (4095) зарезервированы протоколом. Однако реальное количество сетей, которое можно задействовать, зависит от оборудования и ограничено памятью конкретного устройства. 
+
+**VXLAN**  
+**Virtual Extensible LAN (VXLAN)** - является технологией сетевой виртуализации, созданной для решения проблем масштабируемости в больших системах облачных вычислений. Она использует схожую с [VLAN](https://ru.wikipedia.org/wiki/VLAN) технику для MAC инкапсуляции [Layer 2](https://ru.wikipedia.org/wiki/TCP/IP) [Ethernet](https://ru.wikipedia.org/wiki/Ethernet) кадров в [UDP](https://ru.wikipedia.org/wiki/UDP)-пакеты, порт 4789[[1]](https://ru.wikipedia.org/wiki/Virtual_Extensible_LAN#cite_note-1).
+
+VXLAN — это способ «протянуть один и тот же L2-сегмент через L3-фабрику». Кадр Ethernet заворачивается в [UDP](https://cloudvps.by/community/docs/glossarij/terminy/udp/)/[IP](https://cloudvps.by/community/docs/glossarij/terminy/ip-adres/) и летит по маршрутизируемой сети. Так создают изолированные сетевые «оверлеи» между стойками, ЦОДами и облаками.
+
+Как устроено (коротко):
+- VTEP (VXLAN Tunnel Endpoint) — [узел](https://cloudvps.by/community/docs/glossarij/terminy/node-v-kubernetes/) на краю оверлея: инкапсулирует/деинкапсулирует кадры.
+- VNI — 24-битный идентификатор сегмента (до ~16 млн сетей; больше, чем 4094 [VLAN](https://cloudvps.by/community/docs/glossarij/terminy/vlan/)).
+- Транс[порт](https://cloudvps.by/community/docs/glossarij/terminy/port/) — UDP/4789 (по умолчанию), что дружит с ECMP и спайн-лиф фабриками.
+- Обмен MAC/ARP: либо «flood-and-learn» (мультикаст/[репликация](https://cloudvps.by/community/docs/glossarij/terminy/replica-set/)), либо EVPN ([BGP](https://cloudvps.by/community/docs/glossarij/terminy/bgp-session/)-контрол-плейн с ARP-suppression и чёткой доставкой).
+
+На что обратить внимание:  
+
+- MTU: инкапсуляция добавляет ~50 байт ([IPv4](https://cloudvps.by/community/docs/glossarij/terminy/ipv4/)) или ~70 байт ([IPv6](https://cloudvps.by/community/docs/glossarij/terminy/ipv6/)). Заложите джамбо-фреймы на фабрике либо уменьшайте MTU в оверлее.
+- Контрол-плейн: EVPN предпочтительнее — меньше широковещалки, проще отладка.
+- Безопасность: VNI — это изоляция, а не межсетевой экран. Нужны ACL/политики между сегментами.
+- [Трассировка](https://cloudvps.by/community/docs/glossarij/terminy/traceroute/) и [мониторинг](https://cloudvps.by/community/docs/glossarij/terminy/grafana/) сложнее: полезны flow-метки, sFlow/NetFlow, EVPN-таблицы.
+
+VXLAN — это масштабируемый L2 поверх L3. Он даёт гибкость и изоляцию, но требует правильного MTU и лучше раскрывается с EVPN-контрол-плейном.
+
+[Введение в VxLAN](https://habr.com/ru/articles/344326/)  
+
 ## POTS и VoIP
 POTS и VoIP — это две разные технологии для голосовой связи: POTS (Plain Old Telephone Service) — это аналоговая телефонная связь через медные провода, а VoIP (Voice over Internet Protocol) — цифровая технология, передающая голос через интернет. VoIP является современным и гибким решением, которое обычно дешевле, тогда как POTS полагается на устаревшую инфраструктуру и часто считается более надежным, хотя и не поддерживает дополнительные функции, как VoIP. 
 
