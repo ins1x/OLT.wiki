@@ -413,6 +413,32 @@ PPPOE-filter:  disable
 Power-control: disable
 ```
 
+`show gpon remote-onu capability gpon-onu_1/15/4:6` - возможности ONU (Какие порты и количество)  
+```cfg
+T-CONT number:               31
+GEM port number:             127
+Total priority queue number: 288
+Up priority queue number:    248
+Down priority queue number:  40
+Traffic scheduler number:    31
+Traffic management option:   priority&rate controlled
+Total UNI number:            6
+  Ethernet UNI number:       4    (10GE:0   GE:4   FE:0)
+  CES UNI number:            0
+  POTS UNI number:           1
+  Video UNI number:          0
+  WIFI UNI number:           0
+  xDSL UNI number:           0
+IP host number:              3
+IPv6 host number:            0
+VEIP number:                 1
+Operator ID:                 CUC
+CTC spc version:             N/A
+CUC spc version:             N/A
+ONU type:                    HGU
+Tx power supply control:     Tx Rx power control independently
+```
+
 ### Активировать ONT на порту
 **Активировать**  
 ```cfg
