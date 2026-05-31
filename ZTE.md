@@ -164,7 +164,7 @@ Total statistic:
     Bytes:2574412910108        Packets:3352992688
 ```
 
-> 1 Mbps = 1000000 bps
+> 14818459 Bps = 14,818459 Mbps (1 Mbps = 1000000 bps) 
 
 #### MAC-адреса 
 `show mac gpon onu gpon-onu_1/6/3:25` 
