@@ -1792,6 +1792,10 @@ display arp 10.165.107.163
  2    Normal   Unlock OffHook TwoWay     InService   InCall        G711U
 ```
 
+Проблема с регистрацией (RegisterFail)  
+```cfg
+ 1    Normal   Unlock OnHook  Idle       AutoBlock   RegisterFail  G711U
+```
 На двух-диапазонных терминалах статус не отображается и выдает при нормальной работе:  
 
 Для TS-4224:  
