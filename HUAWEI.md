@@ -2051,6 +2051,8 @@ display io-packetfile information
 - PBS (Peak Burst Size): Максимальный размер пакетов.
 > Важно: если PIR не указать, OLT автоматически установит ее равной (2 times CIR).  
 
+[Example configuring dba](https://support.huawei.com/enterprise/en/doc/EDOC1100096325/d1df9f04/example-for-configuring-an-ap5510-w-gp-to-go-online)
+
 `display dba-profile all` либо `display dba-profile all detail`-  DBA (Dynamic Bandwidth Allocation) Profiles   
 ```cfg
   ----------------------------------------------------------------------------
