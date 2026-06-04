@@ -2018,7 +2018,7 @@ display io-packetfile information
 - **ONT Line Profile** Позволяет задать **TCONT** контейнеры, привязать к нему **GEM порты**  и задать сопоставление **vlan** и **GEM портов**.
 - **ONU Service Profile**  Предназначен для определения параметров ONT (количество и тип портов, привязка VLAN к портам ONT(Назначить **VLAN** в порты ONT можно отдельно из раздела interface GPON)
 
-`display ont-lineprofile gpon all` - Проверка профилей созданных на OLT
+`display ont-lineprofile gpon all` - Line profile Проверка профилей созданных на OLT
 ```cfg
   ------------------------------------------------------------------------------
   Profile-ID  Profile-name                                Binding times
@@ -2029,6 +2029,108 @@ display io-packetfile information
   4088        test_IQM                                    1
   6001        MDU_HUAWEI                                  1
   ------------------------------------------------------------------------------
+```
+
+`display ont-srvprofile gpon all` - Service profile  
+```cfg
+  -----------------------------------------------------------------------------
+  Profile-ID  Profile-name                                Binding times
+  -----------------------------------------------------------------------------
+  0           srv-profile_default_0                       1
+  1001        srv-profile_1001                            4403
+  1025        TS-4224                                     239
+  -----------------------------------------------------------------------------
+  Total: 3
+```
+
+`display dba-profile all` либо `display dba-profile all detail`-  DBA (Dynamic Bandwidth Allocation) Profiles   
+```cfg
+  ----------------------------------------------------------------------------
+  Profile-ID   type   Bandwidth      Fix        Assure        Max        Bind
+                     compensation    (kbps)     (kbps)        (kbps)     times
+  ----------------------------------------------------------------------------
+           0      3           No          0       8192         20480         1
+           1      1           No       5120          0             0         6
+           2      1           No       1024          0             0         1
+           3      4           No          0          0         32768         0
+           4      1           No    1024000          0             0         0
+           5      1           No      32768          0             0         0
+           6      1           No     102400          0             0         0
+           7      2           No          0      32768             0         0
+           8      2           No          0     102400             0         0
+           9      3           No          0      32768         65536         0
+         101      4           No          0          0        307200         4
+         102      2           No          0       1024             0         3
+         103      4           No          0          0         20480         0
+         104      5           No       1024       1024          5120         5
+         105      1           No       1024          0             0         4
+         106      1           No       1024          0             0         3
+         110      3           No          0       1024        204800         3
+         401      4           No          0          0        307200         1
+         402      2           No          0      12288             0         1
+         405      1           No       6144          0             0         1
+         406      1           No       1024          0             0         1
+         407      3           No          0       1024        204800         1
+         408      1           No       8192          0             0         1
+         409      3           No          0       1024         10240         1
+         452      3           No          0       1024       1024000         1
+  ----------------------------------------------------------------------------
+  Total: 3
+```
+
+`display dba-profile profile-id 101` - (101 id профиля из таблицы выше)  
+```cfg
+  -----------------------------------------------------------------
+  Profile-name :            PPPoE-UP
+  Profile-ID:               101
+  type:                     4
+  Bandwidth compensation:   No
+  Fix-delay:                No
+  Fix(kbps):                0
+  Assure(kbps):             0
+  Max(kbps):                307200
+  Additional-bandwidth:     -
+  Best-effort-priority:     0
+  Best-effort-weight:       128
+  bind-times:               4
+  -----------------------------------------------------------------
+```
+
+`display traffic table ip from-index 0` IP Traffic Profiles  
+```
+  Command:
+          display traffic table ip from-index 0
+  ---------------------------------------------------------------------------
+   TID CIR      CBS        PIR      PBS        Pri Copy-policy     Pri-Policy
+       (kbps)   (bytes)    (kbps)   (bytes)
+  ---------------------------------------------------------------------------
+     0 1024     34768      2048     69536        6 -                  tag-pri
+     1 2496     81872      4992     163744       6 -                  tag-pri
+     2 512      18384      1024     36768        0 -                  tag-pri
+     3 576      20432      1152     40864        2 -                  tag-pri
+     4 64       4048       128      8096         4 -                  tag-pri
+     5 2048     67536      4096     135072       0 -                  tag-pri
+     6 off      off        off      off          0 -                  tag-pri
+   201 204800   38400000   614400   57600000     2 -                  tag-pri
+   202 20480    643024     51200    1284048      4 -                  tag-pri
+   203 1024     657360     20480    657360       1 -                  tag-pri
+   204 off      off        off      off          0 -                  tag-pri
+   205 2048     34768      2048     67536        5 -                  tag-pri
+   206 64       4048       256      10192        5 -                  tag-pri
+   210 102400   19200000   512000   38400000     3 -                  tag-pri
+   221 off      off        off      off          4 -                  tag-pri
+   222 5120     165840     5120     165840       4 -                  tag-pri
+   223 10240    329680     10240    329680       4 -                  tag-pri
+   224 51200    1640400    51200    1640400      4 -                  tag-pri
+   225 102400   3278800    102400   3278800      4 -                  tag-pri
+   226 204800   6555600    204800   6555600      4 -                  tag-pri
+   514 10304    333753     10304    333753       5 -                  tag-pri
+   525 off      off        off      off          5 -                  tag-pri
+   526 off      off        off      off          3 -                  tag-pri
+   529 off      off        off      off          1 -                  tag-pri
+   588 8192     264144     8192     264144       4 -                  tag-pri
+  ---------------------------------------------------------------------------
+  Total Num : 25
 ```
 
 `display current-configuration ont 0/0/0 0` - Проверить профиль абонента
