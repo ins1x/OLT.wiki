@@ -2044,11 +2044,11 @@ display io-packetfile information
 ```
 
 - Index (или ID): Уникальный номер профиля (например, от 10 до 99).
-- Name: Название профиля (для удобства, например, "10Mbps").
+- Name: Название профиля (для удобства, например, 10Mbps).
 - CIR (Committed Information Rate): Гарантированная скорость (указывается в Кбит/с).
 - CBS (Committed Burst Size): Размер гарантированного пакета (обычно равен (MTU times 10), в байтах).
 - PIR (Peak Information Rate): Максимальная (пиковая) скорость. 
-- PBS (Peak Burst Size): Максимальный размер всплеска пакетов.
+- PBS (Peak Burst Size): Максимальный размер пакетов.
 > Важно: если PIR не указать, OLT автоматически установит ее равной (2 times CIR).  
 
 `display dba-profile all` либо `display dba-profile all detail`-  DBA (Dynamic Bandwidth Allocation) Profiles   
