@@ -444,14 +444,14 @@ Tx power supply control:     Tx Rx power control independently
 ```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
-(config-if)#shutdown   
+(config-if)#no shutdown  
 ```
 
-**Деактивировать**  
+**Деактивировать (отключить порт)**  
 ```cfg
 #conf t
 (config)#interface gpon-onu_1/8/7:1
-(config-if)#no shutdown 
+(config-if)#shutdown
 ```
 ### Аттрибуты eth порта
 **Выключить/включить порт Ethernet на ONT**  
