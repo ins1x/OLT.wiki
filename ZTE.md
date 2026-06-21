@@ -980,10 +980,13 @@ hostid:             1
 ### IPTV (Multicast)
 
 **Проверить мультикаст**  
-`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18` либо `show gpon remote-onu mvlan gpon-onu_1/16/1:7`  
+`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
 ```
 multicast vlan:    1000
 ```
+
+> важно: show gpon remote-onu mvlan gpon-onu_1/16/1:7 не отрабатывает и всегда выдает Multicast VLAN: no related data.
+
 если недоступно (например для vlan tag-20), проверить опцию def-pri в конфиге onu `show onu running config gpon-onu_1/6/1:4`  
 ```cfg
 vlan port eth_0/4 mode hybrid def-vlan 20 def-pri 4
