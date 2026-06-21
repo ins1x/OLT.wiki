@@ -980,12 +980,12 @@ hostid:             1
 ### IPTV (Multicast)
 
 **Проверить мультикаст**  
-`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
+`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18` либо `show igmp mvlan 1000` и искать в списке  
 ```
 multicast vlan:    1000
 ```
 
-> важно: show gpon remote-onu mvlan gpon-onu_1/16/1:7 не отрабатывает и всегда выдает Multicast VLAN: no related data.
+> важно: show gpon remote-onu mvlan gpon-onu_1/16/1:7 не отрабатывает и всегда выдает Multicast VLAN: no related data. 
 
 если недоступно (например для vlan tag-20), проверить опцию def-pri в конфиге onu `show onu running config gpon-onu_1/6/1:4`  
 ```cfg
@@ -1034,8 +1034,8 @@ gpon-onu_1/9/7:15:2
 **ZXAN(config)#**`no igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 **ZXAN(config)#**`igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 
-
-`show igmp dynamic-member` - посмотреть активных абонентов, показывает кто и что смотрит онлайн
+`show igmp dynamic-member slot 16` - активные абоненты по плате  
+`show igmp dynamic-member` - посмотреть активных абонентов, показывает кто и что смотрит онлайн  
 ```cfg
 show igmp dynamic-member
 
