@@ -2260,6 +2260,9 @@ Option 82 состоит из двух suboptions:
 `dhcp option82 service-port 26111 enable`  
 > не поможет при ошибке привязки к порту - Операция не выполнена: не найдена option82 в TR-069!
 
+**NTP**  
+Проверить статус NTP сервера (синхронизация времени) `display ntp-service status` и `display ntp-service sessions`  
+
 **Заводские настройки**  
 Заводской IP-адрес любого Huawei SmartAX MA5608T — 10.11.104.2/24.  
 Имя пользователя по умолчанию — root, пароль — admin. Для прошивки R017 и более поздних версий пароль пользователя root — admin123.  
