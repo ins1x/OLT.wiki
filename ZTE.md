@@ -748,6 +748,18 @@ pon-onu-mng gpon-onu_1/6/3:7
 !
 ```
 
+`#show service-port interface gpon-onu_1/5/5:17` - настроенные сервисы на ONU  
+
+```cfg
+Interface gpon-onu_1/5/5:17
+Sport Vport BeginVid EndVid OuterVid InnerVid UserPrio Etype  Vlan Cos SVlan SCos Tls  TlsSVid  Mode PacketFilter Ingress Egress  Queue Status Enable
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+2     2     20       20     --       --       --       --     1000 4   --    --   --   --       1:1  --           --      DOWN-IP.--    FAIL   YES
+4     4     40       40     --       --       --       --     181  0   --    --   --   --       1:1  --           --      --      --    OK     YES
+5     5     50       50     --       --       --       --     1221 5   --    --   --   --       1:1  --           --      DOWN-VO.--    FAIL   YES
+Sport total number: 3
+```
+
 ### VLAN
 
 **Показать созданные VLAN на OLT**  
