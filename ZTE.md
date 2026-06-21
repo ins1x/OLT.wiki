@@ -968,7 +968,7 @@ hostid:             1
 ### IPTV (Multicast)
 
 **Проверить мультикаст**  
-`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18`  
+`show gpon remote-onu multicast vlan gpon-onu_1/9/3:18` либо `show gpon remote-onu mvlan gpon-onu_1/16/1:7`  
 ```
 multicast vlan:    1000
 ```
@@ -1018,6 +1018,31 @@ gpon-onu_1/9/7:15:2
 4. Удалить эти ONU из списка портов-получателей IGMP и добавить заново.
 **ZXAN(config)#**`no igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
 **ZXAN(config)#**`igmp mvlan 1000 receive-port gpon-onu_1/2/8:5 vport 2`
+
+
+`show igmp dynamic-member` - посмотреть активных абонентов, показывает кто и что смотрит онлайн
+```cfg
+show igmp dynamic-member
+
+
+Total active group number: 33
+
+-----------------------------------------------------
+mvlan: 1000   group: 238.0.2.6
+active port num of group: 1
+
+interface: gpon-onu_1/3/6:10:2     filter-mode: exclude
+
+-----------------------------------------------------
+mvlan: 1000   group: 238.0.2.17
+active port num of group: 2
+
+interface: gpon-onu_1/3/6:4:2      filter-mode: exclude
+
+interface: gpon-onu_1/8/8:5:2      filter-mode: exclude
+
+-----------------------------------------------------
+```
 
 ### VoIP (POTS)
 
