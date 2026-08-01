@@ -25,6 +25,7 @@ gpon-onu_1/14/11:1  ZTEG-F620   sn      SN:ZTEGCXXXXXXX         ready
 gpon-onu_1/14/11:2  ZTEG-F660   sn      SN:ZTEGCXXXXXXX         ready
 gpon-onu_1/14/11:3  MA670       sn      SN:DPDP4XXXXXXX         ready
 gpon-onu_1/14/11:4  MA670V3-U   sn      SN:DPDPCXXXXXXX         ready
+gpon-onu_1/5/9:21   ZXG412D     sn      SN:HWTCXXXXXXXX         ready
 ```
 
 #### Оптические параметры линии
@@ -574,10 +575,34 @@ TotalGemPortNum:     127
 SysUpTime:           446.00 s
 Region code:         N/A
 ```
+ZXG412D AT4 Универсальный
+```
+Vendor ID:                 HWTC
+Version:                   Ver.A
+SN:                        HWTC8c0adc03
+Admin status:              unlock
+Battery monitor:           false
+Security mode:             aes
+Product code:              0
+Total priority queue num:  127
+Total traffic schedule num:31
+Traffic management option: priority-rate-controlled
+Operate status:            enable
+Equipment ID:              ZXG412D
+OMCC version:              80
+Security capability:       aes
+Model:                     ZXG412D
+Survival time:             N/A
+Total GEM port num:        127
+System uptime:             2178.00 s
+Region code:               N/A
+Product SN:                N/A
+Chip info:                 0
 
 Версии прошивок по моделям:   
 - Прошивка: V01.00.40 - MA670V3  
 - Прошивка: V06.00.05 - MA670-U  
+- Прошивка: V3.4.102 - ZXG412D (AT4-U)  
 - Прошивка: V2.0.0P7T9S - F620V2 (AT3)  
   
 Проверить прошивку Вариант 2:
