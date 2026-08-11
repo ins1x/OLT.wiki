@@ -1500,8 +1500,9 @@ return
 (config)#service-port 9518 vlan 3334 gpon 0/5/13 ont 10 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound traffic-table index 201  
 ```
 
-**Добавление VLAN на ADSL**  
-**(config)**`service-port vlan 0000 adsl 0/0/0 vpi 0 vci 0 rx-cttr 0 tx-cttr 0`  
+**Добавление VLAN на ADSL (Не включается улсуга byfly на DSL)**  
+**(config)**`service-port vlan 3189 adsl 0/5/33 vpi 0 vci 33 rx-cttr 100 tx-cttr 100`  
+vlan 3189 сверить по соседям или на DSLAM, для byfly vpi 0 vci 33 и rx-cttr 100 tx-cttr 100. Сверять по соседям через `display service-port`   
 
 **Удаление VLAN на ADSL**  
 **(config)#**`undo service-port vlan 0000 adsl 0/0/0`  
