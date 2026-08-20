@@ -199,7 +199,12 @@ f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 > Выдает пустые данные на большинстве прошивок включая старые ZTE AT4. Не использовать в работе!  
 
 **Cвязка wifi-lan**  
-`pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`
+`pon-onu-mng` нужно добавить `vlan port wifi_0/1 mode tag vlan 3114`  
+```cfg
+conf t
+pon-onu-mng gpon-onu_1/13/11:5
+vlan port wifi_0/1 mode tag vlan 10
+```
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**  
 Проверить опцию `InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable` по TR чтобы стояло 1 (1 - Разрешен)  
