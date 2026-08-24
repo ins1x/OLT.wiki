@@ -1320,6 +1320,16 @@ ont modify <port> <ont-id> sn "new-sn"
   Main Software Version    : V4.0.0-241126
 ```
 
+Для AT-4 ПЮРК ZXG412D:  
+```
+  Vendor-ID                : HWTC
+  ONT Version              : Ver.A
+  Product-ID               : 0
+  Equipment-ID             : ZXG412D
+  Main Software Version    : V3.4.102
+  Standby Software Version : V3.4.102
+```
+
 `display ont load state 0/1/7 26` - проверить статус заливки конфига, если цифр нет конфиг залит  
 ```cfg
  -----------------------------------------------------------------------------
