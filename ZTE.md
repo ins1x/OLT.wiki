@@ -340,6 +340,9 @@ gpon-onu_1/4/5:1         ZTEGC0522AAA        unknown
 gpon-onu_1/16/8:1        ZTEGC1DB0BBB        unknown
 ```  
 
+> Если серийник начинается на TRSR или другие нестандартные значения, возможно оборудование выдано не под ZTE блок. 
+Например TS4224 будет стучаться как TRSR25134A20
+
 `show running-config interface gpon-olt_1/6/3` - список зарегистрированных в конфиге
 ```cfg
 Building configuration...
