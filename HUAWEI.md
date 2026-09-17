@@ -428,6 +428,11 @@ Count of line initialization attempts: 0 - число указывает кол�
 ### Маршрутизация 
 
 #### Трафик 
+
+По конкретному VLAN:  
+`display traffic service-port 555` - где 555 индекс сервис порта (display service-port)  
+
+Весь траффик:  
 **(config-if-gpon-0/2)#**`display ont traffic 9 12`
   
 Up traffic - upstream traffic - исходящий сетевой трафик  
