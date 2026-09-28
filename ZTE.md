@@ -977,6 +977,13 @@ dhcp-ip ethuni eth_0/2 from-internet
 end
 ```
 
+**Настроить 2-й порт под Охрану**  
+```cfg
+#conf t
+vlan port eth_0/2 mode tag vlan 60 pri 5
+end
+```
+
 ### PPPoE
 
 `show gpon remote-onu pppoe gpon-onu_1/4/7:18` - статус PPPoE  (проверить сессия поднимается с порта клиента)
