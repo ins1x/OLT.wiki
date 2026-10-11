@@ -392,11 +392,11 @@ configure terminal
 exit
 ```
 
-**Короткая регистрация (смена SN)**  
+**Ручная смена line и service профиля для onu на 4 порту **  
 ```
 config t
-(config)#interface gpon-onu_x/y/z:a
-(config-if)#registration-method sn ZTEGBxxxxx
+interface gpon_olt-1/3/1
+bind-onu 4 profile line ROUTER-VOIP service ROUTER-VOIP
 exit
 ```  
 
