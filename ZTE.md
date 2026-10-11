@@ -392,11 +392,11 @@ configure terminal
 exit
 ```
 
-**Ручная смена line и service профиля для onu на 4 порту **  
+**Ручная смена line и service профиля для onu на 7 порту**  
 ```
 config t
 interface gpon_olt-1/3/1
-bind-onu 4 profile line ROUTER-VOIP service ROUTER-VOIP
+bind-onu 7 profile line ROUTER-VOIP service ROUTER-VOIP
 exit
 ```  
 
