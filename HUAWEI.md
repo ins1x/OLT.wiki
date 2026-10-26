@@ -913,7 +913,7 @@ Down traffic - downstream traffic - входящий сетевой трафик
 **(config)#**`mac-address max-mac-count adsl 0/0/0 vpi 0 vci 0 0`  
 
 #### WLAN
-> Статус wlan практически никогда не отображается  
+> Статус wlan и каналы практически никогда не отображаются, работает только на старых оригинальных прошивках HUAWEI
 
 **(config-if-gpon-0/13)#**`display ont wlan-info 11 2` - статус WLAN
 ```cfg
