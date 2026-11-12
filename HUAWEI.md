@@ -1538,6 +1538,26 @@ vlan 3189 сверить по соседям или на DSLAM, для byfly vpi
 (config)#service-port vlan 129 vdsl mode ptm 0/0/29 multi-service user-vlan 40 rx-cttr 6 tx-cttr 6
 ```
 
+На 5600T:
+```cfg  
+(config)#service-port vlan 1799 vdsl mode ptm 0/0/28 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6 - на станции  
+```
+На 5600:  
+```cfg
+(config)#service-port vlan 1799 vdsl mode ptm 0/0/28 multi-service user-vlan 10 rx-cttr 6 tx-cttr 6 
+- на ткш (смотреть GEM-порты, на разные вланы они разные)
+```
+
+```cfg
+service-port vlan xxxx vdsl mode ptm x/x/x multi-service user-vlan xx rx-cttr x tx-cttr x
+service-port vlan 1227 vdsl mode ptm 0/16/3 multi-service user-vlan 50 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6
+```
+
+``` cfg
+ATC_221_62_MA5600T(config-mvlan1000)#igmp multicast-vlan member service-port 5435
+service-port vlan 1503 vdsl mode ptm 0/1/11 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 6 outbound traffic-table index 6
+```
+
 **Если не прописывается VLAN на порту DSL**
 ```
 >enable
@@ -1663,6 +1683,8 @@ display igmp user service-port 63
   ---------------------------------------------------------------------------
   Total: 1
 ```
+
+> Иногда встречается залипание мультикаста когда у аб-та несколько стб. По умолчанию 3 мультикаста и когда превышается количество канал может залипнуть на стб. Можно добавить +2-3 мультикаста. (лимит 16-32 в зависимости от конфигурации OLT).
 
 для ADSL просмотр активных мультикастов:  
 `#display igmp user port 0/9/15`  
