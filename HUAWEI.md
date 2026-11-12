@@ -2263,6 +2263,100 @@ display io-packetfile information
 (config-if-adsl-0/28)#activate 17 profile-index 319 прописать индекс нужного профиля
 ```
 
+### Поиск шпиона по плате
+
+Вывести список алармов. При выводе можно попробовать сразу включить код ошибки (0x2e324021):
+```cfg
+display alarm history all | include 0x2e314021
+```
+
+команда, которая локализует модем вредитель
+```cfg
+anti-rogueont autodetect on
+```
+
+Далее снова вывести список алармов и найти запись о вредоносном модеме.
+```cfg
+display alarm history all | include 0x2e314022
+```
+Выведет такую строчку лога:
+```
+ALARM 659738 FAULT WARNING 0x2e314022 EQUIPMENT 2019-12-06 09:17:56+03:00 - НАЙДЕН МОДЕМ ВРЕДИТЕЛЬ.
+```
+
+``` cfg
+display alarm history all
+```
+пролистать до нужного аларма, в примере ALARM 659738  
+
+```cfg
+ALARM 659738 FAULT WARNING 0x2e314022 EQUIPMENT 2019-12-06 09:17:56+03:00
+ALARM NAME : The ONT is rogue ONT
+SRVEFF : SA
+PARAMETERS : FrameID: 0, SlotID: 9, PortID: 12, ONT ID: 22
+DESCRIPTION : The optical transceiver of ONT always send signal, it is a
+rogue ONT
+CAUSE : The optical transceiver of ONT always send signal
+ADVICE : (1) Isolate the ONT
+(2) Replace the ONT
+--- END
+``` 
+
+ПОСЛЕ ЭТОГО ОБЯЗАТЕЛЬНО СРАЗУ ОТКЛЮЧИТЬ поиск модема!!  
+```
+anti-rogueont autodetect off
+```
+
+Вывести список алармов. При выводе можно попробовать сразу включить код ошибки (0x2e324021):
+```cfg
+A062UL67(config)#display alarm history all
+ALARM 657491 FAULT MAJOR 0x2e314021 EQUIPMENT 2019-12-05 19:55:23+03:00
+ALARM NAME : There are illegal incursionary rogue ONTs under the port
+SRVEFF : SA
+PARAMETERS : FrameID: 0, SlotID: 9, PortID: 12
+DESCRIPTION : There are illegal incursionary rogue ONTs under the port, it
+will interrupt service of other ONT(s)
+CAUSE : There is illegal incursionary rogue ONT under the port
+ADVICE : Detect rogue ont manually, and then replace it
+—- END
+```
+
+`anti-rogueont autodetect on` (команда, которая локализует модем вредитель)  
+
+Далее снова вывести список алармов (A062UL67#display alarm history all) и найти запись о вредоносном модеме.  
+> ПОСЛЕ ЭТОГО ОБЯЗАТЕЛЬНО СРАЗУ ОТКЛЮЧИТЬ поиск модема anti-rogueont autodetect off.
+```cfg
+ALARM 659738 FAULT WARNING 0x2e314022 EQUIPMENT 2019-12-06 09:17:56+03:00 - НАЙДЕН МОДЕМ ВРЕДИТЕЛЬ.
+ALARM NAME : The ONT is rogue ONT
+SRVEFF : SA
+PARAMETERS : FrameID: 0, SlotID: 9, PortID: 12, ONT ID: 22
+DESCRIPTION : The optical transceiver of ONT always send signal, it is a
+rogue ONT
+CAUSE : The optical transceiver of ONT always send signal
+ADVICE : (1) Isolate the ONT
+(2) Replace the ONT
+--- END
+```
+
+***** Также можно проверить ***
+
+A8M262-A062UL67(config-if-gpon-0/15)#display port state 0
+Port Information
+F/S/P 0/15/0
+Port state Online
+Last down cause LOS
+Last up time 2021-05-08 16:15:07+03:00
+Last down time 2021-05-08 16:14:59+03:00
+Port energy-saving flag No
+xPON MAC chipset state Normal
+Signal detect Normal
+Available bandwidth(Kbps) 1077968
+!!! ******** Illegal rogue ONT Existent ******************!!!!!!!!!!!!!
+Вот эта штука говорит про "модем-вредитель".
+Раньше там было Illegal rogue ONT Existent - было все плохо
+Сейчас Illegal rogue ONT Inexistent - модемы заработали
+
+display rogueont 0 3 12 all
 ### Особенности конфигурации
 **Option 82** 
 [Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
