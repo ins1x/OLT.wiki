@@ -2338,8 +2338,9 @@ ADVICE : (1) Isolate the ONT
 --- END
 ```
 
-***** Также можно проверить ***
+**Также можно проверить**
 
+```cfg
 A8M262-A062UL67(config-if-gpon-0/15)#display port state 0
 Port Information
 F/S/P 0/15/0
@@ -2355,8 +2356,10 @@ Available bandwidth(Kbps) 1077968
 Вот эта штука говорит про "модем-вредитель".
 Раньше там было Illegal rogue ONT Existent - было все плохо
 Сейчас Illegal rogue ONT Inexistent - модемы заработали
+```
 
-display rogueont 0 3 12 all
+`display rogueont 0 3 12 all`  
+
 ### Особенности конфигурации
 **Option 82** 
 [Option 82](https://support.huawei.com/enterprise/en/doc/EDOC1000178170/8dbfb62b/optional-configuring-strategies-for-processing-option-82-information-on-a-dhcp-relay-agent) - это опция протокола DHCP, которая используется для информирования DHCP-сервера о том, от какого DHCP-ретранслятора и через какой его порт был получен запрос. Данная опция применяется для привязки IP-адреса к определенному порту коммутатора.
