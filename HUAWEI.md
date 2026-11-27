@@ -1133,6 +1133,8 @@ IP Address      MAC Address    VLAN ID F /S /P  ONT Type    VPN-Instance
    Ont autofind time   : 2024-12-24 12:54:49+03:00
    ----------------------------------------------------------------------------
 ```
+> Если стучится без указания прошивки например VendorID: 0x00000000 или undefinded проблема с ONT, попробовать сресетить  
+
 `display current-configuration | include 48575А4380F4AAAA` - посмотреть где сидит SN    
 
 `display location 4cf9-5dd3-1aaa` - найти модем по маку (мак в формате xxxx-xxxx-xxxx)  
@@ -1513,6 +1515,19 @@ return
 
 ```cfg
 (config)#service-port 9518 vlan 3334 gpon 0/5/13 ont 10 gemport 1 multi-service user-vlan 10 tag-transform translate inbound traffic-table index 201 outbound traffic-table index 201  
+```
+
+**Посмотреть service-port на ADSL**  
+`display service-port port 0/14/5` - где 5 порт где сидит абон
+```
+   INDEX VLAN VLAN     PORT F/ S/ P VPI  VCI   FLOW  FLOW       RX   TX   STATE
+         ID   ATTR     TYPE                    TYPE  PARA
+  -----------------------------------------------------------------------------
+       3 1000 common   adl  0/14/5  1    34    -     -          100  100  up
+      53  130 common   adl  0/14/5  5    38    -     -          6    6    up
+      72 1526 common   adl  0/14/5  0    33    -     -          100  100  up
+     157 1236 common   adl  0/14/5  2    35    -     -          100  100  up
+  -----------------------------------------------------------------------------
 ```
 
 **Добавление VLAN на ADSL (Не включается улсуга byfly на DSL)**  
