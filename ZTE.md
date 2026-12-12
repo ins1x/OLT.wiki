@@ -203,8 +203,21 @@ f864.XXXX.b3c0   3341   Dynamic   gpon-onu_1/6/3:1         vport 1
 ```cfg
 conf t
 pon-onu-mng gpon-onu_1/13/11:5
-vlan port wifi_0/1 mode tag vlan 10
+vlan port wifi_0/1 mode tag vlan 3114
 ```
+
+связка wifi-lan в pon-onu-mng нужно добавить vlan port wifi_0/1 mode tag vlan 3114
+> на pon zte 5-1 прошивки должна быть кнопка в тм-ке
+
+Включения связки wifi/lan на С300: 
+```cfg
+switchport-bind switch_0/1 wifi wifi_0/1
+vlan-filter-mode wifi wifi_0/1 tag-filter vid-filter untag-filter discard
+vlan-filter wifi wifi_0/1 priority 0 vid 3105 <-влан инета
+onu-vlan wifi wifi_0/1 up-mode add up-prio 0 up-vid 3105 down-mode untag
+```
+
+> На двухдиапазонном модеме ZTE чтобы устройства видели друг друга ethernet-wifi нужно ОТКЛЮЧАТЬ связку wifi-lan и удалять влан интернета с eth портов.
 
 **Разрешить на WAN интерфейсе ONT доступ к Web-GUI**  
 Проверить опцию `InternetGatewayDevice.DeviceInfo.X_ZTE-COM_TeleComAccount.Enable` по TR чтобы стояло 1 (1 - Разрешен)  
